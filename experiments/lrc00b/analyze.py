@@ -13,12 +13,14 @@ import csv
 import json
 import math
 import random
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean, median, stdev
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import freeze
 import gate
 from gate import MOVES, OFF, ON, effect, load, med
 
@@ -34,9 +36,9 @@ REASONS = [
     "families disagree",
     "non-specific",
 ]
-WORDS = ["same, near", "same, not near", "different", "close call"]
+WORDS = ["same", "different", "close call"]
 COVARIATES = ["log d_norm", "ratio", "js_ab", "entropy_a", "entropy_b"]
-TOLERANCE = 1e-9
+SOLO_VALUES = ["js_a", "js_b", "js_ab", "margin_a", "margin_b", "d_norm", "ratio", "entropy_a", "entropy_b"]
 
 
 def status(end, e, control):
@@ -160,15 +162,17 @@ def bootstrap(values, draws=10000, seed=99000):
     return medians[draws // 20], medians[draws - draws // 20 - 1]
 
 
-def verdict(withheld, candidates, cases):
+def verdict(withheld, candidates, cases, tasks=("C", "K")):
+    """The conclusion for one hypothesis. A judgement on one task alone says so."""
+    scope = f" (single task: {tasks[0]})" if len(tasks) == 1 else ""
     if withheld:
         return "withheld: " + "; ".join(withheld)
     if candidates < 20:
-        return f"withheld: {candidates} candidates, fewer than 20"
+        return f"withheld: {candidates} candidates, fewer than 20{scope}"
     if cases >= 10:
-        return "observed"
+        return "observed" + scope
     upper = clopper_pearson(cases, candidates)[1]
-    return f"not observed; 95% upper bound on the proportion {upper:.3f}"
+    return f"not observed; 95% upper bound on the proportion {upper:.3f}{scope}"
 
 
 def analyse(rows, solo, rule):
@@ -200,24 +204,26 @@ def analyse(rows, solo, rule):
             if ok:
                 kept[task].append(family)
     tasks = [task for task in ON if len(kept[task]) >= 2]
+    # A family that survives stays a candidate for "valid family" in every transplant, also
+    # when its task is withheld. Labels are given only for the tasks that are judged.
+    alive = [family for task in ON for family in kept[task]]
 
     # Each transplant: family values, task labels, the off-target check, the function.
     units, values = [], {}
     for pair in pairs:
         value, pooled = {}, []
-        for task in tasks:
-            for family in kept[task]:
-                ok = [r for r in cell[family, pair] if r[rule]]
-                if len(ok) >= 5:
-                    value[family] = dict(
-                        {m: median(effect(r, m) for r in ok) for m in MOVES},
-                        frames=len(ok),
-                        **{
-                            "nat_" + m: median(r["lo_A"] - r["lo_" + m] for r in ok)
-                            for m in CONTROL
-                        },
-                    )
-                    pooled += ok
+        for family in alive:
+            ok = [r for r in cell[family, pair] if r[rule]]
+            if len(ok) >= 5:
+                value[family] = dict(
+                    {m: median(effect(r, m) for r in ok) for m in MOVES},
+                    frames=len(ok),
+                    **{
+                        "nat_" + m: median(r["lo_A"] - r["lo_" + m] for r in ok)
+                        for m in CONTROL
+                    },
+                )
+                pooled += ok
         values[pair] = value
         off = [r for family in OFF for r in cell[family, pair] if r["usable"]]
         for component, control in CONTROL.items():
@@ -226,6 +232,10 @@ def analyse(rows, solo, rule):
             u["moved"] = median(abs(r["lo_A"] - r[shift]) for r in pooled) if pooled else None
             u["off"] = median(abs(r[shift] - r["lo_A"]) for r in off) if off else None
             u["share"] = median(r["ratio_c"] for r in pooled) if pooled else None
+            # Did this component move more than half of the squared distance in context?
+            u["big"] = None
+            if pooled:
+                u["big"] = u["share"] > 0.5 if component == "pc1" else u["share"] < 0.5
             label = {
                 (end, task): task_label(
                     [
@@ -270,23 +280,21 @@ def analyse(rows, solo, rule):
             withheld.append(
                 f"condition 5: {lost} of {len(had)} {component} transplants are non-specific"
             )
+    # A unit that is not a candidate gets one reason, in this order: the word is a close
+    # call; the word is the same but not near (hypothesis 2); the function is undecided;
+    # the move is small (hypothesis 1 at A).
     for u in units:
         u["h1"], u["h2"] = {}, {}
         for end in ENDS:
             kind, near = u["word"][end]
             decided = u["function"][end][0]
-            # Share of the squared distance that this component moved inside the contexts.
-            moved = u["share"]
-            if moved is not None and u["component"] == "rest":
-                moved = 1 - moved
             if kind == "close call":
                 u["h1"][end] = u["h2"][end] = "word close call"
-                continue
-            if kind == "different":
+            elif kind == "different":
                 u["h2"][end] = ""
                 if decided == "undecided":
                     u["h1"][end] = "function undecided"
-                elif end == "A" and not moved > 0.5:
+                elif end == "A" and not u["big"]:
                     u["h1"][end] = "small move"
                 else:
                     u["h1"][end] = "case" if decided == "agree" else "candidate"
@@ -313,7 +321,7 @@ def analyse(rows, solo, rule):
     for name in ("h1", "h2"):
         tags = Counter(u[name][end] for u in units for end in ENDS)
         result["verdict"][name] = verdict(
-            withheld, tags["case"] + tags["candidate"], tags["case"]
+            withheld, tags["case"] + tags["candidate"], tags["case"], tasks
         )
     return result
 
@@ -365,23 +373,21 @@ def compare(result, solo):
                 if len(gaps) >= 10:
                     inside = -0.15 <= row["low"] and row["high"] <= 0.15
                     row["statement"] = (
-                        "a change of top token does not change the function effect"
-                        if inside
-                        else "interval not inside +-0.15"
+                        "interval inside +-0.15" if inside else "interval not inside +-0.15"
                     )
                 out.append(row)
     return out
 
 
-def report(result, solo):
+def report(result, comparisons):
     rule, units = result["rule"], result["units"]
     print(f"\n{'=' * 12} {RULES[rule]} {'=' * 12}")
     print("whole experiment, conditions 1 and 3")
     print("family  pair-frames  eligible   rate  med mu")
     for f in result["families"]:
+        rate = f"{f['eligible'] / f['frames']:.3f}" if f["frames"] else "  n/a"
         print(
-            f"{f['family']:6}  {f['frames']:11}  {f['eligible']:8}  "
-            f"{f['eligible'] / max(f['frames'], 1):.3f}  "
+            f"{f['family']:6}  {f['frames']:11}  {f['eligible']:8}  {rate}  "
             f"{'n/a' if f['mu'] is None else round(f['mu'], 3):6}{f['note']}"
         )
     for task in ON:
@@ -396,14 +402,19 @@ def report(result, solo):
     )
 
     print("\neffect vectors: family values over the pairs where the family is valid")
-    print("comp  family  pairs  median e  median control e  median effect in nats")
+    print(
+        "comp  family  pairs  median e  median control e  median effect in nats  "
+        "reverse (e < -0.2)  overshoot (e > 1.2)"
+    )
     for component, control in CONTROL.items():
         for family in TARGET:
             got = [v[family] for v in result["values"].values() if family in v]
             print(
                 f"{component:4}  {family:6}  {len(got):5}  {med(v[component] for v in got):8}  "
                 f"{med(v[control] for v in got):16}  "
-                f"{med(v['nat_' + component] for v in got)}"
+                f"{med(v['nat_' + component] for v in got):21}  "
+                f"{sum(v[component] < -0.2 for v in got):18}  "
+                f"{sum(v[component] > 1.2 for v in got):19}"
             )
     print("on-target and off-target movement in nats, median over pairs of the pair's median")
     for component in CONTROL:
@@ -433,21 +444,21 @@ def report(result, solo):
         print(f"{component:4}  with such a label {had}  made non-specific {lost}")
 
     print("\nword x function, one unit per pair, component and endpoint")
-    print("comp  end  word            agree  differ  undecided")
+    print("comp  end  word        near  agree  differ  undecided")
     for component in CONTROL:
         for end in ENDS:
-            cells = Counter()
-            for u in units:
-                if u["component"] == component:
-                    kind, near = u["word"][end]
-                    if kind == "same":
-                        kind = "same, near" if near else "same, not near"
-                    cells[kind, u["function"][end][0]] += 1
+            cells = Counter(
+                (*u["word"][end], u["function"][end][0])
+                for u in units
+                if u["component"] == component
+            )
             for kind in WORDS:
-                print(
-                    f"{component:4}  {end:3}  {kind:14}  {cells[kind, 'agree']:5}  "
-                    f"{cells[kind, 'differ']:6}  {cells[kind, 'undecided']:9}"
-                )
+                for near in (True, False):
+                    print(
+                        f"{component:4}  {end:3}  {kind:10}  {'yes' if near else 'no':4}  "
+                        f"{cells[kind, near, 'agree']:5}  {cells[kind, near, 'differ']:6}  "
+                        f"{cells[kind, near, 'undecided']:9}"
+                    )
     notes = Counter(u["function"][end][1] for u in units for end in ENDS)
     print(f"function notes: split across tasks {notes['split across tasks']}")
 
@@ -456,6 +467,7 @@ def report(result, solo):
         ("h2", "hypothesis 2: the word is the same and near Z and the function differs", "word same, not near"),
     ]:
         print(f"\n{title}")
+        print("units outside the candidates carry one reason each, in the order of the protocol")
         print(f"comp  end  candidates  cases  95% interval    function undecided  {out}  word close call")
         total = Counter()
         for component in CONTROL:
@@ -464,21 +476,41 @@ def report(result, solo):
                 n, k = tags["case"] + tags["candidate"], tags["case"]
                 total += Counter(candidates=n, cases=k)
                 total[end] += k
-                lo, hi = clopper_pearson(k, n)
+                interval = "{:.3f}..{:.3f}".format(*clopper_pearson(k, n)) if n else "n/a"
                 print(
-                    f"{component:4}  {end:3}  {n:10}  {k:5}  {lo:.3f}..{hi:.3f}    "
+                    f"{component:4}  {end:3}  {n:10}  {k:5}  {interval:12}    "
                     f"{tags['function undecided']:18}  {tags[out]:{len(out)}}  "
                     f"{tags['word close call']:15}"
                 )
         split = f" (endpoint A {total['A']}, endpoint B {total['B']})" if name == "h1" else ""
         print(f"total: candidates {total['candidates']}, cases {total['cases']}{split}")
+        if name == "h1":
+            small = Counter(
+                (u["component"], u["function"]["A"][0] == "undecided")
+                for u in units
+                if u["word"]["A"][0] == "different" and u["big"] is False
+            )
+            print(
+                "small moves among the units whose word differs from A, whatever the function: "
+                + ", ".join(
+                    f"{c} {small[c, False] + small[c, True]} "
+                    f"({small[c, True]} of them with the function undecided)"
+                    for c in CONTROL
+                )
+            )
         print(f"verdict: {result['verdict'][name]}")
-    both = sum(u["h2"]["A"] == "case" and u["h1"]["B"] == "case" for u in units)
-    print(f"\ntransplants counted for hypothesis 2 at A and hypothesis 1 at B: {both}")
+    forward = {(u["pair"], u["component"]) for u in units if u["h2"]["A"] == u["h1"]["B"] == "case"}
+    back = {(u["pair"], u["component"]) for u in units if u["h1"]["A"] == u["h2"]["B"] == "case"}
+    print(
+        f"\ntransplants that are a case of both hypotheses: hypothesis 2 at A with "
+        f"hypothesis 1 at B {len(forward)}, hypothesis 1 at A with hypothesis 2 at B "
+        f"{len(back)}, either {len(forward | back)}"
+    )
 
     print("\nword differs against word same, matched (descriptive)")
+    print("the interval is for the median difference of the matched pairs; it is no test of equality")
     print("comp  end  task  treated  controls  matched  unmatched  median   5%..95%          statement")
-    for row in compare(result, solo):
+    for row in comparisons:
         interval = f"{row['low']:.3f}..{row['high']:.3f}" if "low" in row else "n/a"
         print(
             f"{row['component']:4}  {row['end']:3}  {row['task']:4}  {row['treated']:7}  "
@@ -496,7 +528,7 @@ def report(result, solo):
 def table(results, stage):
     """One row per rule, pair and component: the effect vector, labels and judgements."""
     fields = ["rule", "pair", "a", "b", "component", "frames", "moved", "off", "off_frames"]
-    fields += ["share_c", "nonspecific"]
+    fields += ["share_c", "big_move", "nonspecific"]
     fields += [f"{kind}_{f}" for f in TARGET for kind in ("e", "control", "nat", "frames")]
     fields += [f"label_{end}_{task}" for end in ENDS for task in ON]
     fields += [f"{name}_{end}" for end in ENDS for name in ("function", "note", "word", "near", "h1", "h2")]
@@ -517,6 +549,7 @@ def table(results, stage):
                     off=u["off"],
                     off_frames=u["off_frames"],
                     share_c=u["share"],
+                    big_move=None if u["big"] is None else int(u["big"]),
                     nonspecific=int(u["nonspecific"]),
                 )
                 for family, v in result["values"][u["pair"]].items():
@@ -534,13 +567,12 @@ def table(results, stage):
                 writer.writerow({k: ("" if v is None else v) for k, v in row.items()})
 
 
-def solo_table(stage, rows):
+def solo_table(stage, tokens):
     """The solo rows by precision, pair and component, after checking the panel."""
     table = {}
     raw = load(f"data/{stage}_solo.csv")
     for r in raw:
         table[int(r["precision"]), int(r["pair"]), r["mode"]] = r
-    tokens = {r["pair"]: (r["a"], r["b"]) for r in rows}
     if len(table) != len(raw) or set(table) != {
         (precision, pair, mode)
         for precision in (32, 64)
@@ -548,13 +580,63 @@ def solo_table(stage, rows):
         for mode in CONTROL
     }:
         raise SystemExit("incomplete solo panel")
-    if any((r["a"], r["b"]) != tokens[key[1]] for key, r in table.items()):
+    if any((r["a"], r["b"]) != tokens[key[1]] or r["stage"] != stage for key, r in table.items()):
         raise SystemExit("the solo and context stages used different pairs")
+    if any(not math.isfinite(float(r[k])) for r in table.values() for k in SOLO_VALUES):
+        raise SystemExit("a solo value is not finite")
     return table
+
+
+def registered(stage, meta, solo_meta, rows):
+    """Stop unless the tables are the registered panel of this stage. Returns the pairs."""
+    checks = load(f"data/{stage}_checks.csv")
+    seeds = {(c["family"], int(c["sample"])): int(c["seed"]) for c in checks}
+    design = {
+        (family, sample): freeze.FRAME_SEED[stage] + 100 * f + sample
+        for f, family in enumerate(freeze.FAMILIES)
+        for sample in range(freeze.SAMPLES[stage])
+    }
+    problems, tokens = [], {}
+    if seeds != design or any(c["stage"] != stage for c in checks):
+        problems.append("frames or their seeds")
+    for r in rows:
+        if tokens.setdefault(r["pair"], (r["a"], r["b"])) != (r["a"], r["b"]):
+            problems.append(f"pair {r['pair']} changes between frames")
+            break
+    if sorted(tokens) != list(range(freeze.PAIRS[stage])) or len(rows) != len(design) * len(tokens):
+        problems.append("pairs")
+    if any("lo_D" not in r for r in rows):
+        problems.append("the D run")
+    for m, step in ((meta, "context"), (solo_meta, "solo")):
+        if m["stage"] != stage or m["threads"] != freeze.THREADS[step]:
+            problems.append(f"{step} stage or its thread count")
+    if stage == "confirm":
+        if not (
+            re.fullmatch(r"[0-9a-f]{40}", meta["commit"])
+            and meta["commit"] == solo_meta["commit"]
+            and meta["dirty_files"] == solo_meta["dirty_files"] == "0"
+        ):
+            problems.append("the two stages are not from one clean commit")
+        listed = freeze.manifest()
+        if tokens != {k: (str(a), str(b)) for k, (a, b) in enumerate(listed)}:
+            problems.append("pairs differ from the committed list")
+    # Frames that failed their checks are left out of every tally, whatever they hold.
+    if any(
+        not math.isfinite(x)
+        for r in rows
+        if r["valid"]
+        for k, x in r.items()
+        if k.startswith("lo_") or k == "ratio_c"
+    ):
+        problems.append("a log-odds or ratio_c is not finite in a valid frame")
+    if problems:
+        raise SystemExit("not the registered panel: " + "; ".join(problems))
+    return tokens
 
 
 def archive(solo):
     """The solo stage against the endpoints LRC-00 archived for the same pairs."""
+    lines = []
     for precision, name in ((64, "double"), (32, "swap")):
         worst, tops, seen = 0.0, 0, 0
         for old in load(f"lrc00/{name}.csv"):
@@ -569,49 +651,44 @@ def archive(solo):
                     [worst]
                     + [abs(float(new[k]) - float(old[k])) for k in ("js_a", "js_b", "js_ab", "ratio")]
                 )
-        print(
+        lines.append(
             f"against lrc00/{name}.csv (FP{precision}): rows {seen}  "
             f"rows with a different top-1 {tops}  largest difference in JS or ratio {worst:.1e}"
         )
         if 2 * seen != len(solo) or (precision == 64 and tops):
-            raise SystemExit("the solo stage does not reproduce the archived endpoints")
+            raise SystemExit("the solo stage does not reproduce the archived endpoints: " + lines[-1])
+    return lines
 
 
 def main():
     stage = sys.argv[1]
+    # Every check of the inputs comes first. Nothing is printed, and no judgement is made,
+    # on tables that are not the registered panel.
     meta = json.loads(Path(f"data/{stage}_meta.json").read_text())
+    solo_meta = json.loads(Path(f"data/{stage}_solo_meta.json").read_text())
     rows = gate.frames(stage, meta)
-    if any(
-        not math.isfinite(x) for r in rows for k, x in r.items() if k.startswith("lo_")
-    ):
-        raise SystemExit("a log-odds is not finite")
-    solo = solo_table(stage, rows)
-    if stage == "confirm":
-        listed = {int(r["pair"]): (r["a"], r["b"]) for r in load("confirm_ids.csv")}
-        if listed != {r["pair"]: (r["a"], r["b"]) for r in rows}:
-            raise SystemExit("the tables do not hold the committed confirmation pairs")
+    tokens = registered(stage, meta, solo_meta, rows)
+    solo = solo_table(stage, tokens)
+    worst = freeze.solo_checks(f"data/{stage}_solo_checks.csv", len(tokens))
+    against = archive(solo) if stage != "confirm" else []
+    results = [analyse(rows, solo, rule) for rule in RULES]
+    comparisons = [compare(result, solo) for result in results]
+    table(results, stage)
+
     print(f"LRC-00-B {stage} analysis")
     if stage != "confirm":
         print("a rehearsal on the exploration set: an implementation check, not a result")
     gate.describe(stage, meta, rows)
 
-    checks = load(f"data/{stage}_solo_checks.csv")
-    worst = {
-        precision: max(float(c["reverse_max_abs"]) for c in checks if c["precision"] == precision)
-        for precision in ("32", "64")
-    }
-    solo_meta = json.loads(Path(f"data/{stage}_solo_meta.json").read_text())
     print("\nsolo stage")
     print(
         f"commit {solo_meta['commit']}  dirty files {solo_meta['dirty_files']}  "
         f"threads {solo_meta['threads']}  axis explained FP32 "
         f"{solo_meta['axis_explained_fp32']:.4f}  FP64 {solo_meta['axis_explained_fp64']:.4f}"
     )
-    if stage != "confirm":
-        archive(solo)
-    print(f"full-swap check, largest probability difference: FP32 {worst['32']:.2e}  FP64 {worst['64']:.2e}")
-    if worst["64"] > TOLERANCE:
-        raise SystemExit("the FP64 solo check failed: rerun the stage and record why")
+    for line in against:
+        print(line)
+    print(f"full-swap check, largest probability difference: FP32 {worst[32]:.2e}  FP64 {worst[64]:.2e}")
     for component in CONTROL:
         keys = [key for key in solo if key[0] == 64 and key[2] == component]
         changed = Counter(
@@ -625,10 +702,8 @@ def main():
             f"moved point {changed['top']}, A {changed['top_a']}, B {changed['top_b']}"
         )
 
-    results = [analyse(rows, solo, rule) for rule in RULES]
-    for result in results:
-        report(result, solo)
-    table(results, stage)
+    for result, rows_compared in zip(results, comparisons):
+        report(result, rows_compared)
     print("\nconclusions")
     for result in results:
         for name in ("h1", "h2"):

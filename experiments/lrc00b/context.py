@@ -18,8 +18,9 @@ from torch.nn.functional import normalize as unit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pilot as P
+import freeze
+from freeze import FAMILIES, FRAME_SEED, TOLERANCE
 
-FAMILIES = ["C1", "C2", "C3", "K1", "K2", "K3", "O1", "O2"]
 SHAPE = {  # length, 0-based slot
     "C1": (13, 5),
     "C2": (27, 9),
@@ -30,11 +31,8 @@ SHAPE = {  # length, 0-based slot
     "O1": (15, 6),
     "O2": (15, 2),
 }
-SAMPLES = 8
 # "smoke" checks the mechanics on 8 pairs with frames that neither stage uses.
-FRAME_SEED = {"explore": 31000, "confirm": 62000, "smoke": 90000}
 RECIPES = ["full", "pc1", "rest", "flip", "rand", "donor"]
-TOLERANCE = 1e-9
 
 
 def column(name, col):
@@ -91,12 +89,13 @@ def confirm_ids(used):
 
 
 def confirm_pairs(used):
-    """The 512 confirmation pairs: the committed list, which must equal the sampling rule."""
+    """The 512 confirmation pairs: the committed list, which must equal the sampling rule.
+
+    Every stage calls this, so a run never proceeds on a list that differs from the rule.
+    """
     ids = confirm_ids(used)
     pairs = [(ids[k], ids[k + 512]) for k in range(512)]
-    with Path("confirm_ids.csv").open(newline="", encoding="utf-8") as f:
-        listed = [(int(r["a"]), int(r["b"])) for r in csv.DictReader(f)]
-    if listed != pairs:
+    if freeze.manifest() != pairs:
         raise SystemExit("confirm_ids.csv does not match the sampling rule on this machine")
     return pairs
 
@@ -168,11 +167,8 @@ def main():
         ids = confirm_ids(lrc00_ids()[1])
         P.save("confirm_ids.csv", [dict(pair=k, a=ids[k], b=ids[k + 512]) for k in range(512)])
         return
-    if args.stage == "confirm" and os.environ.get("LRC00B_CONFIRM") != "frozen":
-        raise SystemExit(
-            "The confirmation frames run once, after the code and ID list are committed."
-        )
-    t.set_num_threads(int(os.environ.get("LRC_THREADS", "16")))
+    t.set_num_threads(int(os.environ.get("LRC_THREADS", str(freeze.THREADS["context"]))))
+    freeze.authorize("context", args.stage, t.get_num_threads())
     start = time.time()
     m = P.model(143000).double()
     net = m.gpt_neox
@@ -209,12 +205,12 @@ def main():
     axis_fraction = float(s[0] ** 2 / (s @ s))
 
     explore_pairs, used = lrc00_ids()
-    confirm = confirm_ids(used)
-    if args.stage == "confirm":
-        pairs = confirm_pairs(used)
-    else:
-        pairs = explore_pairs[:8] if args.stage == "smoke" else explore_pairs
-    samples = 2 if args.stage == "smoke" else SAMPLES
+    held_out = confirm_pairs(used)
+    confirm = [i for pair in held_out for i in pair]
+    pairs = held_out if args.stage == "confirm" else explore_pairs
+    pairs = pairs[: freeze.PAIRS[args.stage]]
+    assert len(pairs) == freeze.PAIRS[args.stage]
+    samples = freeze.SAMPLES[args.stage]
     N = len(pairs)
     a = t.tensor([p[0] for p in pairs])
     b = t.tensor([p[1] for p in pairs])

@@ -72,6 +72,11 @@ def frames(stage, meta):
         key = (FAMILIES.index(r["family"]), int(r["sample"]), int(r["pair"]))
         if (r["family"], key[1]) not in checked or "lo_" + r["recipe"] in table.get(key, {}):
             raise SystemExit(f"unchecked frame or repeated run: {r['family']} {key[1:]}")
+        if r["stage"] != stage or (r["a"], r["b"]) != (
+            table.get(key, r)["a"],
+            table.get(key, r)["b"],
+        ):
+            raise SystemExit(f"another stage or another pair: {r['family']} {key[1:]}")
         row = table.setdefault(
             key,
             dict(
@@ -334,6 +339,8 @@ def main():
     print("GATE " + ("PASS" if not reasons else "STOP"))
     for reason in reasons:
         print(" - " + reason)
+    # A runner must not go on to the rehearsal of the analysis after a stop.
+    sys.exit(1 if reasons else 0)
 
 
 if __name__ == "__main__":

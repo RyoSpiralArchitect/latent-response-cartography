@@ -6,6 +6,7 @@ No model or packages.
 import csv
 import hashlib
 import sys
+from collections import Counter
 from pathlib import Path
 from statistics import median
 
@@ -381,22 +382,24 @@ def exploration():
     )
 
 
-def rehearsal(expected):
-    """The exploration-set rehearsal of the solo stage and the analysis.
+def rehearsal(run, expected, complete):
+    """A rehearsal of the solo stage and the analysis on the exploration pairs.
 
     Rechecks the solo table against the LRC-00 archive, then repeats the judgement from the
-    committed pair-frame and solo tables and compares every transplant with the stored table.
+    committed pair-frame and solo tables and compares every transplant with the stored
+    table. complete says whether the stored table was written by the current analysis: if
+    not, only the judgements are compared, which is how a later correction shows its reach.
     """
     sys.path.insert(0, str(FOLLOW))
     import analyze
+    import freeze
 
-    run = "explore_v06"
     rows = panel(run)
     for old, new in zip(panel("explore_v04"), rows):
         require(
             all(old[k] == new[k] for k in ["family", "sample", "pair", "a", "b", "ratio_c"])
             and all(old["lo_" + r] == new["lo_" + r] for r in SHARED + ["D"]),
-            "the rehearsal's context stage differs from the rerun",
+            f"the context stage of {run} differs from the rerun",
         )
     for r in rows:
         r["pair"], r["sample"], r["valid"] = int(r["pair"]), int(r["sample"]), 1
@@ -409,10 +412,9 @@ def rehearsal(expected):
 
     solo = {(int(r["precision"]), int(r["pair"]), r["mode"]): r for r in table(run, "explore_solo.csv")}
     require(len(solo) == 1024, "solo panel")
-    require(
-        all(float(c["reverse_max_abs"]) <= 1e-9 for c in table(run, "explore_solo_checks.csv")),
-        "solo full-swap check",
-    )
+    # One row per forward pass and precision. The tolerance applies to FP64 only.
+    swap = freeze.solo_checks(FOLLOW / "data" / run / "explore_solo_checks.csv", 256)
+    require({k: f"{v:.1e}" for k, v in swap.items()} == expected["swap"], f"solo full swap: {swap}")
     worst = {}
     for precision, name, size in [(64, "double", 2048), (32, "swap", 9216)]:
         gap, tops, seen = 0.0, 0, 0
@@ -448,16 +450,58 @@ def rehearsal(expected):
                 require(
                     (old["function_" + end], old["word_" + end], old["near_" + end])
                     == (u["function"][end][0], u["word"][end][0], str(int(u["word"][end][1])))
-                    and (old["h1_" + end], old["h2_" + end]) == (u["h1"][end], u["h2"][end]),
-                    f"stored judgement: {rule} {u['pair']} {u['component']} {end}",
+                    and (old["h1_" + end], old["h2_" + end]) == (u["h1"][end], u["h2"][end])
+                    and all(
+                        old[f"label_{end}_{task}"] == name + (f": {reason}" if reason else "")
+                        for (e, task), (name, reason) in u["label"].items()
+                        if e == end
+                    ),
+                    f"stored judgement: {run} {rule} {u['pair']} {u['component']} {end}",
+                )
+            if complete:
+                big = "" if u["big"] is None else str(int(u["big"]))
+                require(
+                    (old["big_move"], old["nonspecific"], old["frames"])
+                    == (big, str(int(u["nonspecific"])), str(u["frames"]))
+                    and all(
+                        float(old["e_" + f]) == v[u["component"]]
+                        and float(old["control_" + f]) == v[analyze.CONTROL[u["component"]]]
+                        for f, v in result["values"][u["pair"]].items()
+                    ),
+                    f"stored transplant: {run} {rule} {u['pair']} {u['component']}",
                 )
         got["tasks"] = result["tasks"]
-        require(got == expected[rule], f"rehearsal under {analyze.RULES[rule]}: {got}")
-        print(
-            f"LRC-00-B rehearsal (exploration pairs, not a result), {analyze.RULES[rule]}: "
-            f"tasks {got['tasks']}, hypothesis 1 candidates {got['h1'][0]} cases {got['h1'][1]}, "
-            f"hypothesis 2 candidates {got['h2'][0]} cases {got['h2'][1]}"
-        )
+        require(got == expected[rule], f"{run} under {analyze.RULES[rule]}: {got}")
+        if rule == "eligible":
+            # The figures quoted in the run log of protocol.md.
+            units = result["units"]
+            why = Counter(
+                (u["component"], end, reason)
+                for u in units
+                for (end, _), (_, reason) in u["label"].items()
+            )
+            words = Counter((u["component"], end, *u["word"][end]) for u in units for end in "AB")
+            donor = [
+                round(median(v[f]["donor"] for v in result["values"].values() if f in v), 2)
+                for f in TARGET
+            ]
+            quoted = dict(
+                undecided=sum(u["function"][end][0] == "undecided" for u in units for end in "AB"),
+                control=(why["rest", "A", analyze.REASONS[2]], why["rest", "B", analyze.REASONS[2]]),
+                pc1_a=tuple(why["pc1", "A", analyze.REASONS[i]] for i in (0, 3, 2)),
+                nonspecific=sum(u["nonspecific"] for u in units),
+                donor=(min(donor), max(donor)),
+                pc1_word=(words["pc1", "A", "same", True], *(sum(words["pc1", "A", k, n] for n in (True, False)) for k in ("different", "close call"))),
+                rest_word=(words["rest", "B", "same", True], *(sum(words["rest", "B", k, n] for n in (True, False)) for k in ("different", "close call"))),
+                rest_b_cases=sum(u["h1"]["B"] == "case" for u in units if u["component"] == "rest"),
+            )
+            require(quoted == expected["quoted"], f"{run}, figures in the run log: {quoted}")
+        if complete:
+            print(
+                f"LRC-00-B rehearsal {run} (exploration pairs, not a result), {analyze.RULES[rule]}: "
+                f"tasks {got['tasks']}, hypothesis 1 candidates {got['h1'][0]} cases {got['h1'][1]}, "
+                f"hypothesis 2 candidates {got['h2'][0]} cases {got['h2'][1]}"
+            )
 
 
 def confirmation_ids():
@@ -512,15 +556,26 @@ if __name__ == "__main__":
     exploration()
     acceptance()
     withheld = "withheld: no task keeps two families (conditions 1 to 3)"
-    rehearsal(
-        {
-            "archive": {64: (0, "3.2e-08"), 32: (1, "7.6e-05")},
-            "eligible": {
-                "tasks": ["C", "K"],
-                "h1": (361, 14, "observed"),
-                "h2": (130, 3, "not observed; 95% upper bound on the proportion 0.066"),
-            },
-            "both_ends": {"tasks": [], "h1": (0, 0, withheld), "h2": (0, 0, withheld)},
-        }
-    )
+    figures = {
+        "archive": {64: (0, "3.2e-08"), 32: (1, "7.6e-05")},
+        "swap": {32: "0.0e+00", 64: "4.7e-14"},
+        "eligible": {
+            "tasks": ["C", "K"],
+            "h1": (361, 14, "observed"),
+            "h2": (130, 3, "not observed; 95% upper bound on the proportion 0.066"),
+        },
+        "both_ends": {"tasks": [], "h1": (0, 0, withheld), "h2": (0, 0, withheld)},
+        "quoted": dict(
+            undecided=388,
+            control=(137, 107),
+            pc1_a=(56, 52, 48),
+            nonspecific=0,
+            donor=(0.47, 0.58),
+            pc1_word=(186, 30, 15),
+            rest_word=(177, 40, 10),
+            rest_b_cases=14,
+        ),
+    }
+    # explore_v06 was written before the corrections of protocol v0.7: its judgements stand.
+    rehearsal("explore_v06", figures, complete=False)
     confirmation_ids()

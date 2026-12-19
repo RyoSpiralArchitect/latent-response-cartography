@@ -20,8 +20,8 @@ from torch.nn.functional import normalize as unit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pilot as P
 import context as C
-
-BATCH = 32  # pairs per forward pass, as in swap.py
+import freeze
+from freeze import BATCH
 
 
 def measure(m, pairs, stage, precision):
@@ -116,16 +116,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", choices=["explore", "confirm", "smoke"], required=True)
     stage = parser.parse_args().stage
-    if stage == "confirm" and os.environ.get("LRC00B_CONFIRM") != "frozen":
-        raise SystemExit(
-            "The confirmation pairs run once, after the code and ID list are committed."
-        )
+    freeze.authorize("solo", stage, t.get_num_threads())
     start = time.time()
     explore_pairs, used = C.lrc00_ids()
-    if stage == "confirm":
-        pairs = C.confirm_pairs(used)
-    else:
-        pairs = explore_pairs[:8] if stage == "smoke" else explore_pairs
+    held_out = C.confirm_pairs(used)
+    pairs = (held_out if stage == "confirm" else explore_pairs)[: freeze.PAIRS[stage]]
+    assert len(pairs) == freeze.PAIRS[stage]
     rows, checks, axis = [], [], {}
     for precision in (32, 64):
         m = P.model(143000)
@@ -157,6 +153,9 @@ def main():
     )
     (P.out / f"{stage}_solo_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(json.dumps(meta, indent=2))
+    # The tables are kept either way. A failed check ends the run here, before the context
+    # stage measures anything.
+    freeze.solo_checks(P.out / f"{stage}_solo_checks.csv", len(pairs))
 
 
 if __name__ == "__main__":
