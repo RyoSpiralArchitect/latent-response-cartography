@@ -1,0 +1,78 @@
+LRC-00-B explore gate
+commit bfef26735347c9daad5e17fd5751ee62a7e48a26  dirty files 0  torch 2.12.1+cpu  python 3.12.14  threads 16
+pairs 256  frames 64  axis explained 0.9423  sampling matches archive True
+
+[2] identity and full-swap checks
+frames 64  invalid 0  identity max 0.00e+00  full max over K frames 1.17e-13 (n=24)
+
+[1] task competence, [3] mediation
+family  pair-frames  LO_A>=1  LO_B<=-1  S>=1  eligible  med LO_A  med LO_B  med S  med mu  med ratio_c
+C1             2048    0.775     0.786  0.955     0.565     5.068    -5.346  8.224   0.928        0.097
+C2             2048    0.685     0.713  0.706     0.447     3.316    -3.768  6.349   0.971        0.435  <- condition 1
+C3             2048    0.724     0.723  0.760     0.468     4.257    -4.443  7.517    0.94        0.808  <- condition 1
+task C: 1 valid families
+K1             2048    0.762     0.424  0.740     0.272     3.525    -0.175  3.716     1.0        0.111  <- condition 1
+K2             2048    0.729     0.577  0.824     0.363     5.211    -1.727  5.441     1.0        0.171  <- condition 1
+K3             2048    0.643     0.763  0.814     0.433     3.324    -4.728  6.759     1.0        0.366  <- condition 1
+task K: 0 valid families
+
+normalised effect e on eligible pair-frames (descriptive)
+family  move   n      median e  e<=0.2  e>=0.8
+C1      pc1     1157     0.011   1015/1157 (0.877)      2/1157 (0.002)
+C1      rest    1157     0.991      3/1157 (0.003)   1007/1157 (0.870)
+C1      flip    1157     0.018    948/1157 (0.819)     40/1157 (0.035)
+C1      rand    1157     0.012    956/1157 (0.826)     31/1157 (0.027)
+C1      donor   1157     0.492     75/1157 (0.065)     76/1157 (0.066)
+C2      pc1      915     0.041     687/915 (0.751)       7/915 (0.008)
+C2      rest     915     0.971       8/915 (0.009)     731/915 (0.799)
+C2      flip     915     0.038     683/915 (0.746)      63/915 (0.069)
+C2      rand     915     0.056     632/915 (0.691)      60/915 (0.066)
+C2      donor    915     0.488      88/915 (0.096)     102/915 (0.111)
+C3      pc1      959      0.06     720/959 (0.751)       9/959 (0.009)
+C3      rest     959     0.933       8/959 (0.008)     690/959 (0.719)
+C3      flip     959     0.067     701/959 (0.731)      80/959 (0.083)
+C3      rand     959     0.113     590/959 (0.615)      73/959 (0.076)
+C3      donor    959     0.481     117/959 (0.122)     115/959 (0.120)
+K1      pc1      557    -0.001     526/557 (0.944)       9/557 (0.016)
+K1      rest     557     0.995      19/557 (0.034)     493/557 (0.885)
+K1      flip     557     0.008     506/557 (0.908)      14/557 (0.025)
+K1      rand     557     0.002     484/557 (0.869)      20/557 (0.036)
+K1      donor    557     0.429     146/557 (0.262)      82/557 (0.147)
+K2      pc1      743      -0.0     619/743 (0.833)      34/743 (0.046)
+K2      rest     743     0.997      39/743 (0.052)     646/743 (0.869)
+K2      flip     743     0.014     610/743 (0.821)      18/743 (0.024)
+K2      rand     743     0.007     618/743 (0.832)      38/743 (0.051)
+K2      donor    743     0.506     118/743 (0.159)     129/743 (0.174)
+K3      pc1      886     0.004     680/886 (0.767)      78/886 (0.088)
+K3      rest     886     0.999       9/886 (0.010)     826/886 (0.932)
+K3      flip     886     0.026     647/886 (0.730)      83/886 (0.094)
+K3      rand     886     0.018     671/886 (0.757)      81/886 (0.091)
+K3      donor    886     0.628      69/886 (0.078)     257/886 (0.290)
+
+off-target families: |LO - LO_A| in nats on frames with LO_A >= 1 (descriptive)
+family  med LO_A  LO_A>=1        B     pc1    rest    flip    rand   donor
+O1         1.549  1344/2048 (0.656)   0.321   0.038   0.125    0.03   0.055   0.118
+O2         3.807  1486/2048 (0.726)   0.882    0.08    0.12   0.053   0.066    0.12
+
+LRC-00 solo PC1 class of each pair vs in-context effect (descriptive)
+class   pairs  task  move  n      median e
+A         171  C     pc1    2018  0.032
+A         171  C     rest   2018  0.976
+A         171  K     pc1    1475  0.0
+A         171  K     rest   1475  0.998
+other      41  C     pc1     500  0.047
+other      41  C     rest    500  0.957
+other      41  K     pc1     376  0.001
+other      41  K     rest    376  0.999
+shared     40  C     pc1     470  0.023
+shared     40  C     rest    470  0.963
+shared     40  K     pc1     286  0.002
+shared     40  K     rest    286  0.996
+B           4  C     pc1      43  0.118
+B           4  C     rest     43  0.957
+B           4  K     pc1      49  -0.013
+B           4  K     rest     49  0.989
+
+GATE STOP
+ - task C: 1 valid families (need 2)
+ - task K: 0 valid families (need 2)

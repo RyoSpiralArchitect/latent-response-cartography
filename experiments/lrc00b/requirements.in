@@ -1,0 +1,6 @@
+# Same pins as experiments/lrc00/requirements.txt, without the plotting stack.
+# Resolve with the CPU build of torch. The resolved lock is requirements.lock.
+torch==2.12.1
+transformers==5.13.0
+safetensors==0.8.0
+numpy==2.2.3
