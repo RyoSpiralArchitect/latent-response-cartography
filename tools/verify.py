@@ -231,8 +231,60 @@ def stopped_gate():
         )
 
 
+def rerun_gate():
+    """The exploration rerun under protocol v0.4: same numbers, and the effect in both strata."""
+    old = {(r["family"], r["sample"], r["pair"]): r for r in frames("explore_v03")}
+    rows = frames("explore_v04")
+    shared = ["A", "B", "full", "pc1", "rest", "flip", "rand", "donor"]
+    require(
+        all(
+            r["lo_" + run] == old[r["family"], r["sample"], r["pair"]]["lo_" + run]
+            for r in rows
+            for run in shared
+        ),
+        "the rerun differs from the stopped run",
+    )
+    require(all(r["lo_D"] for r in rows), "log-odds of the donor run")
+    expected = {  # frames, median e of pc1, of rest, median S: both ends, then difference only
+        "C1": ((1157, 0.011, 0.991, 14.11), (659, 0.035, 0.974, 3.17)),
+        "C2": ((915, 0.041, 0.971, 13.95), (391, 0.114, 0.877, 6.26)),
+        "C3": ((959, 0.06, 0.933, 16.95), (489, 0.088, 0.885, 4.84)),
+        "K1": ((557, -0.001, 0.995, 8.92), (776, -0.0, 0.997, 4.71)),
+        "K2": ((743, -0.0, 0.997, 11.45), (790, 0.001, 1.001, 5.3)),
+        "K3": ((886, 0.004, 0.999, 13.29), (640, -0.02, 0.991, 5.14)),
+    }
+    for family, target in expected.items():
+        got = []
+        for ends in (True, False):
+            panel = [
+                r
+                for r in rows
+                if r["family"] == family and r["diff"] and r["ends"] == ends
+            ]
+            effect = [
+                round(
+                    median(
+                        (float(r["lo_A"]) - float(r["lo_" + move])) / r["s"]
+                        for r in panel
+                    ),
+                    3,
+                )
+                for move in ("pc1", "rest")
+            ]
+            got.append((len(panel), *effect, round(median(r["s"] for r in panel), 2)))
+        require(tuple(got) == target, f"LRC-00-B strata {family}: {got}")
+    for i, label in enumerate(["both ends      ", "difference only"]):
+        pc1, rest, scale = ([t[i][k] for t in expected.values()] for k in (1, 2, 3))
+        print(
+            f"LRC-00-B rerun, {label}  median e per family: "
+            f"pc1 {min(pc1)} .. {max(pc1)}, rest {min(rest)} .. {max(rest)}; "
+            f"median S {min(scale)} .. {max(scale)}"
+        )
+
+
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
-    check_archive(FOLLOW, 7)
+    check_archive(FOLLOW, 13)
     stopped_gate()
+    rerun_gate()
