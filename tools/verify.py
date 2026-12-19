@@ -496,6 +496,19 @@ def rehearsal(run, expected, complete):
                 rest_b_cases=sum(u["h1"]["B"] == "case" for u in units if u["component"] == "rest"),
             )
             require(quoted == expected["quoted"], f"{run}, figures in the run log: {quoted}")
+        # Small moves among the units whose word differs from A, whatever the function,
+        # and the pairs in which each family is valid.
+        small = Counter(
+            (u["component"], u["function"]["A"][0] == "undecided")
+            for u in result["units"]
+            if u["word"]["A"][0] == "different" and u["big"] is False
+        )
+        valid = Counter(f for v in result["values"].values() for f in v)
+        seen = dict(
+            small={c: (small[c, False] + small[c, True], small[c, True]) for c in analyze.CONTROL},
+            valid=[valid[f] for f in TARGET],
+        )
+        require(seen == expected["reach"][rule], f"{run} under {analyze.RULES[rule]}: {seen}")
         if complete:
             print(
                 f"LRC-00-B rehearsal {run} (exploration pairs, not a result), {analyze.RULES[rule]}: "
@@ -552,7 +565,7 @@ def acceptance():
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
-    check_archive(FOLLOW, 27)
+    check_archive(FOLLOW, 39)
     exploration()
     acceptance()
     withheld = "withheld: no task keeps two families (conditions 1 to 3)"
@@ -576,6 +589,17 @@ if __name__ == "__main__":
             rest_b_cases=14,
         ),
     }
+    figures["reach"] = {
+        "eligible": dict(small={"pc1": (23, 15), "rest": (62, 21)}, valid=[251, 238, 253, 173, 212, 204]),
+        "both_ends": dict(small={"pc1": (16, 16), "rest": (5, 5)}, valid=[130, 0, 0, 0, 0, 0]),
+    }
     # explore_v06 was written before the corrections of protocol v0.7: its judgements stand.
+    # explore_v07 repeats the run with the corrected code, on tables that did not change.
+    for name in ("accept.txt", "environment.txt", "explore_frames.csv", "explore_solo.csv", "explore_solo_checks.csv"):
+        require(
+            (FOLLOW / "data/explore_v06" / name).read_bytes() == (FOLLOW / "data/explore_v07" / name).read_bytes(),
+            f"runs 3 and 4 differ: {name}",
+        )
     rehearsal("explore_v06", figures, complete=False)
+    rehearsal("explore_v07", figures, complete=True)
     confirmation_ids()
