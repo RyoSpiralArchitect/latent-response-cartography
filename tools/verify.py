@@ -5,6 +5,7 @@ No model or packages.
 
 import csv
 import hashlib
+import sys
 from pathlib import Path
 from statistics import median
 
@@ -380,6 +381,85 @@ def exploration():
     )
 
 
+def rehearsal(expected):
+    """The exploration-set rehearsal of the solo stage and the analysis.
+
+    Rechecks the solo table against the LRC-00 archive, then repeats the judgement from the
+    committed pair-frame and solo tables and compares every transplant with the stored table.
+    """
+    sys.path.insert(0, str(FOLLOW))
+    import analyze
+
+    run = "explore_v06"
+    rows = panel(run)
+    for old, new in zip(panel("explore_v04"), rows):
+        require(
+            all(old[k] == new[k] for k in ["family", "sample", "pair", "a", "b", "ratio_c"])
+            and all(old["lo_" + r] == new["lo_" + r] for r in SHARED + ["D"]),
+            "the rehearsal's context stage differs from the rerun",
+        )
+    for r in rows:
+        r["pair"], r["sample"], r["valid"] = int(r["pair"]), int(r["sample"]), 1
+        r["ratio_c"] = float(r["ratio_c"])
+        for k in list(r):
+            if k.startswith("lo_"):
+                r[k] = float(r[k])
+        r["eligible"], r["both_ends"] = int(r["diff"]), int(r["ends"])
+        r["usable"] = int(r["lo_A"] >= 1)
+
+    solo = {(int(r["precision"]), int(r["pair"]), r["mode"]): r for r in table(run, "explore_solo.csv")}
+    require(len(solo) == 1024, "solo panel")
+    require(
+        all(float(c["reverse_max_abs"]) <= 1e-9 for c in table(run, "explore_solo_checks.csv")),
+        "solo full-swap check",
+    )
+    worst = {}
+    for precision, name, size in [(64, "double", 2048), (32, "swap", 9216)]:
+        gap, tops, seen = 0.0, 0, 0
+        for old in data(name, size):
+            if old["condition"] == "solo" and float(old["t"]) == 1:
+                new = solo[precision, int(old["pair"]), old["mode"]]
+                require((new["a"], new["b"]) == (old["a"], old["b"]), "solo pairs")
+                seen += 1
+                tops += any(new[k] != old[k] for k in ("top", "top_a", "top_b"))
+                gap = max(
+                    [gap]
+                    + [abs(float(new[k]) - float(old[k])) for k in ("js_a", "js_b", "js_ab", "ratio")]
+                )
+        require(seen == 512, "solo rows in the archive")
+        worst[precision] = (tops, f"{gap:.1e}")
+    require(worst == expected["archive"], f"solo stage against the archive: {worst}")
+
+    stored = {(r["rule"], int(r["pair"]), r["component"]): r for r in table(run, "explore_transplants.csv")}
+    require(len(stored) == 2 * 256 * 2, "transplant table")
+    for rule in analyze.RULES:
+        result = analyze.analyse(rows, solo, rule)
+        got = {}
+        for name in ("h1", "h2"):
+            tags = [u[name][end] for u in result["units"] for end in analyze.ENDS]
+            got[name] = (
+                tags.count("case") + tags.count("candidate"),
+                tags.count("case"),
+                result["verdict"][name],
+            )
+        for u in result["units"]:
+            old = stored[rule, u["pair"], u["component"]]
+            for end in analyze.ENDS:
+                require(
+                    (old["function_" + end], old["word_" + end], old["near_" + end])
+                    == (u["function"][end][0], u["word"][end][0], str(int(u["word"][end][1])))
+                    and (old["h1_" + end], old["h2_" + end]) == (u["h1"][end], u["h2"][end]),
+                    f"stored judgement: {rule} {u['pair']} {u['component']} {end}",
+                )
+        got["tasks"] = result["tasks"]
+        require(got == expected[rule], f"rehearsal under {analyze.RULES[rule]}: {got}")
+        print(
+            f"LRC-00-B rehearsal (exploration pairs, not a result), {analyze.RULES[rule]}: "
+            f"tasks {got['tasks']}, hypothesis 1 candidates {got['h1'][0]} cases {got['h1'][1]}, "
+            f"hypothesis 2 candidates {got['h2'][0]} cases {got['h2'][1]}"
+        )
+
+
 def confirmation_ids():
     """The committed confirmation pairs: 512 pairs of new vocabulary IDs. Not yet run."""
     with (FOLLOW / "confirm_ids.csv").open(newline="", encoding="utf-8") as f:
@@ -428,7 +508,19 @@ def acceptance():
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
-    check_archive(FOLLOW, 15)
+    check_archive(FOLLOW, 27)
     exploration()
     acceptance()
+    withheld = "withheld: no task keeps two families (conditions 1 to 3)"
+    rehearsal(
+        {
+            "archive": {64: (0, "3.2e-08"), 32: (1, "7.6e-05")},
+            "eligible": {
+                "tasks": ["C", "K"],
+                "h1": (361, 14, "observed"),
+                "h2": (130, 3, "not observed; 95% upper bound on the proportion 0.066"),
+            },
+            "both_ends": {"tasks": [], "h1": (0, 0, withheld), "h2": (0, 0, withheld)},
+        }
+    )
     confirmation_ids()
