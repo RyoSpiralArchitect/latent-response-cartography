@@ -1,19 +1,34 @@
-"""LRC-00-B gate on the context stage. Standard library only.
+"""LRC-00-B gate on the context stage. Standard library only, Python 3.12.
 
-Reads data/<stage>_context.csv, data/<stage>_checks.csv and lrc00/double.csv from the
-current directory and applies withholding conditions 1 to 3 of protocol.md.
+Reads data/<stage>_context.csv, data/<stage>_checks.csv, data/<stage>_meta.json and
+lrc00/double.csv from the current directory. Writes data/<stage>_frames.csv, one row per
+pair and frame, and applies withholding conditions 1 to 3 of protocol.md.
+
+The verdict uses the difference rule (sep >= 2, S >= 1). The both-ends rule of protocol
+v0.1 to v0.3 (LO_A >= 1, LO_B <= -1, S >= 1) is reported next to it and never stops a run.
 """
 
 import csv
 import json
 import sys
-from collections import defaultdict
 from pathlib import Path
-from statistics import median
+from statistics import StatisticsError, correlation, median
 
 ON = {"C": ["C1", "C2", "C3"], "K": ["K1", "K2", "K3"]}
 OFF = ["O1", "O2"]
+FAMILIES = ON["C"] + ON["K"] + OFF
 MOVES = ["pc1", "rest", "flip", "rand", "donor"]
+RUNS = ["A", "B", "D", "full"] + MOVES
+FIELDS = (
+    ["stage", "family", "sample", "pair", "a", "b", "valid"]
+    + ["lo_" + run for run in RUNS]
+    + ["ratio_c", "sep", "mid", "s", "eligible", "both_ends", "usable"]
+)
+STRATA = [
+    ("all", lambda r: True),
+    ("both-ends", lambda r: r["both_ends"]),
+    ("diff-only", lambda r: not r["both_ends"]),
+]
 
 
 def load(path):
@@ -26,25 +41,87 @@ def med(values, digits=3):
     return round(median(values), digits) if values else "n/a"
 
 
+def rate(flags):
+    flags = list(flags)
+    return f"{sum(flags) / len(flags):.3f}" if flags else "n/a"
+
+
 def share(flags):
     flags = list(flags)
-    return f"{sum(flags)}/{len(flags)}" + (
-        f" ({sum(flags) / len(flags):.3f})" if flags else ""
-    )
+    return f"{sum(flags)}/{len(flags)}" + (f" ({rate(flags)})" if flags else "")
+
+
+def quantile(values, q):
+    values = sorted(values)
+    return values[int(q * (len(values) - 1))]
+
+
+def frames(stage):
+    """One row per pair and frame: every log-odds, both eligibility rules, the O-frame rule."""
+    bad = {
+        (c["family"], int(c["sample"]))
+        for c in load(f"data/{stage}_checks.csv")
+        if c["valid"] != "1"
+    }
+    table = {}
+    for r in load(f"data/{stage}_context.csv"):
+        key = (FAMILIES.index(r["family"]), int(r["sample"]), int(r["pair"]))
+        row = table.setdefault(
+            key,
+            dict(
+                stage=r["stage"],
+                family=r["family"],
+                sample=key[1],
+                pair=key[2],
+                a=r["a"],
+                b=r["b"],
+                ratio_c=float(r["ratio_c"]),
+            ),
+        )
+        row["lo_" + r["recipe"]] = float(r["lo"])
+    rows = []
+    for key in sorted(table):
+        row = table[key]
+        A, B = row["lo_A"], row["lo_B"]
+        row["valid"] = int((row["family"], row["sample"]) not in bad)
+        row["sep"] = A - B
+        row["mid"] = (A + B) / 2
+        row["s"] = A - row["lo_full"]
+        if row["family"] in OFF:
+            row["usable"] = int(A >= 1)
+        else:
+            row["eligible"] = int(row["sep"] >= 2 and row["s"] >= 1)
+            row["both_ends"] = int(A >= 1 and B <= -1 and row["s"] >= 1)
+        rows.append(row)
+    with Path(f"data/{stage}_frames.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, FIELDS, restval="")
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
+
+
+def judge(task, eligible, population, mu):
+    """Withholding conditions 1 and 3 for one family. mu is None when no frame qualifies."""
+    if 2 * eligible < population:
+        return False, "  <- condition 1"
+    if task == "C" and (mu is None or mu < 0.25):
+        return False, "  <- condition 3"
+    return True, ""
+
+
+def effect(row, move):
+    return (row["lo_A"] - row["lo_" + move]) / row["s"]
 
 
 def main():
     stage = sys.argv[1] if len(sys.argv) > 1 else "explore"
     checks = load(f"data/{stage}_checks.csv")
     meta = json.loads(Path(f"data/{stage}_meta.json").read_text())
-    lo = defaultdict(dict)
-    ratio = {}
-    for r in load(f"data/{stage}_context.csv"):
-        key = (r["family"], int(r["sample"]), int(r["pair"]))
-        lo[key][r["recipe"]] = float(r["lo"])
-        ratio[key] = float(r["ratio_c"])
-    bad = {(c["family"], int(c["sample"])) for c in checks if c["valid"] != "1"}
-    reasons = []
+    rows = frames(stage)
+    good = [r for r in rows if r["valid"]]
+    bad = sorted({(r["family"], r["sample"]) for r in rows if not r["valid"]})
+    on = {f: [r for r in good if r["family"] == f] for fs in ON.values() for f in fs}
+    reasons, secondary = [], []
 
     print(f"LRC-00-B {stage} gate")
     print(
@@ -56,6 +133,7 @@ def main():
         f"axis explained {meta['axis_explained']:.4f}  "
         f"sampling matches archive {meta['rng_matches_archive']}"
     )
+    print(f"pair-frame table: data/{stage}_frames.csv, {len(rows)} rows")
 
     print("\n[2] identity and full-swap checks")
     exact = [float(c["full_max_abs"]) for c in checks if c["full_max_abs"]]
@@ -65,70 +143,122 @@ def main():
         f"full max over K frames {max(exact):.2e} (n={len(exact)})"
     )
     if bad:
-        reasons.append(f"condition 2: {len(bad)} invalid frames {sorted(bad)}")
+        reasons.append(f"condition 2: {len(bad)} invalid frames {bad}")
 
-    print("\n[1] task competence, [3] mediation")
+    print("\n[1] task competence, [3] mediation: difference rule (sep >= 2, S >= 1)")
     print(
-        "family  pair-frames  LO_A>=1  LO_B<=-1  S>=1  eligible  "
-        "med LO_A  med LO_B  med S  med mu  med ratio_c"
+        "family  pair-frames  sep>=2   S>=1  eligible  both-ends  diff-only  "
+        "med sep  med mid  frame mid min..max  med S  med mu  med ratio_c"
     )
-    eligible = {}
-    valid = {}
     for task, families in ON.items():
+        count = 0
         for family in families:
-            keys = [k for k in lo if k[0] == family and (k[0], k[1]) not in bad]
-            A = {k: lo[k]["A"] for k in keys}
-            B = {k: lo[k]["B"] for k in keys}
-            S = {k: lo[k]["A"] - lo[k]["full"] for k in keys}
-            clean = [k for k in keys if A[k] >= 1 and B[k] <= -1]
-            ok = [k for k in clean if S[k] >= 1]
-            for k in ok:
-                eligible[k] = S[k]
-            mu = med(S[k] / (A[k] - B[k]) for k in clean)
-            rate = len(ok) / len(keys) if keys else 0.0
-            valid[family] = rate >= 0.5
-            note = ""
-            if not valid[family]:
-                note = "  <- condition 1"
-            elif task == "C" and (mu == "n/a" or mu < 0.25):
-                valid[family] = False
-                note = "  <- condition 3"
+            keys = on[family]
+            new = [r for r in keys if r["eligible"]]
+            wide = [r["s"] / r["sep"] for r in keys if r["sep"] >= 2]
+            ok, note = judge(task, len(new), len(keys), median(wide) if wide else None)
+            count += ok
+            by_frame = [
+                median(r["mid"] for r in keys if r["sample"] == s)
+                for s in sorted({r["sample"] for r in keys})
+            ]
+            spread = f"{min(by_frame):.1f}..{max(by_frame):.1f}" if by_frame else "n/a"
             print(
-                f"{family:6}  {len(keys):11}  "
-                f"{sum(A[k] >= 1 for k in keys) / max(len(keys), 1):7.3f}  "
-                f"{sum(B[k] <= -1 for k in keys) / max(len(keys), 1):8.3f}  "
-                f"{sum(S[k] >= 1 for k in keys) / max(len(keys), 1):4.3f}  "
-                f"{rate:8.3f}  {med(A.values()):8}  {med(B.values()):8}  "
-                f"{med(S.values()):5}  {mu:6}  "
-                f"{med(ratio[k] for k in keys):11}{note}"
+                f"{family:6}  {len(keys):11}  {rate(r['sep'] >= 2 for r in keys):>6}  "
+                f"{rate(r['s'] >= 1 for r in keys):>5}  {rate(r['eligible'] for r in keys):>8}  "
+                f"{rate(r['both_ends'] for r in keys):>9}  "
+                f"{rate(r['eligible'] and not r['both_ends'] for r in keys):>9}  "
+                f"{med(r['sep'] for r in keys):7}  {med(r['mid'] for r in keys):7}  "
+                f"{spread:>18}  {med(r['s'] for r in keys):5}  {med(wide):6}  "
+                f"{med(r['ratio_c'] for r in keys):11}{note}"
             )
-        count = sum(valid[f] for f in families)
         print(f"task {task}: {count} valid families")
         if count < 2:
             reasons.append(f"task {task}: {count} valid families (need 2)")
 
-    print("\nnormalised effect e on eligible pair-frames (descriptive)")
-    print("family  move   n      median e  e<=0.2  e>=0.8")
-    for family in [f for fs in ON.values() for f in fs]:
-        keys = [k for k in eligible if k[0] == family]
-        for move in MOVES:
-            e = [(lo[k]["A"] - lo[k][move]) / eligible[k] for k in keys]
-            print(
-                f"{family:6}  {move:5}  {len(e):5}  {med(e):8}  "
-                f"{share(x <= 0.2 for x in e):>18}  {share(x >= 0.8 for x in e):>18}"
+    print("\nsecondary: both-ends rule of v0.1 to v0.3 (LO_A >= 1, LO_B <= -1, S >= 1)")
+    print("family  LO_A>=1  LO_B<=-1  eligible  med mu")
+    for task, families in ON.items():
+        count = 0
+        for family in families:
+            keys = on[family]
+            clean = [
+                r["s"] / r["sep"] for r in keys if r["lo_A"] >= 1 and r["lo_B"] <= -1
+            ]
+            ok, note = judge(
+                task,
+                sum(r["both_ends"] for r in keys),
+                len(keys),
+                median(clean) if clean else None,
             )
+            count += ok
+            print(
+                f"{family:6}  {rate(r['lo_A'] >= 1 for r in keys):>7}  "
+                f"{rate(r['lo_B'] <= -1 for r in keys):>8}  "
+                f"{rate(r['both_ends'] for r in keys):>8}  {med(clean):6}{note}"
+            )
+        print(f"task {task}: {count} valid families")
+        if count < 2:
+            secondary.append(f"task {task}")
+
+    print("\ncentre of the two responses and the cue-free D run (descriptive)")
+    print(
+        "family  med mid  med LO_D  med |mid|  p90 |mid|  max |mid|  "
+        "med |mid-LO_D|  rank corr  med LO_A-LO_D  med LO_D-LO_B"
+    )
+    for family, keys in on.items():
+        size = [abs(r["mid"]) for r in keys]
+        with_d = [r for r in keys if "lo_D" in r]
+        try:
+            corr = round(
+                correlation(
+                    [r["mid"] for r in with_d],
+                    [r["lo_D"] for r in with_d],
+                    method="ranked",
+                ),
+                3,
+            )
+        except StatisticsError:
+            corr = "n/a"
+        print(
+            f"{family:6}  {med(r['mid'] for r in keys):7}  "
+            f"{med(r['lo_D'] for r in with_d):8}  {med(size):9}  "
+            f"{round(quantile(size, 0.9), 3) if size else 'n/a':9}  "
+            f"{round(max(size), 1) if size else 'n/a':9}  "
+            f"{med(abs(r['mid'] - r['lo_D']) for r in with_d):14}  {corr:9}  "
+            f"{med(r['lo_A'] - r['lo_D'] for r in with_d):13}  "
+            f"{med(r['lo_D'] - r['lo_B'] for r in with_d):13}"
+        )
+
+    print("\nnormalised effect e by stratum (descriptive; one unit is a pair-frame)")
+    print(
+        "family  move   stratum        n  median e  -0.2..0.2  0.8..1.2  "
+        "reverse  overshoot  between"
+    )
+    for family, keys in on.items():
+        for move in MOVES:
+            for name, member in STRATA:
+                e = [effect(r, move) for r in keys if r["eligible"] and member(r)]
+                print(
+                    f"{family:6}  {move:5}  {name:9}  {len(e):5}  {med(e):8}  "
+                    f"{rate(-0.2 <= x <= 0.2 for x in e):>9}  "
+                    f"{rate(0.8 <= x <= 1.2 for x in e):>8}  "
+                    f"{rate(x < -0.2 for x in e):>7}  {rate(x > 1.2 for x in e):>9}  "
+                    f"{rate(0.2 < x < 0.8 for x in e):>7}"
+                )
 
     print("\noff-target families: |LO - LO_A| in nats on frames with LO_A >= 1 (descriptive)")
     print("family  med LO_A  LO_A>=1   " + "  ".join(f"{m:>6}" for m in ["B"] + MOVES))
     for family in OFF:
-        keys = [k for k in lo if k[0] == family and (k[0], k[1]) not in bad]
-        usable = [k for k in keys if lo[k]["A"] >= 1]
+        keys = [r for r in good if r["family"] == family]
+        usable = [r for r in keys if r["usable"]]
         shifts = "  ".join(
-            f"{med(abs(lo[k][m] - lo[k]['A']) for k in usable):6}" for m in ["B"] + MOVES
+            f"{med(abs(r['lo_' + m] - r['lo_A']) for r in usable):6}"
+            for m in ["B"] + MOVES
         )
         print(
-            f"{family:6}  {med(lo[k]['A'] for k in keys):8}  "
-            f"{share(lo[k]['A'] >= 1 for k in keys):>16}  {shifts}"
+            f"{family:6}  {med(r['lo_A'] for r in keys):8}  "
+            f"{share(r['usable'] for r in keys):>16}  {shifts}"
         )
 
     if stage == "explore":
@@ -151,15 +281,20 @@ def main():
             for task, families in ON.items():
                 for move in ["pc1", "rest"]:
                     e = [
-                        (lo[k]["A"] - lo[k][move]) / eligible[k]
-                        for k in eligible
-                        if k[0] in families and k[2] in pairs
+                        effect(r, move)
+                        for family in families
+                        for r in on[family]
+                        if r["eligible"] and r["pair"] in pairs
                     ]
                     print(
                         f"{c:6}  {len(pairs):5}  {task:4}  {move:4}  {len(e):5}  {med(e)}"
                     )
 
-    print("\nGATE " + ("PASS" if not reasons else "STOP"))
+    print(
+        "\nsecondary analysis (both-ends rule): "
+        + ("withheld for " + ", ".join(secondary) if secondary else "available")
+    )
+    print("GATE " + ("PASS" if not reasons else "STOP"))
     for reason in reasons:
         print(" - " + reason)
 

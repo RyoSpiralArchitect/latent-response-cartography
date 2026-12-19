@@ -1,0 +1,7 @@
+rows 2048 vs 2048  same keys True  same pairs True
+max abs difference ratio  3.070e-09
+max abs difference js_ab  1.011e-13
+max abs difference js_a   3.433e-05
+max abs difference js_b   1.848e-05
+endpoints 1024  nearest-distribution changes 0  top-1 changes {'top': 0, 'top_a': 0, 'top_b': 0}
+ACCEPT yes

@@ -1,4 +1,7 @@
-"""Recompute the LRC-00 descriptive claims from the archived CSVs. No model or packages."""
+"""Recompute the LRC-00 claims and the LRC-00-B gate figures from the archived CSVs.
+
+No model or packages.
+"""
 
 import csv
 import hashlib
@@ -6,6 +9,7 @@ from pathlib import Path
 from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1] / "experiments" / "lrc00"
+FOLLOW = ROOT.parent / "lrc00b"
 
 
 def require(ok, label):
@@ -20,18 +24,18 @@ def data(name, size):
     return rows
 
 
-def check_archive():
+def check_archive(root=ROOT, count=27):
     names = set()
-    for line in (ROOT / "evidence.sha256").read_text().splitlines():
+    for line in (root / "evidence.sha256").read_text().splitlines():
         digest, name = line.split("  ", 1)
         require(name not in names, name)
         names.add(name)
         require(
-            hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest,
+            hashlib.sha256((root / name).read_bytes()).hexdigest() == digest,
             f"evidence changed: {name}",
         )
-    require(len(names) == 27, "evidence inventory")
-    print(f"Checked {len(names)} files")
+    require(len(names) == count, f"evidence inventory: {root.name}")
+    print(f"Checked {len(names)} files in {root.name}")
 
 
 def geometry():
@@ -158,6 +162,77 @@ def exchange(used):
     print("FP32 vs FP64: 0 nearest-distribution changes, 1 top-1 change")
 
 
+def frames(run):
+    """On-target rows of an LRC-00-B pair-frame table, with both eligibility rules recomputed."""
+    path = FOLLOW / "data" / run / "explore_frames.csv"
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["family"][0] in "CK"]
+    require(
+        len(rows) == 6 * 8 * 256
+        and len({(r["family"], r["sample"], r["pair"]) for r in rows}) == len(rows)
+        and all(r["valid"] == "1" for r in rows),
+        f"pair-frame keys: {run}",
+    )
+    for r in rows:
+        a, b, full = (float(r[k]) for k in ("lo_A", "lo_B", "lo_full"))
+        r["sep"], r["mid"], r["s"] = a - b, (a + b) / 2, a - full
+        r["ends"] = a >= 1 and b <= -1 and r["s"] >= 1
+        r["diff"] = r["sep"] >= 2 and r["s"] >= 1
+        require(
+            (r["both_ends"], r["eligible"]) == (str(int(r["ends"])), str(int(r["diff"]))),
+            f"stored eligibility: {run}",
+        )
+    return rows
+
+
+def share(rows, key):
+    return round(sum(r[key] for r in rows) / len(rows), 3)
+
+
+def stopped_gate():
+    """The exploration run that stopped at the gate, and the rule protocol v0.4 put in its place."""
+    rows = frames("explore_v03")
+    expected = {  # both-ends rule, difference rule, median separation
+        "C1": (0.565, 0.887, 9.17),
+        "C2": (0.447, 0.638, 6.99),
+        "C3": (0.468, 0.707, 8.76),
+        "K1": (0.272, 0.651, 3.72),
+        "K2": (0.363, 0.749, 5.44),
+        "K3": (0.433, 0.745, 6.76),
+    }
+    short = {"ends": 0, "diff": 0}
+    centres = []
+    for family, target in expected.items():
+        panel = [r for r in rows if r["family"] == family]
+        got = (
+            share(panel, "ends"),
+            share(panel, "diff"),
+            round(median(r["sep"] for r in panel), 2),
+        )
+        require(got == target, f"LRC-00-B eligibility {family}: {got}")
+        for sample in range(8):
+            frame = [r for r in panel if r["sample"] == str(sample)]
+            for key in short:
+                short[key] += 2 * sum(r[key] for r in frame) < len(frame)
+            if family[0] == "K":
+                centres.append(median(r["mid"] for r in frame))
+    require(short == {"ends": 27, "diff": 10}, f"frames below half: {short}")
+    require(
+        (round(min(centres), 1), round(max(centres), 1)) == (-5.9, 9.4),
+        "frame centres in the recall families",
+    )
+    far = {r["pair"] for r in rows if r["family"][0] == "C" and abs(r["mid"]) > 800}
+    require(far == {"32", "64", "240"}, "pairs with an extreme centre")
+    for key, label in [("ends", "both-ends rule "), ("diff", "difference rule")]:
+        rates = [target[key == "diff"] for target in expected.values()]
+        print(
+            f"LRC-00-B stopped run, {label}  eligible {min(rates)} .. {max(rates)}, "
+            f"{short[key]} of 48 frames below half"
+        )
+
+
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
+    check_archive(FOLLOW, 7)
+    stopped_gate()

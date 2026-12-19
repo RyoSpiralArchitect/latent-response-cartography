@@ -228,7 +228,7 @@ def main():
             # Donor: the same context with only the slot replaced by the next pair's B token.
             ids_d = ids_a.clone()
             ids_d[:, slot] = b.roll(-1)
-            h_d, _ = run(ids_d, slot)
+            h_d, logit_d = run(ids_d, slot)
             other = h_d - h_a
             other = unit(other - (other @ v)[:, None] * v)
             states = dict(
@@ -277,6 +277,7 @@ def main():
 
             record("A", logit_a, h_a)
             record("B", logit_b, h_b)
+            record("D", logit_d, h_d)
             _, same = run(ids_a, slot, h_a)
             identity = float((same.softmax(-1) - p_a).abs().max())
             full = ""
