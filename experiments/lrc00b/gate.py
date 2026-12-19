@@ -56,16 +56,22 @@ def quantile(values, q):
     return values[int(q * (len(values) - 1))]
 
 
-def frames(stage):
-    """One row per pair and frame: every log-odds, both eligibility rules, the O-frame rule."""
-    bad = {
-        (c["family"], int(c["sample"]))
-        for c in load(f"data/{stage}_checks.csv")
-        if c["valid"] != "1"
-    }
+def frames(stage, meta):
+    """One row per pair and frame: every log-odds, both eligibility rules, the O-frame rule.
+
+    Stops unless every frame has one check and every pair-frame has every run. The donor
+    run's log-odds may be absent from a whole table: the first exploration run did not keep it.
+    """
+    checks = load(f"data/{stage}_checks.csv")
+    checked = {(c["family"], int(c["sample"])) for c in checks}
+    if not len(checks) == len(checked) == meta["frames"]:
+        raise SystemExit(f"incomplete checks: {len(checks)} rows for {meta['frames']} frames")
+    bad = {(c["family"], int(c["sample"])) for c in checks if c["valid"] != "1"}
     table = {}
     for r in load(f"data/{stage}_context.csv"):
         key = (FAMILIES.index(r["family"]), int(r["sample"]), int(r["pair"]))
+        if (r["family"], key[1]) not in checked or "lo_" + r["recipe"] in table.get(key, {}):
+            raise SystemExit(f"unchecked frame or repeated run: {r['family']} {key[1:]}")
         row = table.setdefault(
             key,
             dict(
@@ -79,6 +85,15 @@ def frames(stage):
             ),
         )
         row["lo_" + r["recipe"]] = float(r["lo"])
+    need = {"lo_" + run for run in RUNS if run != "D"}
+    donor = {"lo_D" in row for row in table.values()}
+    if (
+        len(table) != meta["frames"] * meta["pairs"]
+        or {(FAMILIES[f], s) for f, s, _ in table} != checked
+        or any(not need <= row.keys() for row in table.values())
+        or len(donor) != 1
+    ):
+        raise SystemExit("incomplete panel: a pair-frame or one of its runs is missing")
     rows = []
     for key in sorted(table):
         row = table[key]
@@ -102,7 +117,7 @@ def frames(stage):
 
 def judge(task, eligible, population, mu):
     """Withholding conditions 1 and 3 for one family. mu is None when no frame qualifies."""
-    if 2 * eligible < population:
+    if population == 0 or 2 * eligible < population:
         return False, "  <- condition 1"
     if task == "C" and (mu is None or mu < 0.25):
         return False, "  <- condition 3"
@@ -115,9 +130,14 @@ def effect(row, move):
 
 def main():
     stage = sys.argv[1] if len(sys.argv) > 1 else "explore"
+    if stage == "confirm":
+        raise SystemExit(
+            "This gate is the exploration stopping rule. The confirmation stage is judged by "
+            "the analysis script, which is committed before the confirmation run."
+        )
     checks = load(f"data/{stage}_checks.csv")
     meta = json.loads(Path(f"data/{stage}_meta.json").read_text())
-    rows = frames(stage)
+    rows = frames(stage, meta)
     good = [r for r in rows if r["valid"]]
     bad = sorted({(r["family"], r["sample"]) for r in rows if not r["valid"]})
     on = {f: [r for r in good if r["family"] == f] for fs in ON.values() for f in fs}
@@ -145,7 +165,7 @@ def main():
     if bad:
         reasons.append(f"condition 2: {len(bad)} invalid frames {bad}")
 
-    print("\n[1] task competence, [3] mediation: difference rule (sep >= 2, S >= 1)")
+    print("\n[1] response separation, [3] mediation: difference rule (sep >= 2, S >= 1)")
     print(
         "family  pair-frames  sep>=2   S>=1  eligible  both-ends  diff-only  "
         "med sep  med mid  frame mid min..max  med S  med mu  med ratio_c"
@@ -175,8 +195,16 @@ def main():
         print(f"task {task}: {count} valid families")
         if count < 2:
             reasons.append(f"task {task}: {count} valid families (need 2)")
+    chosen = [r for keys in on.values() for r in keys if r["eligible"]]
+    print(
+        "eligible pair-frames whose A and B responses prefer the same answer: "
+        + share((r["lo_A"] > 0) == (r["lo_B"] > 0) for r in chosen)
+    )
 
-    print("\nsecondary: both-ends rule of v0.1 to v0.3 (LO_A >= 1, LO_B <= -1, S >= 1)")
+    print(
+        "\nsecondary, [1] task competence, [3] mediation: "
+        "both-ends rule of v0.1 to v0.3 (LO_A >= 1, LO_B <= -1, S >= 1)"
+    )
     print("family  LO_A>=1  LO_B<=-1  eligible  med mu")
     for task, families in ON.items():
         count = 0

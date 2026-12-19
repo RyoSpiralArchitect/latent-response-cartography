@@ -162,129 +162,253 @@ def exchange(used):
     print("FP32 vs FP64: 0 nearest-distribution changes, 1 top-1 change")
 
 
-def frames(run):
-    """On-target rows of an LRC-00-B pair-frame table, with both eligibility rules recomputed."""
-    path = FOLLOW / "data" / run / "explore_frames.csv"
-    with path.open(newline="", encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if r["family"][0] in "CK"]
+TARGET = ["C1", "C2", "C3", "K1", "K2", "K3"]
+FAMILY = TARGET + ["O1", "O2"]
+SHARED = ["A", "B", "full", "pc1", "rest", "flip", "rand", "donor"]
+
+
+def table(run, name):
+    with (FOLLOW / "data" / run / name).open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def panel(run):
+    """All 16,384 pair-frame rows of an exploration run, after rechecking what they rest on."""
+    checks = table(run, "explore_checks.csv")
+    seeds = {(c["family"], c["sample"]): int(c["seed"]) for c in checks}
+    require(len(checks) == len(seeds) == 64, f"check panel: {run}")
+    for c in checks:
+        last = c["family"][0] == "K"  # the slot is the last position: full must equal B
+        require(
+            seeds[c["family"], c["sample"]]
+            == 31000 + 100 * FAMILY.index(c["family"]) + int(c["sample"])
+            and float(c["identity_max_abs"]) <= 1e-9
+            and (c["full_max_abs"] != "") == last
+            and (not last or float(c["full_max_abs"]) <= 1e-9)
+            and c["valid"] == "1",
+            f"condition 2: {run} {c['family']} {c['sample']}",
+        )
+    rows = table(run, "explore_frames.csv")
+    keys = {(r["family"], r["sample"], r["pair"]) for r in rows}
     require(
-        len(rows) == 6 * 8 * 256
-        and len({(r["family"], r["sample"], r["pair"]) for r in rows}) == len(rows)
+        len(rows) == len(keys) == 64 * 256
+        and {k[:2] for k in keys} == set(seeds)
         and all(r["valid"] == "1" for r in rows),
-        f"pair-frame keys: {run}",
+        f"pair-frame panel: {run}",
     )
     for r in rows:
         a, b, full = (float(r[k]) for k in ("lo_A", "lo_B", "lo_full"))
         r["sep"], r["mid"], r["s"] = a - b, (a + b) / 2, a - full
         r["ends"] = a >= 1 and b <= -1 and r["s"] >= 1
         r["diff"] = r["sep"] >= 2 and r["s"] >= 1
-        require(
-            (r["both_ends"], r["eligible"]) == (str(int(r["ends"])), str(int(r["diff"]))),
-            f"stored eligibility: {run}",
-        )
+        stored = (r["eligible"], r["both_ends"], r["usable"])
+        if r["family"] in TARGET:
+            expected = (str(int(r["diff"])), str(int(r["ends"])), "")
+        else:
+            expected = ("", "", str(int(a >= 1)))
+        require(stored == expected, f"stored eligibility: {run}")
     return rows
 
 
-def share(rows, key):
-    return round(sum(r[key] for r in rows) / len(rows), 3)
+def share(rows, test):
+    return round(sum(map(test, rows)) / len(rows), 3)
 
 
-def stopped_gate():
-    """The exploration run that stopped at the gate, and the rule protocol v0.4 put in its place."""
-    rows = frames("explore_v03")
-    expected = {  # both-ends rule, difference rule, median separation
-        "C1": (0.565, 0.887, 9.17),
-        "C2": (0.447, 0.638, 6.99),
-        "C3": (0.468, 0.707, 8.76),
-        "K1": (0.272, 0.651, 3.72),
-        "K2": (0.363, 0.749, 5.44),
-        "K3": (0.433, 0.745, 6.76),
-    }
-    short = {"ends": 0, "diff": 0}
-    centres = []
-    for family, target in expected.items():
-        panel = [r for r in rows if r["family"] == family]
-        got = (
-            share(panel, "ends"),
-            share(panel, "diff"),
-            round(median(r["sep"] for r in panel), 2),
+def rank_correlation(x, y):
+    def ranks(values):
+        order = sorted(range(len(values)), key=values.__getitem__)
+        out, i = [0.0] * len(values), 0
+        while i < len(order):
+            j = i
+            while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+                j += 1
+            for k in order[i : j + 1]:
+                out[k] = (i + j) / 2
+            i = j + 1
+        return out
+
+    x, y = ranks(x), ranks(y)
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    cov = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    return cov / (sum((a - mx) ** 2 for a in x) * sum((b - my) ** 2 for b in y)) ** 0.5
+
+
+def gate(rows, rule):
+    """Eligibility, mediation ratio and surviving families per task under one rule."""
+    wide = (
+        (lambda r: r["sep"] >= 2)
+        if rule == "diff"
+        else (lambda r: float(r["lo_A"]) >= 1 and float(r["lo_B"]) <= -1)
+    )
+    rates, ratios, valid = [], [], {"C": 0, "K": 0}
+    for family in TARGET:
+        group = [r for r in rows if r["family"] == family]
+        mu = median(r["s"] / r["sep"] for r in group if wide(r))
+        rates.append(share(group, lambda r: r[rule]))
+        ratios.append(round(mu, 3))
+        valid[family[0]] += 2 * sum(r[rule] for r in group) >= len(group) and (
+            family[0] == "K" or mu >= 0.25
         )
-        require(got == target, f"LRC-00-B eligibility {family}: {got}")
-        for sample in range(8):
-            frame = [r for r in panel if r["sample"] == str(sample)]
-            for key in short:
-                short[key] += 2 * sum(r[key] for r in frame) < len(frame)
-            if family[0] == "K":
-                centres.append(median(r["mid"] for r in frame))
-    require(short == {"ends": 27, "diff": 10}, f"frames below half: {short}")
+    return rates, ratios[:3], valid
+
+
+def exploration():
+    """LRC-00-B: the run that stopped at the gate, the rule of protocol v0.4, and the rerun."""
+    first, rerun = panel("explore_v03"), panel("explore_v04")
+    for old, new in zip(first, rerun):
+        require(
+            all(old[k] == new[k] for k in ["family", "sample", "pair", "a", "b", "ratio_c"])
+            and all(old["lo_" + run] == new["lo_" + run] for run in SHARED),
+            "the rerun differs from the stopped run",
+        )
+    require(all(r["lo_D"] == "" for r in first), "donor log-odds in the first run")
+    on = [r for r in rerun if r["family"] in TARGET]
+
+    # Both rules on the same rows: rates, mediation ratio in C1 to C3, valid families per task.
+    for rule, label, target in [
+        (
+            "ends",
+            "both-ends rule ",
+            (
+                [0.565, 0.447, 0.468, 0.272, 0.363, 0.433],
+                [0.928, 0.971, 0.94],
+                {"C": 1, "K": 0},
+            ),
+        ),
+        (
+            "diff",
+            "difference rule",
+            (
+                [0.887, 0.638, 0.707, 0.651, 0.749, 0.745],
+                [0.905, 0.964, 0.916],
+                {"C": 3, "K": 3},
+            ),
+        ),
+    ]:
+        got = gate(on, rule)
+        require(got == target, f"LRC-00-B gate under the {label.strip()}: {got}")
+        short = sum(
+            2 * sum(r[rule] for r in frame) < len(frame)
+            for frame in (
+                [r for r in on if (r["family"], r["sample"]) == (family, str(sample))]
+                for family in TARGET
+                for sample in range(8)
+            )
+        )
+        require(short == (27 if rule == "ends" else 10), f"frames below half: {short}")
+        print(
+            f"LRC-00-B exploration, {label}  eligible {min(got[0])} .. {max(got[0])}, "
+            f"valid families C {got[2]['C']} K {got[2]['K']}, {short} of 48 frames below half"
+        )
+    seps = [
+        round(median(r["sep"] for r in on if r["family"] == family), 2) for family in TARGET
+    ]
+    require(seps == [9.17, 6.99, 8.76, 3.72, 5.44, 6.76], f"separation: {seps}")
+    centres = [
+        median(r["mid"] for r in on if (r["family"], r["sample"]) == (family, str(sample)))
+        for family in TARGET[3:]
+        for sample in range(8)
+    ]
     require(
         (round(min(centres), 1), round(max(centres), 1)) == (-5.9, 9.4),
         "frame centres in the recall families",
     )
-    far = {r["pair"] for r in rows if r["family"][0] == "C" and abs(r["mid"]) > 800}
+    far = {r["pair"] for r in on if r["family"][0] == "C" and abs(r["mid"]) > 800}
     require(far == {"32", "64", "240"}, "pairs with an extreme centre")
-    for key, label in [("ends", "both-ends rule "), ("diff", "difference rule")]:
-        rates = [target[key == "diff"] for target in expected.values()]
-        print(
-            f"LRC-00-B stopped run, {label}  eligible {min(rates)} .. {max(rates)}, "
-            f"{short[key]} of 48 frames below half"
-        )
+    chosen = [r for r in on if r["diff"]]
+    alike = sum((float(r["lo_A"]) > 0) == (float(r["lo_B"]) > 0) for r in chosen)
+    require((alike, len(chosen)) == (2825, 8962), "eligible frames without a sign change")
 
-
-def rerun_gate():
-    """The exploration rerun under protocol v0.4: same numbers, and the effect in both strata."""
-    old = {(r["family"], r["sample"], r["pair"]): r for r in frames("explore_v03")}
-    rows = frames("explore_v04")
-    shared = ["A", "B", "full", "pc1", "rest", "flip", "rand", "donor"]
-    require(
-        all(
-            r["lo_" + run] == old[r["family"], r["sample"], r["pair"]]["lo_" + run]
-            for r in rows
-            for run in shared
-        ),
-        "the rerun differs from the stopped run",
-    )
-    require(all(r["lo_D"] for r in rows), "log-odds of the donor run")
-    expected = {  # frames, median e of pc1, of rest, median S: both ends, then difference only
-        "C1": ((1157, 0.011, 0.991, 14.11), (659, 0.035, 0.974, 3.17)),
-        "C2": ((915, 0.041, 0.971, 13.95), (391, 0.114, 0.877, 6.26)),
-        "C3": ((959, 0.06, 0.933, 16.95), (489, 0.088, 0.885, 4.84)),
-        "K1": ((557, -0.001, 0.995, 8.92), (776, -0.0, 0.997, 4.71)),
-        "K2": ((743, -0.0, 0.997, 11.45), (790, 0.001, 1.001, 5.3)),
-        "K3": ((886, 0.004, 0.999, 13.29), (640, -0.02, 0.991, 5.14)),
+    # Strata: frames, median e and band share for pc1 and rest, median S.
+    expected = {
+        "C1": ((1157, 0.011, 0.819, 0.991, 0.815, 14.11), (659, 0.035, 0.627, 0.974, 0.631, 3.17)),
+        "C2": ((915, 0.041, 0.655, 0.971, 0.68, 13.95), (391, 0.114, 0.517, 0.877, 0.563, 6.26)),
+        "C3": ((959, 0.06, 0.726, 0.933, 0.693, 16.95), (489, 0.088, 0.548, 0.885, 0.55, 4.84)),
+        "K1": ((557, -0.001, 0.856, 0.995, 0.838, 8.92), (776, -0.0, 0.613, 0.997, 0.675, 4.71)),
+        "K2": ((743, -0.0, 0.704, 0.997, 0.79, 11.45), (790, 0.001, 0.587, 1.001, 0.608, 5.3)),
+        "K3": ((886, 0.004, 0.698, 0.999, 0.861, 13.29), (640, -0.02, 0.492, 0.991, 0.502, 5.14)),
+    }
+    centre = {  # rank correlation of mid with the donor run, median |mid - LO_D|
+        "C1": (0.81, 0.991),
+        "C2": (0.796, 0.825),
+        "C3": (0.74, 1.065),
+        "K1": (0.484, 2.061),
+        "K2": (0.734, 1.965),
+        "K3": (0.598, 2.19),
     }
     for family, target in expected.items():
+        group = [r for r in on if r["family"] == family]
         got = []
         for ends in (True, False):
-            panel = [
-                r
-                for r in rows
-                if r["family"] == family and r["diff"] and r["ends"] == ends
-            ]
-            effect = [
-                round(
-                    median(
-                        (float(r["lo_A"]) - float(r["lo_" + move])) / r["s"]
-                        for r in panel
-                    ),
-                    3,
-                )
+            part = [r for r in group if r["diff"] and r["ends"] == ends]
+            pc1, rest = (
+                [(float(r["lo_A"]) - float(r["lo_" + move])) / r["s"] for r in part]
                 for move in ("pc1", "rest")
-            ]
-            got.append((len(panel), *effect, round(median(r["s"] for r in panel), 2)))
+            )
+            got.append(
+                (
+                    len(part),
+                    round(median(pc1), 3),
+                    round(sum(-0.2 <= e <= 0.2 for e in pc1) / len(part), 3),
+                    round(median(rest), 3),
+                    round(sum(0.8 <= e <= 1.2 for e in rest) / len(part), 3),
+                    round(median(r["s"] for r in part), 2),
+                )
+            )
         require(tuple(got) == target, f"LRC-00-B strata {family}: {got}")
-    for i, label in enumerate(["both ends      ", "difference only"]):
-        pc1, rest, scale = ([t[i][k] for t in expected.values()] for k in (1, 2, 3))
-        print(
-            f"LRC-00-B rerun, {label}  median e per family: "
-            f"pc1 {min(pc1)} .. {max(pc1)}, rest {min(rest)} .. {max(rest)}; "
-            f"median S {min(scale)} .. {max(scale)}"
+        require(got[1][2] < got[0][2] and got[1][4] < got[0][4], f"band shares {family}")
+        donor = [float(r["lo_D"]) for r in group]
+        mids = [r["mid"] for r in group]
+        got = (
+            round(rank_correlation(mids, donor), 3),
+            round(median(abs(m - d) for m, d in zip(mids, donor)), 3),
         )
+        require(got == centre[family], f"LRC-00-B centre {family}: {got}")
+    for i, label in enumerate(["both ends      ", "difference only"]):
+        cols = list(zip(*(t[i] for t in expected.values())))
+        print(
+            f"LRC-00-B rerun, {label}  pc1 median e {min(cols[1])} .. {max(cols[1])} "
+            f"(in band {min(cols[2])} .. {max(cols[2])}), "
+            f"rest {min(cols[3])} .. {max(cols[3])} "
+            f"(in band {min(cols[4])} .. {max(cols[4])}), "
+            f"median S {min(cols[5])} .. {max(cols[5])}"
+        )
+    cols = list(zip(*centre.values()))
+    print(
+        f"LRC-00-B rerun, centre vs donor run: rank correlation {min(cols[0])} .. {max(cols[0])}, "
+        f"median |mid - LO_D| {min(cols[1])} .. {max(cols[1])}"
+    )
+
+
+def acceptance():
+    """The reference machine against the archived FP64 endpoints, by input condition."""
+    fresh = table("explore_v04", "double.csv")
+    archive = data("double", 2048)
+    require(len(fresh) == 2048, "fresh endpoint panel")
+    worst = {"solo": 0.0, "bos": 0.0}
+    for new, old in zip(fresh, archive):
+        key = ["condition", "mode", "pair", "t", "a", "b"]
+        require([new[k] for k in key] == [old[k] for k in key], "endpoint keys and pairs")
+        if float(old["t"]) == 1:
+            require(
+                all(new[k] == old[k] for k in ["top", "top_a", "top_b"])
+                and float(new["js_a"]) != float(new["js_b"])
+                and (float(new["js_a"]) < float(new["js_b"]))
+                == (float(old["js_a"]) < float(old["js_b"])),
+                "endpoint decisions on the reference machine",
+            )
+        worst[old["condition"]] = max(
+            [worst[old["condition"]]]
+            + [abs(float(new[k]) - float(old[k])) for k in ("js_a", "js_b")]
+        )
+    got = {k: f"{v:.1e}" for k, v in worst.items()}
+    require(got == {"solo": "3.2e-08", "bos": "3.4e-05"}, f"JS against the archive: {got}")
+    print(f"LRC-00-B reference machine vs archive: largest JS difference {got}")
 
 
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
-    check_archive(FOLLOW, 13)
-    stopped_gate()
-    rerun_gate()
+    check_archive(FOLLOW, 14)
+    exploration()
+    acceptance()

@@ -21,8 +21,9 @@ ln -s "$weights" "$work/143000.safetensors"
 cd "$work"
 "$python" -I -c "import importlib.metadata as m; print(chr(10).join(sorted(d.metadata['Name'] + '==' + d.version for d in m.distributions())))" > environment.txt
 # The loader checks the checkpoint hash. First confirm this machine reproduces the archived endpoints.
+# swap.py runs as archived, with pilot.py's three threads. The context stage uses 16 unless LRC_THREADS is set.
 "$python" -I swap.py --double > doublelog
-"$python" -I accept.py > accept.txt
+"$python" -I accept.py > accept.txt || { cat accept.txt; exit 1; }
 cat accept.txt
 LRC_COMMIT=$commit LRC_DIRTY=$dirty "$python" -I context.py --stage explore > contextlog
 "$python" -I gate.py explore > gate.txt

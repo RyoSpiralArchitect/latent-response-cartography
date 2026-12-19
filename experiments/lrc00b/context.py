@@ -156,7 +156,7 @@ def main():
         raise SystemExit(
             "The confirmation frames run once, after the code and ID list are committed."
         )
-    t.set_num_threads(int(os.environ.get("LRC_THREADS", "3")))
+    t.set_num_threads(int(os.environ.get("LRC_THREADS", "16")))
     start = time.time()
     m = P.model(143000).double()
     net = m.gpt_neox
