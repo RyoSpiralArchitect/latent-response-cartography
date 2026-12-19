@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.csv -text
+*.png binary
+*.csv whitespace=cr-at-eol
+experiments/lrc00/audit.txt -text -whitespace

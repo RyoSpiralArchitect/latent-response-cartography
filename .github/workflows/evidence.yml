@@ -1,0 +1,15 @@
+name: Check pilot evidence
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m compileall -q experiments/lrc00 tools
+      - run: python3 tools/verify.py
