@@ -1,4 +1,4 @@
-"""Recompute the LRC-00 claims and the LRC-00-B gate figures from the archived CSVs.
+"""Recompute the LRC-00 claims and the LRC-00-B figures from the archived CSVs.
 
 No model or packages.
 """
@@ -380,6 +380,25 @@ def exploration():
     )
 
 
+def confirmation_ids():
+    """The committed confirmation pairs: 512 pairs of new vocabulary IDs. Not yet run."""
+    with (FOLLOW / "confirm_ids.csv").open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    ids = [int(r[k]) for r in rows for k in ("a", "b")]
+    used = {int(r[k]) for r in data("double", 2048) for k in ("a", "b")}
+    for name, size in [("143000_paired", 5696), ("pc_test", 3072), ("prefix", 1752)]:
+        used |= {int(r["token"]) for r in data(name, size) if r["token"]}
+    require(
+        [int(r["pair"]) for r in rows] == list(range(512))
+        and len(set(ids)) == 1024
+        and all(2 <= i <= 50276 for i in ids)
+        and len(used) == 672
+        and not used & set(ids),
+        "confirmation pairs",
+    )
+    print("LRC-00-B confirmation pairs: 512 pairs, 1024 IDs, none used by LRC-00")
+
+
 def acceptance():
     """The reference machine against the archived FP64 endpoints, by input condition."""
     fresh = table("explore_v04", "double.csv")
@@ -409,6 +428,7 @@ def acceptance():
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
-    check_archive(FOLLOW, 14)
+    check_archive(FOLLOW, 15)
     exploration()
     acceptance()
+    confirmation_ids()

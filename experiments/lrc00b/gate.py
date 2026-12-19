@@ -128,22 +128,18 @@ def effect(row, move):
     return (row["lo_A"] - row["lo_" + move]) / row["s"]
 
 
-def main():
-    stage = sys.argv[1] if len(sys.argv) > 1 else "explore"
-    if stage == "confirm":
-        raise SystemExit(
-            "This gate is the exploration stopping rule. The confirmation stage is judged by "
-            "the analysis script, which is committed before the confirmation run."
-        )
+def describe(stage, meta, rows):
+    """Print the tables that both stages report: checks, both rules, centre, strata, off-target.
+
+    Returns the reasons to stop an exploration run, the tasks the both-ends rule withholds,
+    and the valid on-target rows by family.
+    """
     checks = load(f"data/{stage}_checks.csv")
-    meta = json.loads(Path(f"data/{stage}_meta.json").read_text())
-    rows = frames(stage, meta)
     good = [r for r in rows if r["valid"]]
     bad = sorted({(r["family"], r["sample"]) for r in rows if not r["valid"]})
     on = {f: [r for r in good if r["family"] == f] for fs in ON.values() for f in fs}
     reasons, secondary = [], []
 
-    print(f"LRC-00-B {stage} gate")
     print(
         f"commit {meta['commit']}  dirty files {meta['dirty_files']}  "
         f"torch {meta['torch']}  python {meta['python']}  threads {meta['threads']}"
@@ -288,6 +284,19 @@ def main():
             f"{family:6}  {med(r['lo_A'] for r in keys):8}  "
             f"{share(r['usable'] for r in keys):>16}  {shifts}"
         )
+    return reasons, secondary, on
+
+
+def main():
+    stage = sys.argv[1] if len(sys.argv) > 1 else "explore"
+    if stage == "confirm":
+        raise SystemExit(
+            "This gate is the exploration stopping rule. The confirmation stage is judged by "
+            "the analysis script, which is committed before the confirmation run."
+        )
+    meta = json.loads(Path(f"data/{stage}_meta.json").read_text())
+    print(f"LRC-00-B {stage} gate")
+    reasons, secondary, on = describe(stage, meta, frames(stage, meta))
 
     if stage == "explore":
         cls = {}

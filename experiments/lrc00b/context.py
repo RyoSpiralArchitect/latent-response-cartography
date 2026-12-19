@@ -90,6 +90,17 @@ def confirm_ids(used):
     return ids
 
 
+def confirm_pairs(used):
+    """The 512 confirmation pairs: the committed list, which must equal the sampling rule."""
+    ids = confirm_ids(used)
+    pairs = [(ids[k], ids[k + 512]) for k in range(512)]
+    with Path("confirm_ids.csv").open(newline="", encoding="utf-8") as f:
+        listed = [(int(r["a"]), int(r["b"])) for r in csv.DictReader(f)]
+    if listed != pairs:
+        raise SystemExit("confirm_ids.csv does not match the sampling rule on this machine")
+    return pairs
+
+
 def layout(family, sample):
     even = sample % 2 == 0
     first, second = (["a", "X"], ["b", "Y"]) if even else (["b", "Y"], ["a", "X"])
@@ -150,8 +161,13 @@ def entropy(p):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", choices=list(FRAME_SEED), required=True)
+    parser.add_argument("--stage", choices=list(FRAME_SEED) + ["ids"], required=True)
     args = parser.parse_args()
+    if args.stage == "ids":
+        # Token IDs only. No model is loaded and nothing is measured.
+        ids = confirm_ids(lrc00_ids()[1])
+        P.save("confirm_ids.csv", [dict(pair=k, a=ids[k], b=ids[k + 512]) for k in range(512)])
+        return
     if args.stage == "confirm" and os.environ.get("LRC00B_CONFIRM") != "frozen":
         raise SystemExit(
             "The confirmation frames run once, after the code and ID list are committed."
@@ -195,7 +211,7 @@ def main():
     explore_pairs, used = lrc00_ids()
     confirm = confirm_ids(used)
     if args.stage == "confirm":
-        pairs = [(confirm[k], confirm[k + 512]) for k in range(512)]
+        pairs = confirm_pairs(used)
     else:
         pairs = explore_pairs[:8] if args.stage == "smoke" else explore_pairs
     samples = 2 if args.stage == "smoke" else SAMPLES
