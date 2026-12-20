@@ -49,6 +49,10 @@ SOLO_VALUES = ["js_a", "js_b", "js_ab", "margin_a", "margin_b", "d_norm", "ratio
 SOLO_SHARED = ["ratio", "d_norm", "js_ab", "entropy_a", "entropy_b", "top_a", "top_b"]
 JUDGED = ["function", "note", "word", "near", "h1", "h2"]
 SLACK = 1e-6  # rounding allowed at the ends of a physical range
+# The solo table holds both precisions. In FP32 the probabilities over the 50,304 tokens sum
+# to 1 only to a few 1e-6, and a JS near ln 2 inherits that: confirmation attempt 1 stopped
+# on FP32 values 2.4e-6 above ln 2. The FP32 values serve the top-1 comparison only.
+ROUNDING = {64: SLACK, 32: 1e-4}
 
 
 def status(end, e, control):
@@ -638,7 +642,7 @@ def solo_table(stage, tokens):
         if not all(math.isfinite(v) for v in x.values()):
             raise SystemExit("a solo value is not finite")
         if (
-            any(not -SLACK <= x[k] <= top + SLACK for k, top in limits.items())
+            any(not -ROUNDING[precision] <= x[k] <= top + ROUNDING[precision] for k, top in limits.items())
             or x["d_norm"] <= 0
             or min(x["margin_a"], x["margin_b"]) < 0
         ):
