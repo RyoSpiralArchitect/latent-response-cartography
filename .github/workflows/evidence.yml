@@ -13,3 +13,5 @@ jobs:
           persist-credentials: false
       - run: python3 -m compileall -q experiments/lrc00 experiments/lrc00b tools
       - run: python3 tools/verify.py
+      - run: python3 experiments/lrc00b/selftest.py
+      - run: python3 experiments/lrc00b/drill.py

@@ -1,10 +1,13 @@
-"""Recompute the LRC-00 claims and the LRC-00-B gate figures from the archived CSVs.
+"""Recompute the LRC-00 claims and the LRC-00-B figures from the archived CSVs.
 
 No model or packages.
 """
 
 import csv
 import hashlib
+import io
+import sys
+from collections import Counter
 from pathlib import Path
 from statistics import median
 
@@ -380,9 +383,191 @@ def exploration():
     )
 
 
-def acceptance():
+def rehearsal(run, expected, pool):
+    """A rehearsal of the solo stage and the analysis on the exploration pairs.
+
+    Rechecks the solo table against the LRC-00 archive, repeats the analysis from the
+    committed pair-frame and solo tables, and requires the stored transplant table byte for
+    byte. pool names the reading of "valid family" that wrote the stored table: the code
+    before protocol v0.7 ("judged") pooled the judged tasks only and had no big_move
+    column. The figures are those of the current code in either case.
+    """
+    sys.path.insert(0, str(FOLLOW))
+    import analyze
+    import freeze
+
+    rows = panel(run)
+    for old, new in zip(panel("explore_v04"), rows):
+        require(
+            all(old[k] == new[k] for k in ["family", "sample", "pair", "a", "b", "ratio_c"])
+            and all(old["lo_" + r] == new["lo_" + r] for r in SHARED + ["D"]),
+            f"the context stage of {run} differs from the rerun",
+        )
+    for r in rows:
+        r["pair"], r["sample"], r["valid"] = int(r["pair"]), int(r["sample"]), 1
+        r["ratio_c"] = float(r["ratio_c"])
+        for k in list(r):
+            if k.startswith("lo_"):
+                r[k] = float(r[k])
+        r["eligible"], r["both_ends"] = int(r["diff"]), int(r["ends"])
+        r["usable"] = int(r["lo_A"] >= 1)
+
+    solo = {(int(r["precision"]), int(r["pair"]), r["mode"]): r for r in table(run, "explore_solo.csv")}
+    require(len(solo) == 1024, "solo panel")
+    # One row per forward pass and precision. The tolerance applies to FP64 only.
+    swap = freeze.solo_checks(FOLLOW / "data" / run / "explore_solo_checks.csv", 256, "explore")
+    require({k: f"{v:.1e}" for k, v in swap.items()} == expected["swap"], f"solo full swap: {swap}")
+    # On the reference machine the two precisions give the same top token everywhere.
+    require(
+        all(solo[32, pair, mode][k] == r[k] for (p, pair, mode), r in solo.items() if p == 64 for k in ("top", "top_a", "top_b")),
+        f"FP32 and FP64 top-1 in {run}",
+    )
+    worst = {}
+    for precision, name, size in [(64, "double", 2048), (32, "swap", 9216)]:
+        gap, tops, seen = 0.0, 0, 0
+        for old in data(name, size):
+            if old["condition"] == "solo" and float(old["t"]) == 1:
+                new = solo[precision, int(old["pair"]), old["mode"]]
+                require((new["a"], new["b"]) == (old["a"], old["b"]), "solo pairs")
+                seen += 1
+                tops += any(new[k] != old[k] for k in ("top", "top_a", "top_b"))
+                gap = max(
+                    [gap]
+                    + [abs(float(new[k]) - float(old[k])) for k in ("js_a", "js_b", "js_ab", "ratio")]
+                )
+        require(seen == 512, "solo rows in the archive")
+        worst[precision] = (tops, f"{gap:.1e}")
+    require(worst == expected["archive"], f"solo stage against the archive: {worst}")
+
+    # Every stored field of every transplant, blanks included.
+    text = analyze.table([analyze.analyse(rows, solo, rule, pool=pool) for rule in analyze.RULES])
+    if pool == "judged":
+        lines = list(csv.reader(text.splitlines()))
+        skip = lines[0].index("big_move")
+        short = io.StringIO(newline="")
+        csv.writer(short).writerows(line[:skip] + line[skip + 1 :] for line in lines)
+        text = short.getvalue()
+    stored = (FOLLOW / "data" / run / "explore_transplants.csv").read_bytes()
+    require(text.encode() == stored and len(text.splitlines()) == 1 + 2 * 256 * 2, f"stored transplant table: {run}")
+
+    for rule in analyze.RULES:
+        result = analyze.analyse(rows, solo, rule)
+        units = result["units"]
+        got = {}
+        for name in ("h1", "h2"):
+            tags = [u[name][end] for u in units for end in analyze.ENDS]
+            got[name] = (
+                tags.count("case") + tags.count("candidate"),
+                tags.count("case"),
+                result["verdict"][name],
+            )
+        got["tasks"] = result["tasks"]
+        require(got == expected[rule], f"{run} under {analyze.RULES[rule]}: {got}")
+        if rule == "eligible":
+            # The figures quoted in the run log of protocol.md.
+            why = Counter(
+                (u["component"], end, reason)
+                for u in units
+                for (end, _), (_, reason) in u["label"].items()
+            )
+            words = Counter((u["component"], end, *u["word"][end]) for u in units for end in "AB")
+            donor = [
+                round(median(v[f]["donor"] for v in result["values"].values() if f in v), 2)
+                for f in TARGET
+            ]
+            quoted = dict(
+                undecided=sum(u["function"][end][0] == "undecided" for u in units for end in "AB"),
+                control=(why["rest", "A", analyze.REASONS[2]], why["rest", "B", analyze.REASONS[2]]),
+                pc1_a=tuple(why["pc1", "A", analyze.REASONS[i]] for i in (0, 3, 2)),
+                nonspecific=sum(u["nonspecific"] for u in units),
+                donor=(min(donor), max(donor)),
+                pc1_word=(words["pc1", "A", "same", True], *(sum(words["pc1", "A", k, n] for n in (True, False)) for k in ("different", "close call"))),
+                rest_word=(words["rest", "B", "same", True], *(sum(words["rest", "B", k, n] for n in (True, False)) for k in ("different", "close call"))),
+                rest_b_cases=sum(u["h1"]["B"] == "case" for u in units if u["component"] == "rest"),
+            )
+            require(quoted == expected["quoted"], f"{run}, figures in the run log: {quoted}")
+        # The matched comparison of the word-differs and word-same transplants.
+        compared = [
+            (c["component"], c["end"], c["task"], c["treated"], c["controls"], c["matched"],
+             *(round(c[k], 3) + 0.0 for k in ("median", "low", "high")), c["statement"])
+            for c in analyze.compare(result, solo)
+        ]
+        require(compared == expected["compared"][rule], f"{run}, matched comparison: {compared}")
+        # The units whose word differs from A, whatever the function: how many, small moves
+        # (and how many of those with the function undecided), large moves, and those
+        # without a valid family. Then the pairs in which each family is valid, and the
+        # median family value of C1 for pc1, rest and donor.
+        moves = Counter(
+            (u["component"], u["big"], u["function"]["A"][0] == "undecided")
+            for u in units
+            if u["word"]["A"][0] == "different"
+        )
+        count = lambda c, big: moves[c, big, False] + moves[c, big, True]
+        valid = Counter(f for v in result["values"].values() for f in v)
+        first = [v["C1"] for v in result["values"].values() if "C1" in v]
+        seen = dict(
+            moves={
+                c: (count(c, False) + count(c, True) + count(c, None), count(c, False), moves[c, False, True], count(c, True), count(c, None))
+                for c in analyze.CONTROL
+            },
+            valid=[valid[f] for f in TARGET],
+            c1=tuple(round(median(v[m] for v in first), 3) for m in ("pc1", "rest", "donor")),
+        )
+        require(seen == expected["reach"][rule], f"{run} under {analyze.RULES[rule]}: {seen}")
+        if pool == "surviving":
+            print(
+                f"LRC-00-B rehearsal {run} (exploration pairs, not a result), {analyze.RULES[rule]}: "
+                f"tasks {got['tasks']}, hypothesis 1 candidates {got['h1'][0]} cases {got['h1'][1]}, "
+                f"hypothesis 2 candidates {got['h2'][0]} cases {got['h2'][1]}"
+            )
+
+
+def correction(before, after):
+    """What the valid-family correction of protocol v0.7 changed between two rehearsals.
+
+    The two runs measured the same tables. The stored transplant tables differ in rows of
+    the both-ends rule only, and in no judgement.
+    """
+    old, new = (table(run, "explore_transplants.csv") for run in (before, after))
+    key = lambda r: (r["rule"], r["pair"], r["component"])
+    require([key(r) for r in old] == [key(r) for r in new], "transplant rows of the two rehearsals")
+    judged = [k for k in old[0] if k.split("_")[0] in ("function", "note", "word", "near", "h1", "h2", "label")]
+    require(len(judged) == 2 * 6 + 4, "judgement columns")
+    changed = [x for x, y in zip(old, new) if any(x[k] != y[k] for k in x)]
+    require(
+        len(changed) == 260
+        and {x["rule"] for x in changed} == {"both_ends"}
+        and all(x[k] == y[k] for x, y in zip(old, new) for k in judged),
+        f"reach of the valid-family correction: {len(changed)} rows",
+    )
+    print(
+        f"LRC-00-B, {before} against {after}: {len(changed)} of {len(new)} stored rows differ, "
+        "all under the both-ends rule, none in a judgement"
+    )
+
+
+def confirmation_ids():
+    """The committed confirmation pairs: 512 pairs of new vocabulary IDs. Not yet run."""
+    with (FOLLOW / "confirm_ids.csv").open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    ids = [int(r[k]) for r in rows for k in ("a", "b")]
+    used = {int(r[k]) for r in data("double", 2048) for k in ("a", "b")}
+    for name, size in [("143000_paired", 5696), ("pc_test", 3072), ("prefix", 1752)]:
+        used |= {int(r["token"]) for r in data(name, size) if r["token"]}
+    require(
+        [int(r["pair"]) for r in rows] == list(range(512))
+        and len(set(ids)) == 1024
+        and all(2 <= i <= 50276 for i in ids)
+        and len(used) == 672
+        and not used & set(ids),
+        "confirmation pairs",
+    )
+    print("LRC-00-B confirmation pairs: 512 pairs, 1024 IDs, none used by LRC-00")
+
+
+def acceptance(run):
     """The reference machine against the archived FP64 endpoints, by input condition."""
-    fresh = table("explore_v04", "double.csv")
+    fresh = table(run, "double.csv")
     archive = data("double", 2048)
     require(len(fresh) == 2048, "fresh endpoint panel")
     worst = {"solo": 0.0, "bos": 0.0}
@@ -403,12 +588,86 @@ def acceptance():
         )
     got = {k: f"{v:.1e}" for k, v in worst.items()}
     require(got == {"solo": "3.2e-08", "bos": "3.4e-05"}, f"JS against the archive: {got}")
-    print(f"LRC-00-B reference machine vs archive: largest JS difference {got}")
+    stored = (FOLLOW / "data" / run / "accept.txt").read_text().splitlines()
+    require(stored[-1] == "ACCEPT yes", f"acceptance output of {run}")
+    return got
 
 
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
-    check_archive(FOLLOW, 14)
+    check_archive(FOLLOW, 51)
     exploration()
-    acceptance()
+    # Every run that kept its endpoint table reproduces the archived decisions.
+    runs = ("explore_v04", "explore_v06", "explore_v07", "explore_v08")
+    print(f"LRC-00-B reference machine vs archive, {len(runs)} runs: largest JS difference {acceptance(runs[0])}")
+    require(all(acceptance(run) == acceptance(runs[0]) for run in runs[1:]), "acceptance of the rehearsals")
+    withheld = "withheld: no task keeps two families (conditions 1 to 3)"
+    inside = "interval inside +-0.15"
+    figures = {
+        "archive": {64: (0, "3.2e-08"), 32: (1, "7.6e-05")},
+        "swap": {32: "0.0e+00", 64: "4.7e-14"},
+        "eligible": {
+            "tasks": ["C", "K"],
+            "h1": (361, 14, "observed"),
+            "h2": (130, 3, "not observed; 95% upper bound on the proportion 0.066"),
+        },
+        "both_ends": {"tasks": [], "h1": (0, 0, withheld), "h2": (0, 0, withheld)},
+        "quoted": dict(
+            undecided=388,
+            control=(137, 107),
+            pc1_a=(56, 52, 48),
+            nonspecific=0,
+            donor=(0.47, 0.58),
+            pc1_word=(186, 30, 15),
+            rest_word=(177, 40, 10),
+            rest_b_cases=14,
+        ),
+        # component, endpoint, task, treated, controls, matched, median, 5%, 95%, statement
+        "compared": {
+            "eligible": [
+                ("pc1", "A", "C", 30, 205, 26, 0.002, -0.054, 0.069, inside),
+                ("pc1", "A", "K", 26, 168, 22, 0.012, -0.018, 0.106, inside),
+                ("pc1", "B", "C", 205, 43, 42, 0.051, 0.015, 0.089, inside),
+                ("pc1", "B", "K", 176, 30, 29, -0.004, -0.073, 0.013, inside),
+                ("rest", "A", "C", 212, 33, 33, 0.014, -0.026, 0.089, inside),
+                ("rest", "A", "K", 182, 22, 22, 0.0, -0.03, 0.037, inside),
+                ("rest", "B", "C", 38, 201, 37, 0.027, -0.011, 0.063, inside),
+                ("rest", "B", "K", 36, 165, 34, -0.02, -0.056, 0.017, inside),
+            ],
+            "both_ends": [],  # no task is judged under the both-ends rule
+        },
+    }
+    # Units whose word differs from A: all, small moves, small moves with the function
+    # undecided, large moves, no valid family. Pairs in which each family is valid. The
+    # median family value of C1 for pc1, rest and donor.
+    figures["reach"] = {
+        "eligible": dict(
+            moves={"pc1": (30, 23, 15, 7, 0), "rest": (218, 62, 21, 156, 0)},
+            valid=[251, 238, 253, 173, 212, 204],
+            c1=(0.018, 0.982, 0.49),
+        ),
+        "both_ends": dict(
+            moves={"pc1": (30, 16, 16, 1, 13), "rest": (218, 5, 5, 109, 104)},
+            valid=[130, 0, 0, 0, 0, 0],
+            c1=(0.016, 0.995, 0.493),
+        ),
+    }
+    # explore_v06 was written before the corrections of protocol v0.7: its judgements stand.
+    # explore_v07 repeats the run with the corrected code, on tables that did not change.
+    for name in ("accept.txt", "double.csv", "environment.txt", "explore_checks.csv", "explore_frames.csv", "explore_solo.csv", "explore_solo_checks.csv"):
+        require(
+            (FOLLOW / "data/explore_v06" / name).read_bytes() == (FOLLOW / "data/explore_v07" / name).read_bytes(),
+            f"runs 3 and 4 differ: {name}",
+        )
+    # explore_v08 repeats it with the code of protocol v0.8. Only the reports differ.
+    for name in ("accept.txt", "double.csv", "environment.txt", "explore_checks.csv", "explore_frames.csv", "explore_solo.csv", "explore_solo_checks.csv", "explore_transplants.csv"):
+        require(
+            (FOLLOW / "data/explore_v07" / name).read_bytes() == (FOLLOW / "data/explore_v08" / name).read_bytes(),
+            f"runs 4 and 5 differ: {name}",
+        )
+    rehearsal("explore_v06", figures, pool="judged")
+    rehearsal("explore_v07", figures, pool="surviving")
+    rehearsal("explore_v08", figures, pool="surviving")
+    correction("explore_v06", "explore_v07")
+    confirmation_ids()
