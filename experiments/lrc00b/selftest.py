@@ -726,6 +726,22 @@ def refusals():
         assert refused("a solo value is outside its range")
         write(stage, "solo", words[:-1])
         assert refused("incomplete solo panel")
+        # Rounding at the ends of a physical range: up to 1e-6 in FP64 and 1e-4 in FP32.
+        # Confirmation attempt 1 stopped on FP32 JS values 2.4e-6 above ln 2 (protocol v0.9).
+        def both(precision, **changes):
+            """The solo table with both components of pair 3 changed in one precision."""
+            hit = lambda r: (r["pair"], r["precision"]) == (3, precision)
+            write(stage, "solo", [dict(r, **changes) if hit(r) else r for r in words])
+
+        both(32, js_ab=math.log(2) + 2.4e-6, js_b=math.log(2) + 2.4e-6)
+        assert len(inputs()) == 8 * 16
+        for precision, change in (
+            (32, dict(js_ab=math.log(2) + 2e-4)),
+            (32, dict(ratio=-2e-4)),
+            (64, dict(js_ab=math.log(2) + 2e-6)),
+        ):
+            both(precision, **change)
+            assert refused("a solo value is outside its range"), (precision, change)
         write(stage, "solo", words)
         for change, text in (
             (dict(drop=1), "missing or repeated"),
