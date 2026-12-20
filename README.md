@@ -25,9 +25,31 @@ The figure uses the FP32 sweep. The table uses a double-precision endpoint check
 
 **Scope.** These are exploratory next-token measurements on one model. PC1 and its 511-dimensional complement are unequal interventions. The study does not establish semantic equivalence, a causal role for every remaining direction, or an attractor. Transfer to held-out natural contexts remains open.
 
+## LRC-00-B · Word and function, judged separately
+
+[日本語の確認報告](experiments/lrc00b/README.md) · [Protocol (Japanese)](experiments/lrc00b/protocol.md) · [Confirmation record](experiments/lrc00b/data/confirm/)
+
+LRC-00-B carried the same exchange into synthetic token-ID contexts and judged two things separately for each transplant. The **word** is judged at the single input, from the top next token and the distance between distributions. The **function** is the normalized effect of the transplanted state on a copy task and a two-choice continuation task, in frames held back until the confirmation run. We fixed the protocol before the confirmation run. It names two hypotheses, where Z is endpoint A or B of the transplant:
+
+1. The word differs from Z's, but the function agrees with Z's.
+2. The word is the same as Z's and the distribution is near, but the function differs.
+
+We measured 512 new token pairs in 64 frames once, in one pinned CPU environment. The first attempt stopped at the input check of the analysis, before any judgment. The second (commit `880f2a3`) is the published result.
+
+| Analysis | Hypothesis | Candidates | Cases | Verdict |
+|---|---|---:|---:|---|
+| Primary, difference rule | 1 | 637 | 22 | observed |
+| Primary, difference rule | 2 | 149 | 10 | observed |
+| Secondary, both-ends rule | 1 | 0 | 0 | withheld |
+| Secondary, both-ends rule | 2 | 0 | 0 | withheld |
+
+"Observed" means at least 10 cases. It does not mean a high rate. Hypothesis 2 has exactly the 10 cases the verdict needs. The hypothesis-1 cases came from PC1 at endpoint A (5 of 5 candidates) and the complement at endpoint B (17 of 19). PC1 at B (0 of 416) and the complement at A (0 of 197) gave none. Transplanting PC1 moved the task log-odds little compared with the full exchange (median family values of the normalized effect 0.001–0.081). The 511-dimensional complement carried nearly the full effect (0.928–1.001).
+
+**Scope.** The difference rule asks that the task log-odds of the A and B runs differ by at least 2 nats, and that the full exchange moves the A run's log-odds by at least 1 nat. Its verdicts concern how far those log-odds move, not preference flips: in 6,478 of 18,041 eligible pair-frames, the A and B runs preferred the same answer. The both-ends rule also requires each run to prefer its correct answer by at least 1 nat. Only one family (C2) met it in at least half of its pair-frames, so both verdicts were withheld. The study supports no claim about tasks where both runs prefer the correct answer. The units are not independent, so the Clopper–Pearson intervals are approximate. This is one model, one layer and one axis, in synthetic contexts. Transfer to natural text remains open.
+
 ## Check the evidence
 
-Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows.
+Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
 
 ```sh
 python3 tools/verify.py
@@ -44,8 +66,10 @@ python3 -m pip install -r experiments/lrc00/requirements.txt
 sh experiments/lrc00/run.sh
 ```
 
+LRC-00-B ran in one pinned Linux environment built from [requirements.lock](experiments/lrc00b/requirements.lock), with [run.sh](experiments/lrc00b/run.sh) and the steps of the protocol. Numbers from another machine or another library version belong in a separate record.
+
 ## Provenance and license
 
-The [LRC-00 archive inventory](experiments/lrc00/evidence.sha256) covers the original CSVs, logs, figure and weight manifest from 2026-12-18 JST. The import preserves the measured rows. We separated reruns from the archive, added offline checks and made the precision switch explicit. See [AGENTS.md](AGENTS.md) for the contribution workflow.
+The [LRC-00 archive inventory](experiments/lrc00/evidence.sha256) covers the original CSVs, logs, figure and weight manifest from 2026-12-18 JST. The import preserves the measured rows. We separated reruns from the archive, added offline checks and made the precision switch explicit. The [LRC-00-B inventory](experiments/lrc00b/evidence.sha256) covers the exploration and confirmation records. The 60 MB context table of the confirmation is not committed. Its SHA-256 is listed in [tables.sha256](experiments/lrc00b/data/confirm/attempt-2/tables.sha256). See [AGENTS.md](AGENTS.md) for the contribution workflow.
 
 [MIT](LICENSE) covers the original research code, documentation and results in this repository. Model weights and dependencies are distributed separately under their own licenses. [Pythia model card](https://huggingface.co/EleutherAI/pythia-70m) · [Pythia paper](https://arxiv.org/abs/2304.01373)

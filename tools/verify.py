@@ -8,6 +8,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import sys
 import tempfile
 from collections import Counter
@@ -600,13 +601,15 @@ def confirmation(expected):
     """The confirmation run (protocol step 5). Attempt 2 is the published one.
 
     Rechecks the attempt history and records, the frame checks, the pair-frame table and the
-    solo table against the registered design and the committed pair list, repeats the
-    analysis from the committed tables, and requires the stored transplant table byte for
-    byte. The context table (60 MB) is not committed; its SHA-256 is listed. A change to a
-    table that reaches no output cannot show in the regenerated one: the listed digests and
+    solo table against the registered design and the committed pair list. With the analysis
+    code that attempt 2 recorded, it repeats the analysis from the committed tables and
+    requires the report, the pair-frame table and the transplant table byte for byte. The
+    context table (60 MB) is not committed; its SHA-256 is listed. A change to a table that
+    reaches no output cannot show in the regenerated ones: the listed digests and
     evidence.sha256 pin the tables. Attempt 1 stopped in the input check of the analysis:
     its measurement tables have the digests of attempt 2's, and its metadata differs in the
-    commit and the time only.
+    commit and the time only. The figures quoted in protocol.md and README.md are checked
+    last.
     """
     sys.path.insert(0, str(FOLLOW))
     import analyze
@@ -651,6 +654,12 @@ def confirmation(expected):
         "files of the two attempts",
     )
     record = records[1]
+    # The analysis code of this checkout is the code attempt 2 ran: the regenerations below
+    # repeat that analysis.
+    require(
+        all(digest(FOLLOW / name) == record[name] for name in ("analyze.py", "freeze.py", "gate.py")),
+        "analysis code of attempt 2",
+    )
     # The analysis ran the code recorded for its attempt, in the registered environment.
     mark = (here / "analysis.started").read_text().splitlines()
     require(
@@ -741,12 +750,48 @@ def confirmation(expected):
         all(solo[32, pair, mode][k] == r[k] for (p, pair, mode), r in solo.items() if p == 64 for k in ("top", "top_a", "top_b")),
         "FP32 and FP64 top-1 in the confirmation",
     )
+    # What stopped attempt 1 (protocol.md, v0.9): in the solo table that both attempts
+    # measured, FP32 values of JS above ln 2 by more than the 1e-6 that attempt 1 allowed.
+    # The pairs above that by precision, and the largest excess over ln 2 by precision.
+    js = [(p, pair, float(r[k]) - math.log(2)) for (p, pair, _), r in solo.items() for k in ("js_a", "js_b", "js_ab")]
+    over = {p: sorted({pair for q, pair, x in js if q == p and x > 1e-6}) for p in (32, 64)}
+    largest = {p: f"{max(x for q, _, x in js if q == p):.1e}" for p in (32, 64)}
+    require((over, largest) == expected["over ln 2"], f"JS above ln 2 in the solo table: {over} {largest}")
 
     # Every stored field of every transplant, then the figures of the report.
     results = [analyze.analyse(rows, solo, rule) for rule in analyze.RULES]
     text = analyze.table(results)
     stored = (here / "confirm_transplants.csv").read_bytes()
     require(text.encode() == stored and len(text.splitlines()) == 1 + 2 * 512 * 2, "stored transplant table of the confirmation")
+    # The whole analysis again, by analyze.main itself on copies of the committed tables. What
+    # needs the attempt or the context table, which is not committed, is replaced by what was
+    # checked above: the pair-frame rows, the pairs and the output directory. The report, the
+    # pair-frame table and the transplant table must come out byte for byte.
+    printed = io.StringIO()
+    saved = gate.frames, analyze.registered, analyze.begin, sys.argv
+    with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
+        Path("data").mkdir()
+        for name in ("confirm_meta.json", "confirm_solo_meta.json", "confirm_checks.csv", "confirm_solo.csv", "confirm_solo_checks.csv"):
+            (Path("data") / name).write_bytes((here / name).read_bytes())
+        gate.frames = lambda stage, meta: [dict(r) for r in rows]
+        analyze.registered = lambda stage, meta, solo_meta, rows: pairs
+        analyze.begin = lambda stage: (Path("data"), [])
+        sys.argv = ["analyze.py", "confirm"]
+        try:
+            with contextlib.redirect_stdout(printed):
+                analyze.main()
+        finally:
+            gate.frames, analyze.registered, analyze.begin, sys.argv = saved
+        require(
+            printed.getvalue().encode() == (here / "analysis.txt").read_bytes()
+            and (Path("data") / "confirm_frames.csv").read_bytes() == (here / "confirm_frames.csv").read_bytes()
+            and (Path("data") / "confirm_transplants.csv").read_bytes() == stored,
+            "the confirmation analysis, regenerated by analyze.main",
+        )
+    print(
+        f"LRC-00-B confirmation (attempt 2, {second[:7]}): analysis.txt, the pair-frame table and "
+        "the transplant table regenerated byte for byte with the recorded analysis code"
+    )
     report = (here / "analysis.txt").read_text().splitlines()
     require(
         report[1] == f"commit {second}  dirty files 0  torch 2.12.1+cpu  python 3.12.14  threads 16"
@@ -766,6 +811,9 @@ def confirmation(expected):
     for rule, result in zip(analyze.RULES, results):
         units = result["units"]
         got = {"tasks": result["tasks"]}
+        got["undecided"] = dict(
+            Counter((u["component"], end) for u in units for end in analyze.ENDS if u["function"][end][0] == "undecided")
+        )
         for name in ("h1", "h2"):
             tags = Counter((u["component"], end, u[name][end]) for u in units for end in analyze.ENDS)
             count = lambda keep: sum(v for (_, _, tag), v in tags.items() if tag in keep)
@@ -802,13 +850,31 @@ def confirmation(expected):
         )
         if rule != "eligible":
             continue
-        # The other figures quoted in the record of protocol.md.
+        # The other figures quoted in the record of protocol.md and in the report (README.md).
         forward = {(u["pair"], u["component"]) for u in units if u["h2"]["A"] == u["h1"]["B"] == "case"}
         back = {(u["pair"], u["component"]) for u in units if u["h1"]["A"] == u["h2"]["B"] == "case"}
         on = [r for r in rows if r["valid"] and r["family"] in TARGET]
         chosen = [r for r in on if r["eligible"]]
         ends = {f: sum(r["both_ends"] for r in on if r["family"] == f) for f in TARGET}
-        wide = Counter((r["family"], r["sample"]) for r in on if abs(r["mid"]) > 100)
+        far = [r for r in on if abs(r["mid"]) > 100]
+        wide = Counter((r["family"], r["sample"]) for r in far)
+
+        # Ranges over the families, read from the tables of the report (the difference rule
+        # comes first). The report itself was regenerated above.
+        def under(title, size, header=True):
+            at = report.index(title) + 1 + header
+            return [line.split() for line in report[at : at + size]]
+
+        def span(values):
+            values = [float(v) for v in values]
+            return (min(values), max(values))
+
+        vectors = under("effect vectors: family values over the pairs where the family is valid", 12)
+        strata = under("normalised effect e by stratum (descriptive; one unit is a pair-frame)", 90)
+        centre = under("centre of the two responses and the cue-free D run (descriptive)", 6)
+        rand = under("pc1 against rand, family value of pc1 minus that of rand (descriptive)", 6, header=False)
+        gated = [f for f in under("[1] response separation, [3] mediation: difference rule (sep >= 2, S >= 1)", 8) if f[0] in TARGET]
+        layer = lambda move, stratum, column: span(f[column] for f in strata if f[1:3] == [move, stratum])
         quoted = dict(
             times=[f[0][11:16] for f in history if f[2] in ("started", "analysis started", "ended")],
             intervals={
@@ -825,6 +891,26 @@ def confirmation(expected):
             wide_k=sorted(wide[f, s] for f, s in wide if f[0] == "K"),
             wide_k_frames=sorted({(f, s) for f, s in wide if f[0] == "K"}),
             k3_frame_2=round(median(abs(r["mid"]) for r in on if (r["family"], r["sample"]) == ("K3", 2))),
+            # The report: pair-frames with |mid| above 100 nats, the C frames of each such pair,
+            # how many of them are eligible, and those of frame 2 of K3.
+            far=(len(far), len(on)),
+            far_c=dict(Counter(r["pair"] for r in far if r["family"][0] == "C")),
+            far_eligible=(sum(r["eligible"] for r in far), sum(r["eligible"] for r in far if (r["family"], r["sample"]) == ("K3", 2))),
+            ranges={
+                "pc1 e": span(f[3] for f in vectors if f[0] == "pc1"),
+                "rest e": span(f[3] for f in vectors if f[0] == "rest"),
+                "donor e": span(f[4] for f in vectors if f[0] == "rest"),
+                "pc1 - rand": span(f[4] for f in rand),
+                "mu": span(f[11] for f in gated if f[0][0] == "C"),
+                "ratio_c": span(f[12] for f in gated),
+                "rank corr": span(f[7] for f in centre),
+                "|mid - LO_D|": span(f[6] for f in centre),
+                **{
+                    (move, stratum): (layer(move, stratum, 4), layer(move, stratum, band))
+                    for move, band in (("pc1", 5), ("rest", 6))
+                    for stratum in ("both-ends", "diff-only")
+                },
+            },
         )
         require(quoted == expected["quoted"], f"figures in the confirmation record: {quoted}")
 
@@ -917,8 +1003,12 @@ if __name__ == "__main__":
             "context": "6a95dca88ee10e9af8b1dfca3c6c45b57559d70c9e812dc9a86bfbab245b920c",
             "valid frames": 64,
             "swap": {32: "0.0e+00", 64: "4.1e-14"},
+            # Pairs with a JS above ln 2 + 1e-6, and the largest excess over ln 2, by precision.
+            "over ln 2": ({32: [87, 461], 64: []}, {32: "2.4e-06", 64: "1.2e-15"}),
             "eligible": {
                 "tasks": ["C", "K"],
+                # Units whose function is undecided, by component and endpoint.
+                "undecided": {("pc1", "A"): 365, ("pc1", "B"): 18, ("rest", "A"): 152, ("rest", "B"): 424},
                 "h1": (637, 22, "observed"),
                 "h1 by end": {("pc1", "A"): (5, 5), ("pc1", "B"): (416, 0), ("rest", "A"): (197, 0), ("rest", "B"): (19, 17)},
                 "h2": (149, 10, "observed"),
@@ -938,6 +1028,7 @@ if __name__ == "__main__":
             },
             "both_ends": {
                 "tasks": [],
+                "undecided": {key: 512 for key in none},
                 "h1": (0, 0, withheld),
                 "h1 by end": none,
                 "h2": (0, 0, withheld),
@@ -964,6 +1055,24 @@ if __name__ == "__main__":
                 wide_k=[512],
                 wide_k_frames=[("K3", 2)],
                 k3_frame_2=676,
+                far=(582, 24576),
+                far_c={50: 24, 278: 23, 337: 23},
+                far_eligible=(407, 366),
+                # min, max over the families; strata: the median e, then the share in its band
+                ranges={
+                    "pc1 e": (0.001, 0.081),
+                    "rest e": (0.928, 1.001),
+                    "donor e": (0.431, 0.649),
+                    "pc1 - rand": (-0.13, -0.01),
+                    "mu": (0.87, 0.945),
+                    "ratio_c": (0.15, 0.771),
+                    "rank corr": (0.471, 0.867),
+                    "|mid - LO_D|": (0.722, 2.468),
+                    ("pc1", "both-ends"): ((0.0, 0.063), (0.534, 0.76)),
+                    ("pc1", "diff-only"): ((-0.002, 0.103), (0.452, 0.571)),
+                    ("rest", "both-ends"): ((0.95, 1.005), (0.583, 0.808)),
+                    ("rest", "diff-only"): ((0.9, 1.004), (0.5, 0.584)),
+                },
             ),
         }
     )
