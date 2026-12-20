@@ -596,10 +596,10 @@ def acceptance(run):
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
-    check_archive(FOLLOW, 39)
+    check_archive(FOLLOW, 51)
     exploration()
     # Every run that kept its endpoint table reproduces the archived decisions.
-    runs = ("explore_v04", "explore_v06", "explore_v07")
+    runs = ("explore_v04", "explore_v06", "explore_v07", "explore_v08")
     print(f"LRC-00-B reference machine vs archive, {len(runs)} runs: largest JS difference {acceptance(runs[0])}")
     require(all(acceptance(run) == acceptance(runs[0]) for run in runs[1:]), "acceptance of the rehearsals")
     withheld = "withheld: no task keeps two families (conditions 1 to 3)"
@@ -660,7 +660,14 @@ if __name__ == "__main__":
             (FOLLOW / "data/explore_v06" / name).read_bytes() == (FOLLOW / "data/explore_v07" / name).read_bytes(),
             f"runs 3 and 4 differ: {name}",
         )
+    # explore_v08 repeats it with the code of protocol v0.8. Only the reports differ.
+    for name in ("accept.txt", "double.csv", "environment.txt", "explore_checks.csv", "explore_frames.csv", "explore_solo.csv", "explore_solo_checks.csv", "explore_transplants.csv"):
+        require(
+            (FOLLOW / "data/explore_v07" / name).read_bytes() == (FOLLOW / "data/explore_v08" / name).read_bytes(),
+            f"runs 4 and 5 differ: {name}",
+        )
     rehearsal("explore_v06", figures, pool="judged")
     rehearsal("explore_v07", figures, pool="surviving")
+    rehearsal("explore_v08", figures, pool="surviving")
     correction("explore_v06", "explore_v07")
     confirmation_ids()
