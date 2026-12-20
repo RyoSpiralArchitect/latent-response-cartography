@@ -1,0 +1,13 @@
+{
+  "stage": "confirm",
+  "commit": "880f2a35a402e5d3bc1070305f1c58b5d5055847",
+  "dirty_files": "0",
+  "python": "3.12.14",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "torch": "2.12.1+cpu",
+  "threads": 3,
+  "pairs": 512,
+  "axis_explained_fp32": 0.9422928668853668,
+  "axis_explained_fp64": 0.9422928629569537,
+  "seconds": 6.5
+}

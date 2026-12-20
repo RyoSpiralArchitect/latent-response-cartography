@@ -1,0 +1,7 @@
+rows 2048 vs 2048  complete without duplicates True  same keys True  same pairs True
+max abs difference ratio  bos 1.414e-09  solo 3.070e-09
+max abs difference js_ab  bos 1.011e-13  solo 8.388e-14
+max abs difference js_a   bos 3.433e-05  solo 2.210e-08
+max abs difference js_b   bos 1.848e-05  solo 3.200e-08
+endpoints 1024  nearest-distribution changes 0  ties or non-finite distances 0  top-1 changes {'top': 0, 'top_a': 0, 'top_b': 0}
+ACCEPT yes
