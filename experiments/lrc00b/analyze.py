@@ -7,11 +7,18 @@ Standard library only, Python 3.12. Run in a run directory after solo.py and con
 
 Follows protocol.md section by section. The primary analysis uses the difference rule. The
 same procedure is repeated under the both-ends rule as the secondary analysis.
+
+The confirmation tables are analysed once. A correction of an implementation error runs on
+the saved tables with LRC00B_REANALYSIS set to its reason: it writes to a new directory
+reanalysis-<k> and leaves the first analysis as it is (protocol.md, step 5).
 """
 
+import contextlib
 import csv
+import io
 import json
 import math
+import os
 import random
 import re
 import sys
@@ -39,6 +46,9 @@ REASONS = [
 WORDS = ["same", "different", "close call"]
 COVARIATES = ["log d_norm", "ratio", "js_ab", "entropy_a", "entropy_b"]
 SOLO_VALUES = ["js_a", "js_b", "js_ab", "margin_a", "margin_b", "d_norm", "ratio", "entropy_a", "entropy_b"]
+SOLO_SHARED = ["ratio", "d_norm", "js_ab", "entropy_a", "entropy_b", "top_a", "top_b"]
+JUDGED = ["function", "note", "word", "near", "h1", "h2"]
+SLACK = 1e-6  # rounding allowed at the ends of a physical range
 
 
 def status(end, e, control):
@@ -166,7 +176,7 @@ def verdict(withheld, candidates, cases, tasks=("C", "K")):
     """The conclusion for one hypothesis. A judgement on one task alone says so."""
     scope = f" (single task: {tasks[0]})" if len(tasks) == 1 else ""
     if withheld:
-        return "withheld: " + "; ".join(withheld)
+        return "withheld: " + "; ".join(withheld) + scope
     if candidates < 20:
         return f"withheld: {candidates} candidates, fewer than 20{scope}"
     if cases >= 10:
@@ -175,8 +185,12 @@ def verdict(withheld, candidates, cases, tasks=("C", "K")):
     return f"not observed; 95% upper bound on the proportion {upper:.3f}{scope}"
 
 
-def analyse(rows, solo, rule):
-    """Everything the protocol judges, under one eligibility rule."""
+def analyse(rows, solo, rule, pool="surviving"):
+    """Everything the protocol judges, under one eligibility rule.
+
+    pool="judged" takes a transplant's valid families from the judged tasks only, as the
+    code did before protocol v0.7. It is kept to show what that correction changes.
+    """
     good = [r for r in rows if r["valid"]]
     cell = defaultdict(list)
     for r in good:
@@ -206,7 +220,12 @@ def analyse(rows, solo, rule):
     tasks = [task for task in ON if len(kept[task]) >= 2]
     # A family that survives stays a candidate for "valid family" in every transplant, also
     # when its task is withheld. Labels are given only for the tasks that are judged.
-    alive = [family for task in ON for family in kept[task]]
+    alive = [
+        family
+        for task in ON
+        if pool == "surviving" or task in tasks
+        for family in kept[task]
+    ]
 
     # Each transplant: family values, task labels, the off-target check, the function.
     units, values = [], {}
@@ -308,6 +327,7 @@ def analyse(rows, solo, rule):
                     u["h2"][end] = "case" if decided == "differ" else "candidate"
     result = dict(
         rule=rule,
+        pool=pool,
         families=families,
         kept=kept,
         tasks=tasks,
@@ -379,7 +399,8 @@ def compare(result, solo):
     return out
 
 
-def report(result, comparisons):
+def report(result, comparisons, other=None):
+    """Print one rule's analysis. other is the same analysis with the pooling of v0.6."""
     rule, units = result["rule"], result["units"]
     print(f"\n{'=' * 12} {RULES[rule]} {'=' * 12}")
     print("whole experiment, conditions 1 and 3")
@@ -462,13 +483,23 @@ def report(result, comparisons):
     notes = Counter(u["function"][end][1] for u in units for end in ENDS)
     print(f"function notes: split across tasks {notes['split across tasks']}")
 
-    for name, title, out in [
-        ("h1", "hypothesis 1: the word differs from Z and the function agrees with Z", "small move"),
-        ("h2", "hypothesis 2: the word is the same and near Z and the function differs", "word same, not near"),
+    for name, title, out, rest in [
+        ("h1", "hypothesis 1: the word differs from Z and the function agrees with Z", "small move", "word same"),
+        ("h2", "hypothesis 2: the word is the same and near Z and the function differs", "word same, not near", "word different"),
     ]:
         print(f"\n{title}")
-        print("units outside the candidates carry one reason each, in the order of the protocol")
-        print(f"comp  end  candidates  cases  95% interval    function undecided  {out}  word close call")
+        print(
+            "each row adds up to its units: the candidates, one reason for each unit of this "
+            "word class that is no candidate,"
+        )
+        print(
+            "in the order of the protocol, and the units of the other word class. "
+            "A close call is counted under both hypotheses."
+        )
+        print(
+            f"comp  end  units  candidates  cases  95% interval    function undecided  {out}  "
+            f"word close call  {rest}"
+        )
         total = Counter()
         for component in CONTROL:
             for end in ENDS:
@@ -478,27 +509,37 @@ def report(result, comparisons):
                 total[end] += k
                 interval = "{:.3f}..{:.3f}".format(*clopper_pearson(k, n)) if n else "n/a"
                 print(
-                    f"{component:4}  {end:3}  {n:10}  {k:5}  {interval:12}    "
+                    f"{component:4}  {end:3}  {sum(tags.values()):5}  {n:10}  {k:5}  {interval:12}    "
                     f"{tags['function undecided']:18}  {tags[out]:{len(out)}}  "
-                    f"{tags['word close call']:15}"
+                    f"{tags['word close call']:15}  {tags['']:{len(rest)}}"
                 )
         split = f" (endpoint A {total['A']}, endpoint B {total['B']})" if name == "h1" else ""
         print(f"total: candidates {total['candidates']}, cases {total['cases']}{split}")
         if name == "h1":
-            small = Counter(
-                (u["component"], u["function"]["A"][0] == "undecided")
-                for u in units
-                if u["word"]["A"][0] == "different" and u["big"] is False
-            )
-            print(
-                "small moves among the units whose word differs from A, whatever the function: "
-                + ", ".join(
-                    f"{c} {small[c, False] + small[c, True]} "
-                    f"({small[c, True]} of them with the function undecided)"
-                    for c in CONTROL
+            # Whatever the function. A transplant without a valid family has no movement
+            # to measure: it is neither a small move nor a large one.
+            print("units whose word differs from A, by the size of the move (whatever the function)")
+            for c in CONTROL:
+                moves = Counter(
+                    (u["big"], u["function"]["A"][0] == "undecided")
+                    for u in units
+                    if u["component"] == c and u["word"]["A"][0] == "different"
                 )
-            )
+                print(
+                    f"{c:4}  units {sum(moves.values())}  "
+                    f"small move {moves[False, False] + moves[False, True]} "
+                    f"({moves[False, True]} of them with the function undecided)  "
+                    f"large move {moves[True, False] + moves[True, True]}  "
+                    f"no valid family, movement not available {moves[None, False] + moves[None, True]}"
+                )
         print(f"verdict: {result['verdict'][name]}")
+        if other:
+            tags = Counter(u[name][end] for u in other["units"] for end in ENDS)
+            print(
+                "with the valid families of the judged task only (the code before protocol v0.7): "
+                f"candidates {tags['case'] + tags['candidate']}, cases {tags['case']}, "
+                f"verdict: {other['verdict'][name]}"
+            )
     forward = {(u["pair"], u["component"]) for u in units if u["h2"]["A"] == u["h1"]["B"] == "case"}
     back = {(u["pair"], u["component"]) for u in units if u["h1"]["A"] == u["h2"]["B"] == "case"}
     print(
@@ -525,50 +566,56 @@ def report(result, comparisons):
         print(f"{family:6}  pairs {len(gaps):4}  median {med(gaps)}")
 
 
-def table(results, stage):
-    """One row per rule, pair and component: the effect vector, labels and judgements."""
+def table(results):
+    """The transplant table as CSV text. One row per rule, pair and component."""
     fields = ["rule", "pair", "a", "b", "component", "frames", "moved", "off", "off_frames"]
     fields += ["share_c", "big_move", "nonspecific"]
     fields += [f"{kind}_{f}" for f in TARGET for kind in ("e", "control", "nat", "frames")]
     fields += [f"label_{end}_{task}" for end in ENDS for task in ON]
-    fields += [f"{name}_{end}" for end in ENDS for name in ("function", "note", "word", "near", "h1", "h2")]
-    with Path(f"data/{stage}_transplants.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fields, restval="")
-        writer.writeheader()
-        for result in results:
-            for u in result["units"]:
-                a, b = result["tokens"][u["pair"]]
-                row = dict(
-                    rule=result["rule"],
-                    pair=u["pair"],
-                    a=a,
-                    b=b,
-                    component=u["component"],
-                    frames=u["frames"],
-                    moved=u["moved"],
-                    off=u["off"],
-                    off_frames=u["off_frames"],
-                    share_c=u["share"],
-                    big_move=None if u["big"] is None else int(u["big"]),
-                    nonspecific=int(u["nonspecific"]),
-                )
-                for family, v in result["values"][u["pair"]].items():
-                    row["e_" + family] = v[u["component"]]
-                    row["control_" + family] = v[CONTROL[u["component"]]]
-                    row["nat_" + family] = v["nat_" + u["component"]]
-                    row["frames_" + family] = v["frames"]
-                for (end, task), (name, reason) in u["label"].items():
-                    row[f"label_{end}_{task}"] = name + (f": {reason}" if reason else "")
-                for end in ENDS:
-                    row["function_" + end], row["note_" + end] = u["function"][end]
-                    row["word_" + end], near = u["word"][end]
-                    row["near_" + end] = int(near)
-                    row["h1_" + end], row["h2_" + end] = u["h1"][end], u["h2"][end]
-                writer.writerow({k: ("" if v is None else v) for k, v in row.items()})
+    fields += [f"{name}_{end}" for end in ENDS for name in JUDGED]
+    text = io.StringIO(newline="")
+    writer = csv.DictWriter(text, fields, restval="")
+    writer.writeheader()
+    for result in results:
+        for u in result["units"]:
+            a, b = result["tokens"][u["pair"]]
+            row = dict(
+                rule=result["rule"],
+                pair=u["pair"],
+                a=a,
+                b=b,
+                component=u["component"],
+                frames=u["frames"],
+                moved=u["moved"],
+                off=u["off"],
+                off_frames=u["off_frames"],
+                share_c=u["share"],
+                big_move=None if u["big"] is None else int(u["big"]),
+                nonspecific=int(u["nonspecific"]),
+            )
+            for family, v in result["values"][u["pair"]].items():
+                row["e_" + family] = v[u["component"]]
+                row["control_" + family] = v[CONTROL[u["component"]]]
+                row["nat_" + family] = v["nat_" + u["component"]]
+                row["frames_" + family] = v["frames"]
+            for (end, task), (name, reason) in u["label"].items():
+                row[f"label_{end}_{task}"] = name + (f": {reason}" if reason else "")
+            for end in ENDS:
+                row["function_" + end], row["note_" + end] = u["function"][end]
+                row["word_" + end], near = u["word"][end]
+                row["near_" + end] = int(near)
+                row["h1_" + end], row["h2_" + end] = u["h1"][end], u["h2"][end]
+            writer.writerow({k: ("" if v is None else v) for k, v in row.items()})
+    return text.getvalue()
 
 
 def solo_table(stage, tokens):
-    """The solo rows by precision, pair and component, after checking the panel."""
+    """The solo rows by precision, pair and component, after checking the panel.
+
+    Stops unless every row belongs to this stage and these pairs, every value is finite
+    and inside its physical range, every top token is a canonical ID of the vocabulary and
+    agrees with its margin, and the two components of a pair report the same endpoints.
+    """
     table = {}
     raw = load(f"data/{stage}_solo.csv")
     for r in raw:
@@ -582,8 +629,28 @@ def solo_table(stage, tokens):
         raise SystemExit("incomplete solo panel")
     if any((r["a"], r["b"]) != tokens[key[1]] or r["stage"] != stage for key, r in table.items()):
         raise SystemExit("the solo and context stages used different pairs")
-    if any(not math.isfinite(float(r[k])) for r in table.values() for k in SOLO_VALUES):
-        raise SystemExit("a solo value is not finite")
+    limits = dict(
+        js_a=math.log(2), js_b=math.log(2), js_ab=math.log(2), ratio=1.0,
+        entropy_a=math.log(freeze.VOCAB), entropy_b=math.log(freeze.VOCAB),
+    )
+    for (precision, pair, mode), r in table.items():
+        x = {k: float(r[k]) for k in SOLO_VALUES}
+        if not all(math.isfinite(v) for v in x.values()):
+            raise SystemExit("a solo value is not finite")
+        if (
+            any(not -SLACK <= x[k] <= top + SLACK for k, top in limits.items())
+            or x["d_norm"] <= 0
+            or min(x["margin_a"], x["margin_b"]) < 0
+        ):
+            raise SystemExit(f"a solo value is outside its range: pair {pair}")
+        for col in ("top", "top_a", "top_b"):
+            if not (r[col].isascii() and r[col].isdigit() and str(int(r[col])) == r[col]) or int(r[col]) >= freeze.VOCAB:
+                raise SystemExit(f"a top token is not a token ID: pair {pair}")
+        if any(r["top"] == r["top_" + z] and x["margin_" + z] != 0 for z in "ab"):
+            raise SystemExit(f"a top token and its margin disagree: pair {pair}")
+        twin = table[precision, pair, "pc1"]
+        if any(r[k] != twin[k] for k in SOLO_SHARED):
+            raise SystemExit(f"the two components report different endpoints: pair {pair}")
     return table
 
 
@@ -607,31 +674,120 @@ def registered(stage, meta, solo_meta, rows):
         problems.append("pairs")
     if any("lo_D" not in r for r in rows):
         problems.append("the D run")
-    for m, step in ((meta, "context"), (solo_meta, "solo")):
-        if m["stage"] != stage or m["threads"] != freeze.THREADS[step]:
-            problems.append(f"{step} stage or its thread count")
+    # Everything the report prints from the metadata is checked here, before any output.
+    for m, step, numbers in (
+        (meta, "context", ["axis_explained"]),
+        (solo_meta, "solo", ["axis_explained_fp32", "axis_explained_fp64"]),
+    ):
+        if (
+            m.get("stage") != stage
+            or m.get("threads") != freeze.THREADS[step]
+            or m.get("pairs") != freeze.PAIRS[stage]
+        ):
+            problems.append(f"{step} stage, its pairs or its thread count")
+        if any(not isinstance(m.get(k), str) for k in ("commit", "dirty_files", "python", "platform", "torch")):
+            problems.append(f"{step} metadata")
+        if any(
+            not isinstance(m.get(k), float) or not 0 < m[k] <= 1 + SLACK for k in numbers
+        ):
+            problems.append(f"{step} axis")
+    if (
+        meta.get("dtype") != "torch.float64"
+        or meta.get("frames") != len(design)
+        or meta.get("rng_matches_archive") is not True
+    ):
+        problems.append("context precision, frames or sampling")
+    if any(meta.get(k) != solo_meta.get(k) for k in ("python", "platform", "torch")):
+        problems.append("the two stages ran in different environments")
     if stage == "confirm":
         if not (
-            re.fullmatch(r"[0-9a-f]{40}", meta["commit"])
-            and meta["commit"] == solo_meta["commit"]
-            and meta["dirty_files"] == solo_meta["dirty_files"] == "0"
+            re.fullmatch(r"[0-9a-f]{40}", str(meta.get("commit")))
+            and meta["commit"] == solo_meta.get("commit")
+            and meta.get("dirty_files") == solo_meta.get("dirty_files") == "0"
         ):
             problems.append("the two stages are not from one clean commit")
-        listed = freeze.manifest()
-        if tokens != {k: (str(a), str(b)) for k, (a, b) in enumerate(listed)}:
+        found = freeze.attempt()
+        if found is None or found["commit"] != meta.get("commit"):
+            problems.append("the tables are not from the commit of this attempt")
+        listed = Path(freeze.REGISTERED)
+        if (
+            not str(meta.get("python")).startswith("3.12.")
+            or not str(meta.get("platform")).startswith("Linux")
+            or meta.get("machine") != "x86_64"
+            or not listed.is_file()
+            or f"torch=={meta.get('torch')}" not in listed.read_text().split("\n")
+        ):
+            problems.append("not measured in the registered environment")
+        if tokens != {k: (str(a), str(b)) for k, (a, b) in enumerate(freeze.manifest())}:
             problems.append("pairs differ from the committed list")
-    # Frames that failed their checks are left out of every tally, whatever they hold.
-    if any(
-        not math.isfinite(x)
-        for r in rows
-        if r["valid"]
-        for k, x in r.items()
-        if k.startswith("lo_") or k == "ratio_c"
-    ):
-        problems.append("a log-odds or ratio_c is not finite in a valid frame")
     if problems:
         raise SystemExit("not the registered panel: " + "; ".join(problems))
     return tokens
+
+
+def begin(stage):
+    """Where this analysis writes, and how it is introduced. Called after every input check.
+
+    The confirmation tables are analysed once. The first analysis leaves a mark before it
+    writes or prints anything: from then on the pairs and frames are not measured again,
+    whatever happens to the output. It runs the code of the recorded attempt. A later
+    analysis needs LRC00B_REANALYSIS with its reason and writes to a new directory.
+    """
+    if stage != "confirm":
+        return Path("data"), []
+    reason = " ".join(os.environ.get("LRC00B_REANALYSIS", "").split())
+    mark = Path("analysis.started")
+    code = [f"{name} {freeze.digest(Path(__file__).resolve().parent / name)}" for name in ("analyze.py", "gate.py", "freeze.py")]
+    if not reason:
+        found = freeze.attempt()
+        problems = freeze.intact(found) if found else ["no attempt record"]
+        if not Path("done.context").is_file():
+            problems.append("the context stage has not finished here")
+        if problems:
+            raise SystemExit("not analysed: " + "; ".join(problems))
+        try:
+            handle = os.open(mark, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            raise SystemExit(
+                "These tables have been analysed. A correction of the analysis needs "
+                "LRC00B_REANALYSIS with its reason: protocol.md, step 5."
+            )
+        os.write(handle, ("analysis started\n" + "\n".join(code) + "\n").encode())
+        os.fsync(handle)
+        os.close(handle)
+        return Path("data"), []
+    if not mark.is_file():
+        raise SystemExit("LRC00B_REANALYSIS is for tables that have been analysed before.")
+    if len(reason.replace(" ", "")) < 10:
+        raise SystemExit("LRC00B_REANALYSIS needs the reason of the correction, as a sentence.")
+    k = 1
+    while Path(f"reanalysis-{k}").exists():
+        k += 1
+    out = Path(f"reanalysis-{k}")
+    out.mkdir()
+    lines = [f"reanalysis {k} of saved tables: nothing is measured again", f"reason: {reason}"]
+    lines += [f"code sha256: {line}" for line in code]
+    (out / "reason.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out, lines
+
+
+def changes(first, text):
+    """Which judgements a reanalysis changes against the table of the first analysis."""
+    if not Path(first).is_file():
+        return ["the first analysis left no transplant table to compare with"]
+    old = list(csv.DictReader(Path(first).read_text(encoding="utf-8").splitlines()))
+    new = list(csv.DictReader(text.splitlines()))
+    key = lambda r: (r["rule"], r["pair"], r["component"])
+    if [key(r) for r in old] != [key(r) for r in new]:
+        return ["the first analysis has other rows: the tables cannot be compared"]
+    columns = [f"{name}_{end}" for end in ENDS for name in JUDGED]
+    columns += [f"label_{end}_{task}" for end in ENDS for task in ON]
+    differ = Counter(c for a, b in zip(old, new) for c in columns if a.get(c) != b.get(c))
+    rows = sum(any(a.get(c) != b.get(c) for c in columns) for a, b in zip(old, new))
+    return [
+        f"rows whose judgement differs from the first analysis: {rows} of {len(new)}"
+        + "".join(f"\n  {c}: {differ[c]}" for c in columns if differ[c])
+    ]
 
 
 def archive(solo):
@@ -662,53 +818,81 @@ def archive(solo):
 
 def main():
     stage = sys.argv[1]
-    # Every check of the inputs comes first. Nothing is printed, and no judgement is made,
-    # on tables that are not the registered panel.
+    # Every check of the inputs comes first. Nothing is written or printed, and no judgement
+    # is made, on tables that are not the registered panel.
     meta = json.loads(Path(f"data/{stage}_meta.json").read_text())
     solo_meta = json.loads(Path(f"data/{stage}_solo_meta.json").read_text())
     rows = gate.frames(stage, meta)
     tokens = registered(stage, meta, solo_meta, rows)
     solo = solo_table(stage, tokens)
-    worst = freeze.solo_checks(f"data/{stage}_solo_checks.csv", len(tokens))
+    worst = freeze.solo_checks(f"data/{stage}_solo_checks.csv", len(tokens), stage)
     against = archive(solo) if stage != "confirm" else []
+    # From here on the confirmation tables count as analysed.
+    out, introduction = begin(stage)
+
     results = [analyse(rows, solo, rule) for rule in RULES]
     comparisons = [compare(result, solo) for result in results]
-    table(results, stage)
+    # Where one task is judged and the other keeps a single family, the correction of
+    # protocol v0.7 can change a judgement. The reading of the code before it is shown too.
+    others = [
+        analyse(rows, solo, result["rule"], pool="judged")
+        if len(result["tasks"]) == 1 and any(result["kept"][t] for t in ON if t not in result["tasks"])
+        else None
+        for result in results
+    ]
+    transplants = table(results)
+    if introduction:
+        introduction += changes(f"data/{stage}_transplants.csv", transplants)
 
-    print(f"LRC-00-B {stage} analysis")
-    if stage != "confirm":
-        print("a rehearsal on the exploration set: an implementation check, not a result")
-    gate.describe(stage, meta, rows)
+    text = io.StringIO()
+    with contextlib.redirect_stdout(text):
+        print(f"LRC-00-B {stage} analysis")
+        if stage != "confirm":
+            print("a rehearsal on the exploration set: an implementation check, not a result")
+        for line in introduction:
+            print(line)
+        gate.describe(stage, meta, rows, out)
 
-    print("\nsolo stage")
-    print(
-        f"commit {solo_meta['commit']}  dirty files {solo_meta['dirty_files']}  "
-        f"threads {solo_meta['threads']}  axis explained FP32 "
-        f"{solo_meta['axis_explained_fp32']:.4f}  FP64 {solo_meta['axis_explained_fp64']:.4f}"
-    )
-    for line in against:
-        print(line)
-    print(f"full-swap check, largest probability difference: FP32 {worst[32]:.2e}  FP64 {worst[64]:.2e}")
-    for component in CONTROL:
-        keys = [key for key in solo if key[0] == 64 and key[2] == component]
-        changed = Counter(
-            col
-            for _, pair, _ in keys
-            for col in ("top", "top_a", "top_b")
-            if solo[32, pair, component][col] != solo[64, pair, component][col]
-        )
+        print("\nsolo stage")
         print(
-            f"{component:4}  pairs {len(keys)}  top-1 differs between FP32 and FP64: "
-            f"moved point {changed['top']}, A {changed['top_a']}, B {changed['top_b']}"
+            f"commit {solo_meta['commit']}  dirty files {solo_meta['dirty_files']}  "
+            f"threads {solo_meta['threads']}  axis explained FP32 "
+            f"{solo_meta['axis_explained_fp32']:.4f}  FP64 {solo_meta['axis_explained_fp64']:.4f}"
         )
+        for line in against:
+            print(line)
+        print(f"full-swap check, largest probability difference: FP32 {worst[32]:.2e}  FP64 {worst[64]:.2e}")
+        for component in CONTROL:
+            keys = [key for key in solo if key[0] == 64 and key[2] == component]
+            changed = Counter(
+                col
+                for _, pair, _ in keys
+                for col in ("top", "top_a", "top_b")
+                if solo[32, pair, component][col] != solo[64, pair, component][col]
+            )
+            print(
+                f"{component:4}  pairs {len(keys)}  top-1 differs between FP32 and FP64: "
+                f"moved point {changed['top']}, A {changed['top_a']}, B {changed['top_b']}"
+            )
 
-    for result, rows_compared in zip(results, comparisons):
-        report(result, rows_compared)
-    print("\nconclusions")
-    for result in results:
-        for name in ("h1", "h2"):
-            print(f"{RULES[result['rule']]:15}  hypothesis {name[1]}: {result['verdict'][name]}")
-    print("the primary analysis is the difference rule; the both-ends rule is reported with it")
+        for result, rows_compared, other in zip(results, comparisons, others):
+            report(result, rows_compared, other)
+        print("\nconclusions")
+        for result in results:
+            for name in ("h1", "h2"):
+                print(f"{RULES[result['rule']]:15}  hypothesis {name[1]}: {result['verdict'][name]}")
+        print("the primary analysis is the difference rule; the both-ends rule is reported with it")
+        if any(others):
+            print(
+                "one task is judged while the other keeps a single family: the verdict sections "
+                "also show the reading of the code before protocol v0.7"
+            )
+
+    # The whole analysis exists before any of it is written.
+    gate.save(stage, rows, out)
+    with (out / f"{stage}_transplants.csv").open("w", newline="", encoding="utf-8") as f:
+        f.write(transplants)
+    sys.stdout.write(text.getvalue())
 
 
 if __name__ == "__main__":

@@ -155,7 +155,8 @@ def main():
     print(json.dumps(meta, indent=2))
     # The tables are kept either way. A failed check ends the run here, before the context
     # stage measures anything.
-    freeze.solo_checks(P.out / f"{stage}_solo_checks.csv", len(pairs))
+    freeze.solo_checks(P.out / f"{stage}_solo_checks.csv", len(pairs), stage)
+    freeze.done("solo", stage)
 
 
 if __name__ == "__main__":

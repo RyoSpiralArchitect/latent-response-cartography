@@ -10,9 +10,13 @@ v0.1 to v0.3 (LO_A >= 1, LO_B <= -1, S >= 1) is reported next to it and never st
 
 import csv
 import json
+import math
 import sys
 from pathlib import Path
 from statistics import StatisticsError, correlation, median
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from freeze import TOLERANCE
 
 ON = {"C": ["C1", "C2", "C3"], "K": ["K1", "K2", "K3"]}
 OFF = ["O1", "O2"]
@@ -56,27 +60,53 @@ def quantile(values, q):
     return values[int(q * (len(values) - 1))]
 
 
+def checked(stage, meta):
+    """The check of every frame. Its validity is derived from the measured maxima.
+
+    Stops unless there is one well-formed check per frame, of this stage, whose stored
+    validity flag says what its values say. A frame is valid when writing the state back
+    changes no probability by more than the tolerance and, where the slot is the last
+    position (the K families), the full exchange gives the B run within the tolerance.
+    """
+    out = {}
+    for c in load(f"data/{stage}_checks.csv"):
+        key = (c["family"], int(c["sample"]))
+        exact = c["family"][0] == "K"
+        if (
+            key in out
+            or c["family"] not in FAMILIES
+            or c["stage"] != stage
+            or (c["full_max_abs"] != "") != exact
+        ):
+            raise SystemExit(f"malformed or repeated check: {key}")
+        identity = float(c["identity_max_abs"])
+        full = float(c["full_max_abs"]) if exact else None
+        valid = identity <= TOLERANCE and (not exact or full <= TOLERANCE)
+        if c["valid"] != str(int(valid)) or identity < 0 or (exact and full < 0):
+            raise SystemExit(f"a check and its validity flag disagree: {key}")
+        out[key] = dict(valid=valid, identity=identity, full=full)
+    if len(out) != meta["frames"]:
+        raise SystemExit(f"incomplete checks: {len(out)} rows for {meta['frames']} frames")
+    return out
+
+
 def frames(stage, meta):
     """One row per pair and frame: every log-odds, both eligibility rules, the O-frame rule.
 
-    Stops unless every frame has one check and every pair-frame has every run. The donor
-    run's log-odds may be absent from a whole table: the first exploration run did not keep it.
+    Stops unless every frame has one check and every pair-frame has every run, with one
+    finite ratio_c and finite log-odds. The donor run's log-odds may be absent from a whole
+    table: the first exploration run did not keep it. The values of a frame that failed its
+    checks are not read: the frame is kept in the panel with empty fields and valid = 0.
     """
-    checks = load(f"data/{stage}_checks.csv")
-    checked = {(c["family"], int(c["sample"])) for c in checks}
-    if not len(checks) == len(checked) == meta["frames"]:
-        raise SystemExit(f"incomplete checks: {len(checks)} rows for {meta['frames']} frames")
-    bad = {(c["family"], int(c["sample"])) for c in checks if c["valid"] != "1"}
+    checks = checked(stage, meta)
     table = {}
     for r in load(f"data/{stage}_context.csv"):
         key = (FAMILIES.index(r["family"]), int(r["sample"]), int(r["pair"]))
-        if (r["family"], key[1]) not in checked or "lo_" + r["recipe"] in table.get(key, {}):
+        frame = (r["family"], key[1])
+        if frame not in checks or "lo_" + r["recipe"] in table.get(key, {}):
             raise SystemExit(f"unchecked frame or repeated run: {r['family']} {key[1:]}")
-        if r["stage"] != stage or (r["a"], r["b"]) != (
-            table.get(key, r)["a"],
-            table.get(key, r)["b"],
-        ):
-            raise SystemExit(f"another stage or another pair: {r['family']} {key[1:]}")
+        ok = checks[frame]["valid"]
+        ratio = float(r["ratio_c"]) if ok else None
         row = table.setdefault(
             key,
             dict(
@@ -86,15 +116,25 @@ def frames(stage, meta):
                 pair=key[2],
                 a=r["a"],
                 b=r["b"],
-                ratio_c=float(r["ratio_c"]),
+                valid=int(ok),
+                ratio_c=ratio,
             ),
         )
-        row["lo_" + r["recipe"]] = float(r["lo"])
+        if r["stage"] != stage or (r["a"], r["b"]) != (row["a"], row["b"]):
+            raise SystemExit(f"another stage or another pair: {r['family']} {key[1:]}")
+        row["lo_" + r["recipe"]] = float(r["lo"]) if ok else None
+        if ok and not (
+            ratio == row["ratio_c"] and math.isfinite(ratio) and math.isfinite(float(r["lo"]))
+        ):
+            raise SystemExit(
+                "a log-odds or ratio_c is not finite in a valid frame, or ratio_c differs "
+                f"between the runs of one pair-frame: {r['family']} {key[1:]}"
+            )
     need = {"lo_" + run for run in RUNS if run != "D"}
     donor = {"lo_D" in row for row in table.values()}
     if (
         len(table) != meta["frames"] * meta["pairs"]
-        or {(FAMILIES[f], s) for f, s, _ in table} != checked
+        or {(FAMILIES[f], s) for f, s, _ in table} != set(checks)
         or any(not need <= row.keys() for row in table.values())
         or len(donor) != 1
     ):
@@ -102,8 +142,10 @@ def frames(stage, meta):
     rows = []
     for key in sorted(table):
         row = table[key]
+        rows.append(row)
+        if not row["valid"]:
+            continue
         A, B = row["lo_A"], row["lo_B"]
-        row["valid"] = int((row["family"], row["sample"]) not in bad)
         row["sep"] = A - B
         row["mid"] = (A + B) / 2
         row["s"] = A - row["lo_full"]
@@ -112,12 +154,15 @@ def frames(stage, meta):
         else:
             row["eligible"] = int(row["sep"] >= 2 and row["s"] >= 1)
             row["both_ends"] = int(A >= 1 and B <= -1 and row["s"] >= 1)
-        rows.append(row)
-    with Path(f"data/{stage}_frames.csv").open("w", newline="", encoding="utf-8") as f:
+    return rows
+
+
+def save(stage, rows, out="data"):
+    """Write the pair-frame table."""
+    with (Path(out) / f"{stage}_frames.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, FIELDS, restval="")
         writer.writeheader()
         writer.writerows(rows)
-    return rows
 
 
 def judge(task, eligible, population, mu):
@@ -133,15 +178,15 @@ def effect(row, move):
     return (row["lo_A"] - row["lo_" + move]) / row["s"]
 
 
-def describe(stage, meta, rows):
+def describe(stage, meta, rows, out="data"):
     """Print the tables that both stages report: checks, both rules, centre, strata, off-target.
 
     Returns the reasons to stop an exploration run, the tasks the both-ends rule withholds,
     and the valid on-target rows by family.
     """
-    checks = load(f"data/{stage}_checks.csv")
+    checks = checked(stage, meta)
     good = [r for r in rows if r["valid"]]
-    bad = sorted({(r["family"], r["sample"]) for r in rows if not r["valid"]})
+    bad = sorted(key for key, c in checks.items() if not c["valid"])
     on = {f: [r for r in good if r["family"] == f] for fs in ON.values() for f in fs}
     reasons, secondary = [], []
 
@@ -154,15 +199,23 @@ def describe(stage, meta, rows):
         f"axis explained {meta['axis_explained']:.4f}  "
         f"sampling matches archive {meta['rng_matches_archive']}"
     )
-    print(f"pair-frame table: data/{stage}_frames.csv, {len(rows)} rows")
+    print(f"pair-frame table: {out}/{stage}_frames.csv, {len(rows)} rows")
 
     print("\n[2] identity and full-swap checks")
-    exact = [float(c["full_max_abs"]) for c in checks if c["full_max_abs"]]
+    passed = [c for c in checks.values() if c["valid"]]
+    exact = [c["full"] for c in passed if c["full"] is not None]
     print(
-        f"frames {len(checks)}  invalid {len(bad)}  "
-        f"identity max {max(float(c['identity_max_abs']) for c in checks):.2e}  "
-        f"full max over K frames {max(exact):.2e} (n={len(exact)})"
+        f"frames {len(checks)}  invalid {len(bad)}  over the valid frames: "
+        f"identity max {max((c['identity'] for c in passed), default=float('nan')):.2e}  "
+        f"full max over K frames {max(exact, default=float('nan')):.2e} (n={len(exact)})"
     )
+    for key in bad:
+        c = checks[key]
+        full = "n/a" if c["full"] is None else f"{c['full']:.2e}"
+        print(
+            f"excluded by condition 2: {key[0]} sample {key[1]}  "
+            f"identity {c['identity']:.2e}  full {full}"
+        )
     if bad:
         reasons.append(f"condition 2: {len(bad)} invalid frames {bad}")
 
@@ -301,7 +354,9 @@ def main():
         )
     meta = json.loads(Path(f"data/{stage}_meta.json").read_text())
     print(f"LRC-00-B {stage} gate")
-    reasons, secondary, on = describe(stage, meta, frames(stage, meta))
+    rows = frames(stage, meta)
+    save(stage, rows)
+    reasons, secondary, on = describe(stage, meta, rows)
 
     if stage == "explore":
         cls = {}

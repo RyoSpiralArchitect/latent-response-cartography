@@ -167,7 +167,7 @@ def main():
         ids = confirm_ids(lrc00_ids()[1])
         P.save("confirm_ids.csv", [dict(pair=k, a=ids[k], b=ids[k + 512]) for k in range(512)])
         return
-    t.set_num_threads(int(os.environ.get("LRC_THREADS", str(freeze.THREADS["context"]))))
+    t.set_num_threads(int(os.environ.get("LRC_THREADS") or freeze.THREADS["context"]))
     freeze.authorize("context", args.stage, t.get_num_threads())
     start = time.time()
     m = P.model(143000).double()
@@ -342,6 +342,7 @@ def main():
     )
     (P.out / f"{args.stage}_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(json.dumps(meta, indent=2))
+    freeze.done("context", args.stage)
 
 
 if __name__ == "__main__":
