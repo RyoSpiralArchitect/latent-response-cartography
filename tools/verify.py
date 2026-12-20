@@ -3,10 +3,13 @@
 No model or packages.
 """
 
+import contextlib
 import csv
 import hashlib
 import io
+import json
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 from statistics import median
@@ -547,7 +550,7 @@ def correction(before, after):
 
 
 def confirmation_ids():
-    """The committed confirmation pairs: 512 pairs of new vocabulary IDs. Not yet run."""
+    """The committed confirmation pairs: 512 pairs of new vocabulary IDs (run: data/confirm)."""
     with (FOLLOW / "confirm_ids.csv").open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     ids = [int(r[k]) for r in rows for k in ("a", "b")]
@@ -593,10 +596,243 @@ def acceptance(run):
     return got
 
 
+def confirmation(expected):
+    """The confirmation run (protocol step 5). Attempt 2 is the published one.
+
+    Rechecks the attempt history and records, the frame checks, the pair-frame table and the
+    solo table against the registered design and the committed pair list, repeats the
+    analysis from the committed tables, and requires the stored transplant table byte for
+    byte. The context table (60 MB) is not committed; its SHA-256 is listed. A change to a
+    table that reaches no output cannot show in the regenerated one: the listed digests and
+    evidence.sha256 pin the tables. Attempt 1 stopped in the input check of the analysis:
+    its measurement tables have the digests of attempt 2's, and its metadata differs in the
+    commit and the time only.
+    """
+    sys.path.insert(0, str(FOLLOW))
+    import analyze
+    import freeze
+    import gate
+
+    base = FOLLOW / "data" / "confirm"
+    run, here = "confirm/attempt-2", base / "attempt-2"
+    digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+
+    # One attempt stopped before any judgement; the next one reached the analysis, once.
+    history = [line.split("\t") for line in (base / "attempts.txt").read_text().splitlines()]
+    steps = ["the judgement checks", "the archived endpoints", "acceptance", "the solo stage", "the context stage", "the analysis"]
+    events = lambda n, analysed: [
+        (f"attempt {n}", event)
+        for event in ["started"] + ["stage " + s for s in steps] + ["analysis started"] * analysed + ["ended"]
+    ]
+    require([tuple(f[1:3]) for f in history] == events(1, 0) + events(2, 1), "confirmation history")
+    started = {f[1]: f[3:] for f in history if f[2] == "started"}
+    ended = {f[1]: f[3:] for f in history if f[2] == "ended"}
+    first, second = expected["commits"]
+    require(
+        ended == {"attempt 1": ["status 1 during the analysis"], "attempt 2": ["status 0 during the analysis"]}
+        and started["attempt 1"][::2] == [f"commit {first}", "reason: first start"]
+        and started["attempt 2"][0] == f"commit {second}"
+        and started["attempt 2"][2].startswith("reason: attempt 1 stopped in the input check of the analysis"),
+        "confirmation attempts",
+    )
+    records = []
+    for n, commit in enumerate(expected["commits"], 1):
+        lines = (base / f"attempt-{n}" / "attempt.txt").read_text().splitlines()
+        require(
+            lines[:4] == [f"attempt {n}", f"commit {commit}", f"directory <clone>/runs/lrc00b.confirm/attempt-{n}", "registry <clone>/.git/lrc00b.confirm"]
+            and all(line.split()[0] == "sha256" for line in lines[4:]),
+            f"record of attempt {n}",
+        )
+        records.append({f[2]: f[1] for f in map(str.split, lines[4:])})
+    # The two attempts fetched the same files but the analysis code and its checks (v0.9).
+    require(
+        records[0].keys() == records[1].keys()
+        and {name for name in records[0] if records[0][name] != records[1][name]} == {"analyze.py", "selftest.py"},
+        "files of the two attempts",
+    )
+    record = records[1]
+    # The analysis ran the code recorded for its attempt, in the registered environment.
+    mark = (here / "analysis.started").read_text().splitlines()
+    require(
+        mark[0] == "analysis started"
+        and sorted(f[0] for f in map(str.split, mark[1:])) == ["analyze.py", "freeze.py", "gate.py"]
+        and all(record[name] == value for name, value in map(str.split, mark[1:])),
+        "analysis mark of attempt 2",
+    )
+    require(
+        digest(here / "environment.txt") == record["registered_environment.txt"]
+        and (here / "selftest.txt").read_text() == "LRC-00-B judgement checks passed\n"
+        and (base / "attempt-1" / "accept.txt").read_bytes() == (here / "accept.txt").read_bytes()
+        and (base / "attempt-1" / "analysis.txt.err").read_text() == "a solo value is outside its range: pair 87\n",
+        "environment, judgement checks and acceptance of the attempts",
+    )
+
+    # The two attempts measured the same tables.
+    def listed(n):
+        lines = (base / f"attempt-{n}" / "tables.sha256").read_text().splitlines()
+        return {name.removeprefix("data/"): value for value, name in (line.split("  ", 1) for line in lines)}
+
+    old, new = listed(1), listed(2)
+    measured = ["confirm_checks.csv", "confirm_context.csv", "confirm_solo.csv", "confirm_solo_checks.csv", "double.csv"]
+    metadata = ["confirm_meta.json", "confirm_solo_meta.json"]
+    require(
+        sorted(old) == sorted(measured + metadata)
+        and sorted(new) == sorted(measured + metadata + ["confirm_frames.csv", "confirm_transplants.csv"])
+        and all(old[name] == new[name] for name in measured)
+        and new["confirm_context.csv"] == expected["context"]
+        and all(digest(here / name) == value for name, value in new.items() if name != "confirm_context.csv"),
+        "tables of the two attempts",
+    )
+    for name in metadata:
+        before, after = base / "attempt-1" / name, here / name
+        require(digest(before) == old[name], f"metadata of attempt 1: {name}")
+        a, b = json.loads(before.read_text()), json.loads(after.read_text())
+        require(a.keys() == b.keys() and {k for k in a if a[k] != b[k]} == {"commit", "seconds"}, f"metadata of the attempts: {name}")
+
+    # The frames, from their check values, and the pair-frame table.
+    pairs = {k: (str(a), str(b)) for k, (a, b) in enumerate(freeze.manifest(FOLLOW / "confirm_ids.csv"))}
+    valid = {}
+    for c in table(run, "confirm_checks.csv"):
+        family, sample = c["family"], int(c["sample"])
+        exact = family[0] == "K"
+        ok = float(c["identity_max_abs"]) <= freeze.TOLERANCE and (not exact or float(c["full_max_abs"]) <= freeze.TOLERANCE)
+        require(
+            c["stage"] == "confirm"
+            and int(c["seed"]) == freeze.FRAME_SEED["confirm"] + 100 * gate.FAMILIES.index(family) + sample
+            and (c["full_max_abs"] != "") == exact
+            and c["valid"] == str(int(ok))
+            and (family, sample) not in valid,
+            f"confirmation frame check: {family} {sample}",
+        )
+        valid[family, sample] = ok
+    require(len(valid) == 64 and sum(valid.values()) == expected["valid frames"], "confirmation frames")
+    rows = []
+    for r in table(run, "confirm_frames.csv"):
+        family, sample, pair = r["family"], int(r["sample"]), int(r["pair"])
+        ok = valid[family, sample]
+        require(r["stage"] == "confirm" and pairs[pair] == (r["a"], r["b"]) and r["valid"] == str(int(ok)), f"pair-frame {family} {sample} {pair}")
+        row = dict(stage="confirm", family=family, sample=sample, pair=pair, a=r["a"], b=r["b"], valid=int(ok),
+                   ratio_c=float(r["ratio_c"]) if ok else None)
+        for name in gate.RUNS:
+            row["lo_" + name] = float(r["lo_" + name]) if ok else None
+            require(ok or r["lo_" + name] == "", f"a value of an invalid frame: {family} {sample} {pair}")
+        if ok:  # as gate.frames derives them
+            A, B = row["lo_A"], row["lo_B"]
+            row.update(sep=A - B, mid=(A + B) / 2, s=A - row["lo_full"])
+            if family in gate.OFF:
+                row["usable"] = int(A >= 1)
+            else:
+                row.update(eligible=int(row["sep"] >= 2 and row["s"] >= 1), both_ends=int(A >= 1 and B <= -1 and row["s"] >= 1))
+        require(
+            all(r[k] == ("" if row.get(k) is None else str(row[k])) for k in ["ratio_c", "sep", "mid", "s", "eligible", "both_ends", "usable"]),
+            f"stored values of pair-frame {family} {sample} {pair}",
+        )
+        rows.append(row)
+    keys = [(gate.FAMILIES.index(r["family"]), r["sample"], r["pair"]) for r in rows]
+    require(keys == sorted(set(keys)) and len(keys) == 64 * 512, "pair-frame panel of the confirmation")
+
+    # The solo table passes the input checks of the analysis.
+    with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
+        Path("data").symlink_to(here.resolve())
+        solo = analyze.solo_table("confirm", pairs)
+        swap = freeze.solo_checks("data/confirm_solo_checks.csv", 512, "confirm")
+    require({k: f"{v:.1e}" for k, v in swap.items()} == expected["swap"], f"solo full swap of the confirmation: {swap}")
+    require(
+        all(solo[32, pair, mode][k] == r[k] for (p, pair, mode), r in solo.items() if p == 64 for k in ("top", "top_a", "top_b")),
+        "FP32 and FP64 top-1 in the confirmation",
+    )
+
+    # Every stored field of every transplant, then the figures of the report.
+    results = [analyze.analyse(rows, solo, rule) for rule in analyze.RULES]
+    text = analyze.table(results)
+    stored = (here / "confirm_transplants.csv").read_bytes()
+    require(text.encode() == stored and len(text.splitlines()) == 1 + 2 * 512 * 2, "stored transplant table of the confirmation")
+    report = (here / "analysis.txt").read_text().splitlines()
+    require(
+        report[1] == f"commit {second}  dirty files 0  torch 2.12.1+cpu  python 3.12.14  threads 16"
+        and report[6].startswith(f"frames 64  invalid {64 - expected['valid frames']}  "),
+        "header of the confirmation report",
+    )
+    # The reading of "valid family" before v0.7 changes no judgement here: it can only
+    # matter when one task is judged (protocol.md, the function section).
+    for rule, result in zip(analyze.RULES, results):
+        earlier = analyze.analyse(rows, solo, rule, pool="judged")
+        require(
+            earlier["verdict"] == result["verdict"]
+            and [[u[k] for k in ("function", "h1", "h2")] for u in earlier["units"]]
+            == [[u[k] for k in ("function", "h1", "h2")] for u in result["units"]],
+            f"the two readings of a valid family under {analyze.RULES[rule]}",
+        )
+    for rule, result in zip(analyze.RULES, results):
+        units = result["units"]
+        got = {"tasks": result["tasks"]}
+        for name in ("h1", "h2"):
+            tags = Counter((u["component"], end, u[name][end]) for u in units for end in analyze.ENDS)
+            count = lambda keep: sum(v for (_, _, tag), v in tags.items() if tag in keep)
+            got[name] = (count({"case", "candidate"}), count({"case"}), result["verdict"][name])
+            got[name + " by end"] = {
+                (c, end): (tags[c, end, "case"] + tags[c, end, "candidate"], tags[c, end, "case"])
+                for c in analyze.CONTROL
+                for end in analyze.ENDS
+            }
+            line = f"{analyze.RULES[rule]:15}  hypothesis {name[1]}: {result['verdict'][name]}"
+            require(line in report, f"conclusion in the report: {line}")
+        moves = Counter(
+            (u["component"], u["big"], u["function"]["A"][0] == "undecided")
+            for u in units
+            if u["word"]["A"][0] == "different"
+        )
+        both = lambda c, big: moves[c, big, False] + moves[c, big, True]
+        got["moves"] = {
+            c: (both(c, False) + both(c, True) + both(c, None), both(c, False), moves[c, False, True], both(c, True), both(c, None))
+            for c in analyze.CONTROL
+        }
+        families = Counter(f for v in result["values"].values() for f in v)
+        got["valid"] = [families[f] for f in TARGET]
+        got["compared"] = [
+            (c["component"], c["end"], c["task"], c["treated"], c["controls"], c["matched"],
+             *(round(c[k], 3) + 0.0 for k in ("median", "low", "high")), c["statement"])
+            for c in analyze.compare(result, solo)
+        ]
+        require(got == expected[rule], f"confirmation under {analyze.RULES[rule]}: {got}")
+        print(
+            f"LRC-00-B confirmation (attempt 2, {second[:7]}), {analyze.RULES[rule]}: tasks {got['tasks']}, "
+            f"hypothesis 1 candidates {got['h1'][0]} cases {got['h1'][1]} ({got['h1'][2]}), "
+            f"hypothesis 2 candidates {got['h2'][0]} cases {got['h2'][1]} ({got['h2'][2]})"
+        )
+        if rule != "eligible":
+            continue
+        # The other figures quoted in the record of protocol.md.
+        forward = {(u["pair"], u["component"]) for u in units if u["h2"]["A"] == u["h1"]["B"] == "case"}
+        back = {(u["pair"], u["component"]) for u in units if u["h1"]["A"] == u["h2"]["B"] == "case"}
+        on = [r for r in rows if r["valid"] and r["family"] in TARGET]
+        chosen = [r for r in on if r["eligible"]]
+        ends = {f: sum(r["both_ends"] for r in on if r["family"] == f) for f in TARGET}
+        wide = Counter((r["family"], r["sample"]) for r in on if abs(r["mid"]) > 100)
+        quoted = dict(
+            times=[f[0][11:16] for f in history if f[2] in ("started", "analysis started", "ended")],
+            intervals={
+                (name, c, end): "{:.3f}..{:.3f}".format(*analyze.clopper_pearson(k, n))
+                for name in ("h1", "h2")
+                for (c, end), (n, k) in got[name + " by end"].items()
+                if n
+            },
+            both=(len(forward), len(back), len(forward | back)),
+            specific=result["specific"],
+            same_side=(sum((r["lo_A"] > 0) == (r["lo_B"] > 0) for r in chosen), len(chosen)),
+            half_both_ends=[(f, ends[f]) for f in TARGET if 2 * ends[f] >= 4096],
+            wide_c=sorted({r["pair"] for r in on if r["family"][0] == "C" and abs(r["mid"]) > 100}),
+            wide_k=sorted(wide[f, s] for f, s in wide if f[0] == "K"),
+            wide_k_frames=sorted({(f, s) for f, s in wide if f[0] == "K"}),
+            k3_frame_2=round(median(abs(r["mid"]) for r in on if (r["family"], r["sample"]) == ("K3", 2))),
+        )
+        require(quoted == expected["quoted"], f"figures in the confirmation record: {quoted}")
+
+
 if __name__ == "__main__":
     check_archive()
     exchange(geometry())
-    check_archive(FOLLOW, 51)
+    check_archive(FOLLOW, 73)
     exploration()
     # Every run that kept its endpoint table reproduces the archived decisions.
     runs = ("explore_v04", "explore_v06", "explore_v07", "explore_v08")
@@ -671,3 +907,63 @@ if __name__ == "__main__":
     rehearsal("explore_v08", figures, pool="surviving")
     correction("explore_v06", "explore_v07")
     confirmation_ids()
+    # The confirmation run: the figures of data/confirm/attempt-2/analysis.txt. Candidates
+    # include the cases; "by end" gives them per component and endpoint.
+    none = {(c, end): (0, 0) for c in ("pc1", "rest") for end in "AB"}
+    require(acceptance("confirm/attempt-2") == acceptance(runs[0]), "acceptance of the confirmation")
+    confirmation(
+        {
+            "commits": ("156e1c2762bdad6f741dd0420215e0be7e7d4a98", "880f2a35a402e5d3bc1070305f1c58b5d5055847"),
+            "context": "6a95dca88ee10e9af8b1dfca3c6c45b57559d70c9e812dc9a86bfbab245b920c",
+            "valid frames": 64,
+            "swap": {32: "0.0e+00", 64: "4.1e-14"},
+            "eligible": {
+                "tasks": ["C", "K"],
+                "h1": (637, 22, "observed"),
+                "h1 by end": {("pc1", "A"): (5, 5), ("pc1", "B"): (416, 0), ("rest", "A"): (197, 0), ("rest", "B"): (19, 17)},
+                "h2": (149, 10, "observed"),
+                "h2 by end": {("pc1", "A"): (93, 1), ("pc1", "B"): (0, 0), ("rest", "A"): (0, 0), ("rest", "B"): (56, 9)},
+                "moves": {"pc1": (73, 47, 26, 26, 0), "rest": (421, 163, 69, 258, 0)},
+                "valid": [436, 504, 493, 335, 299, 413],
+                "compared": [
+                    ("pc1", "A", "C", 71, 401, 64, -0.009, -0.042, 0.029, inside),
+                    ("pc1", "A", "K", 60, 283, 53, 0.017, -0.011, 0.061, inside),
+                    ("pc1", "B", "C", 416, 69, 68, 0.015, -0.018, 0.029, inside),
+                    ("pc1", "B", "K", 310, 44, 44, 0.0, -0.019, 0.027, inside),
+                    ("rest", "A", "C", 409, 70, 69, -0.001, -0.027, 0.032, inside),
+                    ("rest", "A", "K", 306, 46, 46, 0.003, -0.032, 0.034, inside),
+                    ("rest", "B", "C", 80, 391, 73, 0.0, -0.028, 0.03, inside),
+                    ("rest", "B", "K", 64, 283, 57, 0.007, -0.022, 0.024, inside),
+                ],
+            },
+            "both_ends": {
+                "tasks": [],
+                "h1": (0, 0, withheld),
+                "h1 by end": none,
+                "h2": (0, 0, withheld),
+                "h2 by end": none,
+                "moves": {"pc1": (73, 34, 34, 3, 36), "rest": (421, 28, 28, 178, 215)},
+                "valid": [0, 245, 0, 0, 0, 0],
+                "compared": [],
+            },
+            "quoted": dict(
+                times=["16:59", "17:16", "17:36", "17:53", "17:53"],
+                intervals={
+                    ("h1", "pc1", "A"): "0.478..1.000",
+                    ("h1", "pc1", "B"): "0.000..0.009",
+                    ("h1", "rest", "A"): "0.000..0.019",
+                    ("h1", "rest", "B"): "0.669..0.987",
+                    ("h2", "pc1", "A"): "0.000..0.058",
+                    ("h2", "rest", "B"): "0.076..0.283",
+                },
+                both=(0, 0, 0),
+                specific={"pc1": (0, 2), "rest": (0, 360)},
+                same_side=(6478, 18041),
+                half_both_ends=[("C2", 2176)],
+                wide_c=[50, 278, 337],
+                wide_k=[512],
+                wide_k_frames=[("K3", 2)],
+                k3_frame_2=676,
+            ),
+        }
+    )

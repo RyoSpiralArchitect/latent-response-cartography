@@ -1,0 +1,17 @@
+2026-12-20T16:59:44Z	attempt 1	started	commit 156e1c2762bdad6f741dd0420215e0be7e7d4a98	directory <clone>/runs/lrc00b.confirm/attempt-1	reason: first start
+2026-12-20T16:59:44Z	attempt 1	stage the judgement checks
+2026-12-20T16:59:54Z	attempt 1	stage the archived endpoints
+2026-12-20T17:00:01Z	attempt 1	stage acceptance
+2026-12-20T17:00:01Z	attempt 1	stage the solo stage
+2026-12-20T17:00:09Z	attempt 1	stage the context stage
+2026-12-20T17:16:17Z	attempt 1	stage the analysis
+2026-12-20T17:16:18Z	attempt 1	ended	status 1 during the analysis
+2026-12-20T17:36:49Z	attempt 2	started	commit 880f2a35a402e5d3bc1070305f1c58b5d5055847	directory <clone>/runs/lrc00b.confirm/attempt-2	reason: attempt 1 stopped in the input check of the analysis: the FP32 JS of pairs 87 and 461 exceeded ln 2 by up to 2.4e-6, beyond the 1e-6 rounding allowance meant for FP64; fixed in d3e8f95 (protocol v0.9)
+2026-12-20T17:36:49Z	attempt 2	stage the judgement checks
+2026-12-20T17:36:58Z	attempt 2	stage the archived endpoints
+2026-12-20T17:37:06Z	attempt 2	stage acceptance
+2026-12-20T17:37:06Z	attempt 2	stage the solo stage
+2026-12-20T17:37:14Z	attempt 2	stage the context stage
+2026-12-20T17:53:16Z	attempt 2	stage the analysis
+2026-12-20T17:53:18Z	attempt 2	analysis started
+2026-12-20T17:53:18Z	attempt 2	ended	status 0 during the analysis
