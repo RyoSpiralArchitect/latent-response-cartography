@@ -12,7 +12,7 @@
 
 2026-12-21 12:23:08〜12:32:41 UTC、[凍結版 b73b025](https://github.com/RyoSpiralArchitect/latent-response-cartography/commit/b73b0256fdeaa8c78239a1650cbaebf8253c44de)、Furnace の独立作業ツリー。Python 3.12.14、torch 2.12.1+cpu、CPU 8スレッド、FP64。出力182,720行、終了状態0、欠落・重複・除外なし。実測はこの1回。初期の語彙検査と合成試験はモデル観測を伴わない。
 
-[実行記録](data/run.json)のダイジェストは[圧縮表](data/readouts.csv.gz)を展開した CSV が対象。展開した表の SHA-256 は db8702fa8775bb1881c8d29e7a9c808ef37aecbc62ce38e5f72b03557c173544。実行機で CSV、Mac で gzip から採点し、arms.csv、quartets.csv、transitions.csv、decision.json の4ファイルがバイト単位で一致。観測後に対応表、検算と図を追加した。事前の採点コード、閾値、候補、判定は変更していない。
+[実行記録](data/run.json)のダイジェストは[圧縮表](data/readouts.csv.gz)を展開した CSV が対象。展開した表の SHA-256 は db8702fa8775bb1881c8d29e7a9c808ef37aecbc62ce38e5f72b03557c173544。実行機で CSV、Mac で gzip から採点し、arms.csv、quartets.csv、transitions.csv、decision.json の4ファイルがバイト単位で一致。観測後に対応表、検算と図を追加した。補足実験の計画後、変更前の失敗例を比較する事後集計も別表に加えた。事前の採点コード、閾値、候補、判定は変更していない。
 
 ## 保存行からの再集計
 
@@ -23,9 +23,10 @@ python3 -I -m unittest discover -s experiments/lrc02 -v
 python3 -I experiments/lrc02/verify.py
 python3 -I experiments/lrc02/score.py experiments/lrc02/data runs/lrc02-score
 python3 -I experiments/lrc02/cases.py runs/lrc02-score/cases.csv
+python3 -I experiments/lrc02/recovery.py runs/lrc02-score/recovery.json
 ```
 
-[verify.py](verify.py) は凍結ファイルと記録の[ハッシュ](evidence.sha256)、実行版、重複・欠落、比較内の入力差分と断片の均衡を検査する。凍結した採点器で集計表を作り直し、対応表も生成してバイト比較する。さらに、保存した log p の差から主判定6量の点推定と獲得・喪失を独立に再計算する。JS は X、Y、その他に集約した下限と ln 2 の上限を照合する。全出力の分布そのものは保存しない。JS の厳密な再計算、語彙順位・首位の再測定にはモデルが必要。文章と図の見た目は自動検査しない。
+[verify.py](verify.py) は凍結ファイルと記録の[ハッシュ](evidence.sha256)、実行版、重複・欠落、比較内の入力差分と断片の均衡を検査する。凍結した採点器で集計表を作り直し、対応表と事後集計も生成してバイト比較する。さらに、保存した log p の差から主判定6量の点推定と獲得・喪失を独立に再計算する。JS は X、Y、その他に集約した下限と ln 2 の上限を照合する。全出力の分布そのものは保存しない。JS の厳密な再計算、語彙順位・首位の再測定にはモデルが必要。文章と図の見た目は自動検査しない。
 
 ## 重みからの独立再現
 

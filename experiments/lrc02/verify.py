@@ -16,6 +16,7 @@ import panel as p
 from panel import require
 import score
 import cases
+import recovery
 
 RUN = "b73b0256fdeaa8c78239a1650cbaebf8253c44de"
 TREE = "f94e44bc1182b2e813a76473400ef2580bec4484"
@@ -195,6 +196,8 @@ def verify():
         "data/decision.json",
         "data/transitions.csv",
         "data/cases.csv",
+        "recovery.py",
+        "data/recovery.json",
     }
     require(
         len(hashes) == len(expected_files)
@@ -216,6 +219,7 @@ def verify():
         out = Path(d) / "score"
         result = score.score(DATA, out)
         cases.export(DATA, out / "cases.csv")
+        recovery.export(out / "cases.csv", out / "recovery.json")
         for file in sorted(out.iterdir()):
             require((DATA / file.name).read_bytes() == file.read_bytes(), file.name)
     check_layout()
