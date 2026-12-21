@@ -47,12 +47,20 @@ We measured 512 new token pairs in 64 frames once, in one pinned CPU environment
 
 **Scope.** The difference rule asks that the task log-odds of the A and B runs differ by at least 2 nats, and that the full exchange moves the A run's log-odds by at least 1 nat. Its verdicts concern how far those log-odds move, not preference flips: in 6,478 of 18,041 eligible pair-frames, the A and B runs preferred the same answer. The both-ends rule also requires each run to prefer its correct answer by at least 1 nat. Only one family (C2) met it in at least half of its pair-frames, so both verdicts were withheld. The study supports no claim about tasks where both runs prefer the correct answer. The units are not independent, so the Clopper–Pearson intervals are approximate. This is one model, one layer and one axis, in synthetic contexts. Transfer to natural text remains open.
 
+## LRC-01 · Sensitivity to the assignment and actual choices
+
+[日本語の解析報告](experiments/lrc01/README.md) · [Independent panel contract](experiments/lrc01/contract.md) · [Evidence](experiments/lrc01/data/)
+
+We audited 24,576 archived pair-frames and tested a fresh K3-style panel. Across 128 new blocks, the median assignment contrast after subtracting the unrelated-query control was 3.308 nats (95% block bootstrap interval 2.746–3.880). The model preferred the correct candidate for both queries in 251 of 512 assignment/order cells. Both answers ranked first across the vocabulary in 21 cells. Recentring on unrelated queries changed which cells passed. The archived confirmation and its withheld secondary verdicts stand.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
 
 ```sh
 python3 tools/verify.py
+python3 -m unittest discover -s experiments/lrc01
+python3 -I experiments/lrc01/verify.py
 ```
 
 ## Run the model
