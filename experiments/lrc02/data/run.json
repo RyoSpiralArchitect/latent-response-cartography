@@ -1,0 +1,26 @@
+{
+  "commit": "b73b0256fdeaa8c78239a1650cbaebf8253c44de",
+  "tree": "f94e44bc1182b2e813a76473400ef2580bec4484",
+  "python": "3.12.14",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "numpy": "2.2.3"
+  },
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272",
+  "panel_sha256": "9c3793d1ebeec745ac6d5091b52fadbf4c067fcbb3df18b5dbadd17dfcb6f7eb",
+  "inputs_sha256": "f24c74d38e22894f0c42d02bfb8f5a28bb366522118cbd5ce57a5b12c9d062dd",
+  "threads": 8,
+  "device": "cpu",
+  "dtype": "float64",
+  "step": 143000,
+  "started_utc": "2026-12-21T12:23:08+00:00",
+  "rows": 182720,
+  "readouts_sha256": "db8702fa8775bb1881c8d29e7a9c808ef37aecbc62ce38e5f72b03557c173544",
+  "ended_utc": "2026-12-21T12:32:41+00:00"
+}
