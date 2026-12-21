@@ -73,6 +73,14 @@ In a separate task, the same examples assigned **opposite answers** to the two k
 
 We placed a different spacer between the key and the final fragment in every example and introduced a new spacer at test. With opposite mappings for the two fragments, we exchanged the assignment of both answers and tested whether the ordering of the two keys followed both assignments. It did in **259/352 pairs** for character completions and **252/352** for bytes after ASCII. All six pre-specified checks passed. Only 2 and 6 pairs, respectively, had all four forced choices correct under both assignments. The key and fragment were always shown together at the same separation. Exact matching of the final two tokens is unnecessary in this setup.
 
+## LRC-03B · How far can the key be from the final fragment?
+
+[日本語の実験報告](experiments/lrc03b/README.md) · [Plan](experiments/lrc03b/plan.md) · [Decision](experiments/lrc03b/data/decision.json) · [Post hoc comparison](experiments/lrc03b/motion.md)
+
+We crossed the gap in the examples with the gap in the query, keeping prompts at 86 tokens. With four intervening tokens in both places, a nonperiodic example order and no ID 212, the task contrast was **0.0947 nats** (95% interval 0.0802–0.1100, resampling 22 pairs of frames). The ordering of the two keys followed both assignments at both endings in 37/176 pairs, compared with 48/704 for unrelated keys and 1/176 in the reverse direction. All three pre-specified checks passed. None of the 352 example lists gave four correct two-choice answers.
+
+The four individual log odds moved toward their new targets in only 1/176 pairs, outside the 37. We found after inspection that both keys often moved together. Re-pairing the same rows to change only the demonstrated keys, keeping the demonstrated answers in place, altered the frequency of individual movement while leaving the average contrast unchanged.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -87,6 +95,8 @@ python3 -I -m unittest discover -s experiments/lrc02x
 python3 -I experiments/lrc02x/verify.py
 python3 -I -m unittest discover -s experiments/lrc03
 python3 -I experiments/lrc03/verify.py
+python3 -I -m unittest discover -s experiments/lrc03b
+python3 -I experiments/lrc03b/verify.py
 ```
 
 ## Run the model
