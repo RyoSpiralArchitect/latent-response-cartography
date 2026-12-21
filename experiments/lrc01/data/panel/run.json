@@ -1,0 +1,15 @@
+{
+  "local_head": "fe7e762c052527bf93d352a8913f7fb27af18133",
+  "tree": "c296f49a3fbac9800ee0451a0cf6861fedbd60dc",
+  "rows": 12064,
+  "panel_sha256": "e0ed48a58a79d3a2997bf520690380c9074ff7f2ca20cbd349da9870b90cf23c",
+  "model_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272",
+  "readouts_sha256": "a3d5ea8e30956fd8a89d2b242254fade9d16b4232230db098612ce08d100bef0",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "torch": "2.12.1+cpu",
+  "threads": 4,
+  "dtype": "torch.float64",
+  "axis_fraction": 0.9422928629569539,
+  "max_check": 0.0
+}
