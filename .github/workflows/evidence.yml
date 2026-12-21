@@ -21,3 +21,4 @@ jobs:
       - run: python3 -I experiments/lrc02/verify.py
       - run: python3 -I -m unittest discover -s experiments/lrc02x
       - run: python3 -I experiments/lrc02x/verify.py
+      - run: python3 -I -m unittest discover -s experiments/lrc03
