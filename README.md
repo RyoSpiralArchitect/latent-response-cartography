@@ -69,7 +69,7 @@ In a separate task, the same examples assigned **opposite answers** to the two k
 
 ## LRC-03 · What survives when the final two tokens never appeared together?
 
-[日本語の実験報告](experiments/lrc03/README.md) · [Frozen contract](experiments/lrc03/contract.md) · [Decision](experiments/lrc03/data/decision.json) · [Crossed-distance plan](experiments/lrc03b/plan.md)
+[日本語の総括](experiments/lrc03-series.md) · [実験報告](experiments/lrc03/README.md) · [Frozen contract](experiments/lrc03/contract.md) · [Decision](experiments/lrc03/data/decision.json) · [Crossed-distance plan](experiments/lrc03b/plan.md)
 
 We placed a different spacer between the key and the final fragment in every example and introduced a new spacer at test. With opposite mappings for the two fragments, we exchanged the assignment of both answers and tested whether the ordering of the two keys followed both assignments. It did in **259/352 pairs** for character completions and **252/352** for bytes after ASCII. All six pre-specified checks passed. Only 2 and 6 pairs, respectively, had all four forced choices correct under both assignments. The key and fragment were always shown together at the same separation. Exact matching of the final two tokens is unnecessary in this setup.
 
@@ -95,7 +95,15 @@ Both pairs of keys occurred equally often in the examples. We changed the mappin
 
 In a post hoc test using just one example list, an observer who knew the task structure could infer the mapping from four queries in **1,776/2,816 groups**. The model got all four two-choice answers right in **0/2,816 groups**. The two observers used different information and made different predictions.
 
-**Precision note for the LRC-03 series.** FP64 describes the model parameters, residual states and final readouts. In this pinned Transformers implementation, eager attention normalizes scores with a float32 softmax and casts back to the query type. Rotary frequencies also use float32. [Numerical control plan](experiments/lrc03h/protocol.md)
+## LRC-03H · Exchanging one attention head at the final token
+
+[日本語の介入報告](experiments/lrc03h/README.md) · [Plan](experiments/lrc03h/protocol.md) · [Selection record](experiments/lrc03h/data/selection.json) · [Decision](experiments/lrc03h/data/decision.json) · [Four-list examples](experiments/lrc03h/placements.md)
+
+We selected head 7 using only the one-spacer panel. **The single-head transfer criterion was withheld.** With four spacers and four keys, exchanging its output at the terminal token reduced the signed contrast from +0.03742 to +0.02357 nats. Exchanging the other seven heads together reversed it to −0.00948.
+
+Post hoc, the largest single-head effect occurred at head 7 in all 22 frame pairs with one spacer, and at head 2 in all 22 with four spacers on both layouts. In 112 of 704 quartets, the binary choice and vocabulary leader for each query stayed fixed across all four example lists and six intervention conditions. The signed interaction went from positive to negative in 3 of those 112 quartets after a head 7 exchange, 84 after a head 2 exchange and 110 after exchanging the entire terminal state. These quartets were selected on the observed outcomes.
+
+**Precision note for the LRC-03 series.** FP64 describes the model parameters, residual states and final readouts. In this pinned Transformers implementation, eager attention normalizes scores with a float32 softmax and casts back to the query type. Rotary frequencies also use float32. [Numerical controls](experiments/lrc03h/attempts.md)
 
 ## Check the evidence
 
@@ -118,6 +126,7 @@ python3 -I experiments/lrc03i/verify.py
 python3 -I -m unittest discover -s experiments/lrc03c
 python3 -I experiments/lrc03c/verify.py
 python3 -I -m unittest discover -s experiments/lrc03h
+python3 -I experiments/lrc03h/verify.py
 ```
 
 ## Run the model
