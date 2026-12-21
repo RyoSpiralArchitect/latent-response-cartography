@@ -67,6 +67,12 @@ This exploratory follow-up grew out of the LRC-02 diagnostics. We paired ID 212 
 
 In a separate task, the same examples assigned **opposite answers** to the two keys depending on the fragment. All four queries were correct in 157/352 cases by two-choice preference and 39/352 by unique vocabulary leader. After ASCII punctuation the same bytes scored 170/352 by two-choice preference, but none of the 1,408 individual answers ranked first. The model could use an exact two-token match to a demonstrated sequence. This test leaves generalization to unseen combinations open.
 
+## LRC-03 · What survives when the final two tokens never appeared together?
+
+[日本語の実験報告](experiments/lrc03/README.md) · [Frozen contract](experiments/lrc03/contract.md) · [Decision](experiments/lrc03/data/decision.json) · [Crossed-distance plan](experiments/lrc03b/plan.md)
+
+We placed a different spacer between the key and the final fragment in every example and introduced a new spacer at test. With opposite mappings for the two fragments, we exchanged the assignment of both answers and tested whether the ordering of the two keys followed both assignments. It did in **259/352 pairs** for character completions and **252/352** for bytes after ASCII. All six pre-specified checks passed. Only 2 and 6 pairs, respectively, had all four forced choices correct under both assignments. The key and fragment were always shown together at the same separation. Exact matching of the final two tokens is unnecessary in this setup.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -79,6 +85,8 @@ python3 -I -m unittest discover -s experiments/lrc02
 python3 -I experiments/lrc02/verify.py
 python3 -I -m unittest discover -s experiments/lrc02x
 python3 -I experiments/lrc02x/verify.py
+python3 -I -m unittest discover -s experiments/lrc03
+python3 -I experiments/lrc03/verify.py
 ```
 
 ## Run the model
