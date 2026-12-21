@@ -81,6 +81,14 @@ We crossed the gap in the examples with the gap in the query, keeping prompts at
 
 The four individual log odds moved toward their new targets in only 1/176 pairs, outside the 37. We found after inspection that both keys often moved together. Re-pairing the same rows to change only the demonstrated keys, keeping the demonstrated answers in place, altered the frequency of individual movement while leaving the average contrast unchanged.
 
+## LRC-03I · When does swapping the last state reverse the contrast?
+
+[日本語の介入報告](experiments/lrc03i/README.md) · [Plan](experiments/lrc03i/protocol.md) · [Decision](experiments/lrc03i/data/decision.json) · [Layer effects](experiments/lrc03i/data/effects.csv)
+
+We exchanged one group of residual states at a time between prompts differing only in the query key. **The block-3 spacer criterion was withheld.** Both intervals included zero. In the exploratory four-spacer comparison the strongest effect changed location. After block 2, exchanging just the key gave a signed half-drop of 0.06617 nats, compared with 0.01159 at the last token. After block 3, exchanging just the last token changed the contrast from +0.09473 to −0.09423 nats. Only 48/1,408 forced choices changed. These exchanges reuse earlier prompts and do not establish a unique information path.
+
+**Precision note for the LRC-03 series.** FP64 describes the model parameters, residual states and final readouts. In this pinned Transformers implementation, eager attention normalizes scores with a float32 softmax and casts back to the query type. Rotary frequencies also use float32. [Numerical control plan](experiments/lrc03h/protocol.md)
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -97,6 +105,8 @@ python3 -I -m unittest discover -s experiments/lrc03
 python3 -I experiments/lrc03/verify.py
 python3 -I -m unittest discover -s experiments/lrc03b
 python3 -I experiments/lrc03b/verify.py
+python3 -I -m unittest discover -s experiments/lrc03i
+python3 -I experiments/lrc03i/verify.py
 ```
 
 ## Run the model

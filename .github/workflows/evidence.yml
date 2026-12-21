@@ -27,3 +27,4 @@ jobs:
       - run: python3 -I -m unittest discover -s experiments/lrc03i
       - run: python3 -I experiments/lrc03b/verify.py
       - run: python3 -I -m unittest discover -s experiments/lrc03c
+      - run: python3 -I experiments/lrc03i/verify.py
