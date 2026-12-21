@@ -87,6 +87,14 @@ The four individual log odds moved toward their new targets in only 1/176 pairs,
 
 We exchanged one group of residual states at a time between prompts differing only in the query key. **The block-3 spacer criterion was withheld.** Both intervals included zero. In the exploratory four-spacer comparison the strongest effect changed location. After block 2, exchanging just the key gave a signed half-drop of 0.06617 nats, compared with 0.01159 at the last token. After block 3, exchanging just the last token changed the contrast from +0.09473 to −0.09423 nats. Only 48/1,408 forced choices changed. These exchanges reuse earlier prompts and do not establish a unique information path.
 
+## LRC-03C · Which pair changed, and which mapping did it carry?
+
+[日本語の実験報告](experiments/lrc03c/README.md) · [Plan](experiments/lrc03c/contract.md) · [Decision](experiments/lrc03c/data/decision.json) · [Single-list analysis](experiments/lrc03c/single.md)
+
+Both pairs of keys occurred equally often in the examples. We changed the mapping of just one pair by exchanging four key tokens, keeping the example answers in place. With four intervening tokens, an observer comparing candidate log odds across the two lists identified the changed pair in **1,264/1,408 comparisons**. All four criteria passed. In 894 comparisons neither the two-choice preference nor the vocabulary leader changed for any of the eight queries. The observer got 799 of those 894 right.
+
+In a post hoc test using just one example list, an observer who knew the task structure could infer the mapping from four queries in **1,776/2,816 groups**. The model got all four two-choice answers right in **0/2,816 groups**. The two observers used different information and made different predictions.
+
 **Precision note for the LRC-03 series.** FP64 describes the model parameters, residual states and final readouts. In this pinned Transformers implementation, eager attention normalizes scores with a float32 softmax and casts back to the query type. Rotary frequencies also use float32. [Numerical control plan](experiments/lrc03h/protocol.md)
 
 ## Check the evidence
@@ -107,6 +115,9 @@ python3 -I -m unittest discover -s experiments/lrc03b
 python3 -I experiments/lrc03b/verify.py
 python3 -I -m unittest discover -s experiments/lrc03i
 python3 -I experiments/lrc03i/verify.py
+python3 -I -m unittest discover -s experiments/lrc03c
+python3 -I experiments/lrc03c/verify.py
+python3 -I -m unittest discover -s experiments/lrc03h
 ```
 
 ## Run the model
