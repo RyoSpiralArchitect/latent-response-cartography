@@ -88,6 +88,7 @@ def prefix(r, m, o):
     """m=0 replaces each displayed cue/answer with an unrelated pair."""
     if m == 0:
         a, x, b, y = r["neutral"]
+        o = 1  # Neutral has no factorial order. Retain manifest order.
     else:
         a, b = r["a"], r["b"]
         x, y = (r["x"], r["y"]) if m == 1 else (r["y"], r["x"])
