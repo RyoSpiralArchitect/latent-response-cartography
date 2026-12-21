@@ -53,6 +53,12 @@ We measured 512 new token pairs in 64 frames once, in one pinned CPU environment
 
 We audited 24,576 archived pair-frames and tested a fresh K3-style panel. Across 128 new blocks, the median assignment contrast after subtracting the unrelated-query control was 3.308 nats (95% block bootstrap interval 2.746–3.880). The model preferred the correct candidate for both queries in 251 of 512 assignment/order cells. Both answers ranked first across the vocabulary in 21 cells. Recentring on unrelated queries changed which cells passed. The archived confirmation and its withheld secondary verdicts stand.
 
+## LRC-02 · When does a change of prefix recover both answers?
+
+[日本語の実験報告](experiments/lrc02/README.md) · [Frozen contract](experiments/lrc02/contract.md) · [Paired cases](experiments/lrc02/data/cases.csv)
+
+We changed only the final token of synthetic prompts. Either candidate byte could finish a character. In one condition the tokenizer merged one candidate with that final fragment. In the other, both candidates survived as separate tokens. Across 2,112 paired comparisons, the affected candidate gained 1.574 nats in log probability on unrelated queries. Two-choice success on both queries went from 390 to 360 cells (266 gains, 296 losses). The change was −1.42 percentage points (95% interval −3.60 to +0.80, resampling 11 groups of four candidates). **The pre-specified recovery criterion was not met.** Both answers ranked first across the vocabulary in 6 and 17 cells, respectively. Matching the fragment in the demonstrations gave different results in a secondary comparison.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -61,6 +67,8 @@ Run this from the repository root with Python 3.12. It uses only the standard li
 python3 tools/verify.py
 python3 -m unittest discover -s experiments/lrc01
 python3 -I experiments/lrc01/verify.py
+python3 -I -m unittest discover -s experiments/lrc02
+python3 -I experiments/lrc02/verify.py
 ```
 
 ## Run the model
