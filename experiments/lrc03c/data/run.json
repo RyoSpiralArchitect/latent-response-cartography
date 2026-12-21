@@ -1,0 +1,254 @@
+{
+  "commit": "6cd2bd738d7f4d1ad4813a717da3e554aa2fda7b",
+  "tree": "7ee727f35e31f91b022dceb5a783c816209d80e9",
+  "python": "3.12.14",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "numpy": "2.2.3"
+  },
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272",
+  "panel_sha256": "4a6535a857f080046832bc27e278a4c8b9b228ae9e910dbec7a05c55c19b5df0",
+  "inputs_sha256": "730e94c61ebcaf73222795ec5ba43a521b860ff7b071b63382d5105658a3ebba",
+  "threads": 8,
+  "device": "cpu",
+  "dtype": "float64",
+  "step": 143000,
+  "experiment": "LRC-03C",
+  "started_utc": "2026-12-21T16:20:18+00:00",
+  "max_allowed_logit_error": 1e-08,
+  "rows": 225280,
+  "readouts_sha256": "f5ef030238e34b50824471f5d312bf59329bfe744256372ba07bb9a46228ad0e",
+  "ended_utc": "2026-12-21T16:28:23+00:00",
+  "direct_checks": [
+    {
+      "frame": 0,
+      "task": "opposed",
+      "tag": "0_draw_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.547473508864641e-13
+    },
+    {
+      "frame": 0,
+      "task": "opposed",
+      "tag": "0_draw_p",
+      "cd": 3,
+      "max_abs_logit_error": 4.263256414560601e-13
+    },
+    {
+      "frame": 0,
+      "task": "opposed",
+      "tag": "0_reverse_p",
+      "cd": 0,
+      "max_abs_logit_error": 3.694822225952521e-13
+    },
+    {
+      "frame": 0,
+      "task": "opposed",
+      "tag": "0_reverse_p",
+      "cd": 3,
+      "max_abs_logit_error": 3.694822225952521e-13
+    },
+    {
+      "frame": 0,
+      "task": "opposed",
+      "tag": "4_draw_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.547473508864641e-13
+    },
+    {
+      "frame": 0,
+      "task": "opposed",
+      "tag": "4_draw_p",
+      "cd": 3,
+      "max_abs_logit_error": 4.831690603168681e-13
+    },
+    {
+      "frame": 0,
+      "task": "opposed",
+      "tag": "4_reverse_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.263256414560601e-13
+    },
+    {
+      "frame": 0,
+      "task": "opposed",
+      "tag": "4_reverse_p",
+      "cd": 3,
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "frame": 0,
+      "task": "parallel",
+      "tag": "0_draw_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.831690603168681e-13
+    },
+    {
+      "frame": 0,
+      "task": "parallel",
+      "tag": "0_draw_p",
+      "cd": 3,
+      "max_abs_logit_error": 3.694822225952521e-13
+    },
+    {
+      "frame": 0,
+      "task": "parallel",
+      "tag": "0_reverse_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.547473508864641e-13
+    },
+    {
+      "frame": 0,
+      "task": "parallel",
+      "tag": "0_reverse_p",
+      "cd": 3,
+      "max_abs_logit_error": 3.694822225952521e-13
+    },
+    {
+      "frame": 0,
+      "task": "parallel",
+      "tag": "4_draw_p",
+      "cd": 0,
+      "max_abs_logit_error": 3.979039320256561e-13
+    },
+    {
+      "frame": 0,
+      "task": "parallel",
+      "tag": "4_draw_p",
+      "cd": 3,
+      "max_abs_logit_error": 3.979039320256561e-13
+    },
+    {
+      "frame": 0,
+      "task": "parallel",
+      "tag": "4_reverse_p",
+      "cd": 0,
+      "max_abs_logit_error": 3.979039320256561e-13
+    },
+    {
+      "frame": 0,
+      "task": "parallel",
+      "tag": "4_reverse_p",
+      "cd": 3,
+      "max_abs_logit_error": 4.547473508864641e-13
+    },
+    {
+      "frame": 43,
+      "task": "opposed",
+      "tag": "0_draw_p",
+      "cd": 0,
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "frame": 43,
+      "task": "opposed",
+      "tag": "0_draw_p",
+      "cd": 3,
+      "max_abs_logit_error": 5.968558980384842e-13
+    },
+    {
+      "frame": 43,
+      "task": "opposed",
+      "tag": "0_reverse_p",
+      "cd": 0,
+      "max_abs_logit_error": 5.826450433232822e-13
+    },
+    {
+      "frame": 43,
+      "task": "opposed",
+      "tag": "0_reverse_p",
+      "cd": 3,
+      "max_abs_logit_error": 5.542233338928781e-13
+    },
+    {
+      "frame": 43,
+      "task": "opposed",
+      "tag": "4_draw_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.263256414560601e-13
+    },
+    {
+      "frame": 43,
+      "task": "opposed",
+      "tag": "4_draw_p",
+      "cd": 3,
+      "max_abs_logit_error": 5.400124791776761e-13
+    },
+    {
+      "frame": 43,
+      "task": "opposed",
+      "tag": "4_reverse_p",
+      "cd": 0,
+      "max_abs_logit_error": 5.258016244624741e-13
+    },
+    {
+      "frame": 43,
+      "task": "opposed",
+      "tag": "4_reverse_p",
+      "cd": 3,
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "frame": 43,
+      "task": "parallel",
+      "tag": "0_draw_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.263256414560601e-13
+    },
+    {
+      "frame": 43,
+      "task": "parallel",
+      "tag": "0_draw_p",
+      "cd": 3,
+      "max_abs_logit_error": 4.831690603168681e-13
+    },
+    {
+      "frame": 43,
+      "task": "parallel",
+      "tag": "0_reverse_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.831690603168681e-13
+    },
+    {
+      "frame": 43,
+      "task": "parallel",
+      "tag": "0_reverse_p",
+      "cd": 3,
+      "max_abs_logit_error": 4.831690603168681e-13
+    },
+    {
+      "frame": 43,
+      "task": "parallel",
+      "tag": "4_draw_p",
+      "cd": 0,
+      "max_abs_logit_error": 4.831690603168681e-13
+    },
+    {
+      "frame": 43,
+      "task": "parallel",
+      "tag": "4_draw_p",
+      "cd": 3,
+      "max_abs_logit_error": 5.400124791776761e-13
+    },
+    {
+      "frame": 43,
+      "task": "parallel",
+      "tag": "4_reverse_p",
+      "cd": 0,
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "frame": 43,
+      "task": "parallel",
+      "tag": "4_reverse_p",
+      "cd": 3,
+      "max_abs_logit_error": 4.831690603168681e-13
+    }
+  ]
+}

@@ -1,0 +1,5335 @@
+{
+  "commit": "e857b99785215ef68a92b28e6bce18dda7ca3b21",
+  "tree": "415e1ad38d122dccd6b330487b9d7d987660bdb6",
+  "python": "3.12.14",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "numpy": "2.2.3"
+  },
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272",
+  "inputs_sha256": "66ec5dcfc52a8c3785d5850c0d5d55689651d7e0336d553281a9ea99dd1aec12",
+  "threads": 8,
+  "device": "cpu",
+  "dtype": "float64",
+  "step": 143000,
+  "experiment": "LRC-03H",
+  "panels": [
+    "300344d183c2a83d871700a47c05dffc4a6c29e72d6b10e97163fb6fb40779a6",
+    "4a6535a857f080046832bc27e278a4c8b9b228ae9e910dbec7a05c55c19b5df0"
+  ],
+  "seed": 2026122243,
+  "source_sha256": "f65fa451a89e572f066ed585214b237e1d79244eda7d7dac4f2092f72a74d3ab",
+  "max_allowed_logit_error": 1e-08,
+  "attention_softmax": "float32",
+  "precision_control": "float64",
+  "started_utc": "2026-12-21T16:35:53+00:00",
+  "selection": {
+    "panel": "near",
+    "selected": 7,
+    "effects": {
+      "h0": 0.010332723738579321,
+      "h1": 0.08159746942962076,
+      "h2": 0.13960773061279075,
+      "h3": 0.02550890374913438,
+      "h4": 0.0397984298465008,
+      "h5": -0.0020929743477854684,
+      "h6": -0.003795680077314937,
+      "h7": 0.6521872013846244
+    }
+  },
+  "selected_utc": "2026-12-21T16:39:20+00:00",
+  "development_sha256": "767c29d1f2bd0735c8a9ac396793ed1704976edd656a53b2766ff4792b59119f",
+  "rows": 42240,
+  "readouts_sha256": "bb7ee82115dc589a5809cf85714b052d3674c355f1aa9f3439ecdd469ad6fc9c",
+  "ended_utc": "2026-12-21T17:05:36+00:00",
+  "direct_checks": [
+    {
+      "panel": "near",
+      "frame": 0,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "mode": "clean",
+      "max_abs_logit_error": 3.694822225952521e-13
+    },
+    {
+      "panel": "near",
+      "frame": 0,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "mode": "all",
+      "max_abs_logit_error": 3.410605131648481e-13
+    },
+    {
+      "panel": "near",
+      "frame": 0,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "mode": "h0",
+      "max_abs_logit_error": 3.979039320256561e-13
+    },
+    {
+      "panel": "near",
+      "frame": 43,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "mode": "clean",
+      "max_abs_logit_error": 8.668621376273222e-13
+    },
+    {
+      "panel": "near",
+      "frame": 43,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "mode": "all",
+      "max_abs_logit_error": 4.618527782440651e-13
+    },
+    {
+      "panel": "near",
+      "frame": 43,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "mode": "h0",
+      "max_abs_logit_error": 6.039613253960852e-13
+    },
+    {
+      "panel": "far",
+      "frame": 0,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "mode": "clean",
+      "max_abs_logit_error": 3.694822225952521e-13
+    },
+    {
+      "panel": "far",
+      "frame": 0,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "mode": "all",
+      "max_abs_logit_error": 3.410605131648481e-13
+    },
+    {
+      "panel": "far",
+      "frame": 0,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "mode": "h0",
+      "max_abs_logit_error": 3.126388037344441e-13
+    },
+    {
+      "panel": "far",
+      "frame": 0,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "mode": "key_kv",
+      "max_abs_logit_error": 3.410605131648481e-13
+    },
+    {
+      "panel": "far",
+      "frame": 43,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "mode": "clean",
+      "max_abs_logit_error": 5.826450433232822e-13
+    },
+    {
+      "panel": "far",
+      "frame": 43,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "mode": "all",
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "panel": "far",
+      "frame": 43,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "mode": "h0",
+      "max_abs_logit_error": 7.247535904753022e-13
+    },
+    {
+      "panel": "far",
+      "frame": 43,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "mode": "key_kv",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_draw_p",
+      "state": 0,
+      "mode": "clean",
+      "max_abs_logit_error": 4.547473508864641e-13
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_draw_p",
+      "state": 0,
+      "mode": "all",
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_draw_p",
+      "state": 0,
+      "mode": "h0",
+      "max_abs_logit_error": 3.979039320256561e-13
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_draw_p",
+      "state": 0,
+      "mode": "key_kv",
+      "max_abs_logit_error": 4.547473508864641e-13
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_draw_p",
+      "state": 0,
+      "mode": "clean",
+      "max_abs_logit_error": 4.263256414560601e-13
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_draw_p",
+      "state": 0,
+      "mode": "all",
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_draw_p",
+      "state": 0,
+      "mode": "h0",
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_draw_p",
+      "state": 0,
+      "mode": "key_kv",
+      "max_abs_logit_error": 5.115907697472721e-13
+    }
+  ],
+  "control_checks": [
+    {
+      "panel": "near",
+      "frame": 0,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005900066576856489,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 0,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010759915836501932,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 1,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006015282447123127,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 1,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005540961527657373,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 2,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.021887485210527302,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 2,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01484951750876462,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 3,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.015664325804266355,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 3,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01296807994438609,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 4,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.014023045554822033,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 4,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007947887151146915,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 5,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.012091219050759605,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 5,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009658834372586966,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 6,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006800926502961602,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 6,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008056036392162014,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 7,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004892647960730301,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 7,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008937796932912079,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 8,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005739592470575872,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 8,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005714313196904186,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 9,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008524811063978177,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 9,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005034382320275199,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 10,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008261991821342463,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 10,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008416709710218129,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 11,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005780693763824729,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 11,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008817842182921254,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 12,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.03673995896934912,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 12,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.013332115854780113,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 13,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005550662585307009,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 13,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008141889853362727,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 14,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.02282051371642524,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 14,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00825452903481505,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 15,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.024893500885710296,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 15,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.024001337887128216,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 16,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.026017569780535155,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 16,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.03566230410208604,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 17,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.02034295030412636,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 17,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01781150283446209,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 18,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010149204502297948,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 18,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007968515914839713,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 19,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.003348346806490099,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 19,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004795529451996572,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 20,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.013033292721729595,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 20,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011002548299188675,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 21,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007550485653297301,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 21,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.014772528258305329,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 22,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.003696029765080766,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 22,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.003503925211703063,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 23,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009396438770011173,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 23,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009300619291224166,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 24,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.019358750142785652,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 24,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.015531163859122898,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 25,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007156534351580035,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 25,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01224064197472785,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 26,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007652153276723084,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 26,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009684274080484556,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 27,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0070612876373559175,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 27,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00461874347780622,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 28,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008898592005550654,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 28,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011176480193228144,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 29,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01987634485402623,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 29,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005242162813402729,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 30,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009200687186904588,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 30,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011928295709822123,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 31,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011365131845792575,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 31,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00643343722526879,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 32,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.018965470127483286,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 32,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.015603327877101947,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 33,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00747578616702782,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 33,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010433238527731703,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 34,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005416119702204014,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 34,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008432607317018892,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 35,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.002679950115862084,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 35,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005212367619066072,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 36,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009302296501161322,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 36,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0078108234180263025,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 37,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011331544419647344,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 37,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009909652012765946,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 38,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008979853233455515,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 38,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006109272885765904,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 39,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.022222463954761906,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 39,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01358385482308222,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 40,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006813891293518282,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 40,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008901519849814576,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 41,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009962607447675964,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 41,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008653943577940026,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 42,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007227063188807392,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 42,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005588011527834169,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 43,
+      "tag": "opposed_1x1_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.020604689664153852,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "near",
+      "frame": 43,
+      "tag": "opposed_1x1_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009519262082534397,
+      "all_positions_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 0,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0069741058458703264,
+      "normalizer_h_max": 0.008143440209693154,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 0,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007872825303365971,
+      "normalizer_h_max": 0.012708792674942515,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 1,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005309377087002076,
+      "normalizer_h_max": 0.010773942907235323,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 1,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007892828463610613,
+      "normalizer_h_max": 0.00780309722841821,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 2,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.012245023768653773,
+      "normalizer_h_max": 0.02850540311970917,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 2,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.014087659439184108,
+      "normalizer_h_max": 0.015962107836429595,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 3,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011950173761050564,
+      "normalizer_h_max": 0.019527885350811403,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 3,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009560188975314077,
+      "normalizer_h_max": 0.011349275879354082,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 4,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011892809059006026,
+      "normalizer_h_max": 0.01069268003394086,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 4,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011014512002248011,
+      "normalizer_h_max": 0.010611437759962428,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 5,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010421462842629126,
+      "normalizer_h_max": 0.012639026440325551,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 5,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.012953510272247115,
+      "normalizer_h_max": 0.010938092015024381,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 6,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005790310773136298,
+      "normalizer_h_max": 0.004135353827194876,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 6,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006280535170077428,
+      "normalizer_h_max": 0.0057350213610050105,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 7,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005204712625328511,
+      "normalizer_h_max": 0.0031564859280877045,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 7,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006328281062536689,
+      "normalizer_h_max": 0.006692237663031619,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 8,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005186981307133465,
+      "normalizer_h_max": 0.00420873710875469,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 8,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006605766352805631,
+      "normalizer_h_max": 0.00808036448609073,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 9,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006413003080808721,
+      "normalizer_h_max": 0.0031495192288559792,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 9,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007333197427016103,
+      "normalizer_h_max": 0.007233378507180532,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 10,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0084574746861108,
+      "normalizer_h_max": 0.008516737669054919,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 10,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0063006690078850625,
+      "normalizer_h_max": 0.009232559606971336,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 11,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006727131599262748,
+      "normalizer_h_max": 0.005422767006649565,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 11,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005848775967166375,
+      "normalizer_h_max": 0.0075729188665150104,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 12,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007984039882870775,
+      "normalizer_h_max": 0.007853440167792769,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 12,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00824103014127786,
+      "normalizer_h_max": 0.009770290081462463,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 13,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005902439801474202,
+      "normalizer_h_max": 0.009404852752140869,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 13,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008238853863900886,
+      "normalizer_h_max": 0.008657707232998746,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 14,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.019172032011653073,
+      "normalizer_h_max": 0.01150544436097789,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 14,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0057866037000167125,
+      "normalizer_h_max": 0.011258090127768128,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 15,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.028003367093234033,
+      "normalizer_h_max": 0.034901958972355374,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 15,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.026706261595748515,
+      "normalizer_h_max": 0.022565772520437122,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 16,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008707393542863429,
+      "normalizer_h_max": 0.01058226298199827,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 16,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010008130675430493,
+      "normalizer_h_max": 0.008435607240542708,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 17,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.027685160318185353,
+      "normalizer_h_max": 0.020340679407553353,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 17,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.020496669663288003,
+      "normalizer_h_max": 0.023315452248652946,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 18,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007149760532058735,
+      "normalizer_h_max": 0.0068351619885334,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 18,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010559146746118131,
+      "normalizer_h_max": 0.014963992537246895,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 19,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.002770158910379905,
+      "normalizer_h_max": 0.00344628466345398,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 19,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005134803668340737,
+      "normalizer_h_max": 0.004952047328828257,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 20,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009556401485014021,
+      "normalizer_h_max": 0.010918020704565379,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 20,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.012464175137353095,
+      "normalizer_h_max": 0.01788871196151831,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 21,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01193815444796087,
+      "normalizer_h_max": 0.013161137810016044,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 21,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01893073555240221,
+      "normalizer_h_max": 0.01707984600895429,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 22,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0026964930353585714,
+      "normalizer_h_max": 0.003489378938951404,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 22,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004412390042318748,
+      "normalizer_h_max": 0.003055652813003462,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 23,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011485558825313547,
+      "normalizer_h_max": 0.013272622609065365,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 23,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007511083239137406,
+      "normalizer_h_max": 0.0062551005264595005,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 24,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.012167833467884748,
+      "normalizer_h_max": 0.012948305032580265,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 24,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.019365852778854276,
+      "normalizer_h_max": 0.013622832923047667,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 25,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008087567269171814,
+      "normalizer_h_max": 0.004767877172099588,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 25,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0038490551907841564,
+      "normalizer_h_max": 0.00403125938819926,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 26,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01099290237226569,
+      "normalizer_h_max": 0.010993915600749915,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 26,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00725002992970758,
+      "normalizer_h_max": 0.01288294977128146,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 27,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00853230462968213,
+      "normalizer_h_max": 0.005526920178823502,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 27,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004566255620204629,
+      "normalizer_h_max": 0.005256525772949772,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 28,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007760466903022234,
+      "normalizer_h_max": 0.015825909353054612,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 28,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011780663441641082,
+      "normalizer_h_max": 0.008273509569036719,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 29,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.026827662091278626,
+      "normalizer_h_max": 0.02439177017322436,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 29,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004774929196969424,
+      "normalizer_h_max": 0.0043848964476467245,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 30,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006767517662069622,
+      "normalizer_h_max": 0.007872221139308522,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 30,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009332987080426847,
+      "normalizer_h_max": 0.012710133850106331,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 31,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011731096365792837,
+      "normalizer_h_max": 0.00764520061969165,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 31,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007444786708987294,
+      "normalizer_h_max": 0.00933867964926094,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 32,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.017802948671061358,
+      "normalizer_h_max": 0.017948835549347564,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 32,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.013901889658654909,
+      "normalizer_h_max": 0.01810106372161613,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 33,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00568247687698431,
+      "normalizer_h_max": 0.009840869195940627,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 33,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.016251143859079775,
+      "normalizer_h_max": 0.010182090840345381,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 34,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0071333931486492475,
+      "normalizer_h_max": 0.006264793398202073,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 34,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.013540310309963388,
+      "normalizer_h_max": 0.015729382783831625,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 35,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004003591147636598,
+      "normalizer_h_max": 0.0037097338965565996,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 35,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0067902282586373985,
+      "normalizer_h_max": 0.006368097962905495,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 36,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005431400031739031,
+      "normalizer_h_max": 0.0054439275452580205,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 36,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006191514383459662,
+      "normalizer_h_max": 0.005682276306657741,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 37,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007190387202228976,
+      "normalizer_h_max": 0.00735394391506361,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 37,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00694149494520957,
+      "normalizer_h_max": 0.008413779650652486,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 38,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008403396711287314,
+      "normalizer_h_max": 0.008261619114051655,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 38,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00464527547771354,
+      "normalizer_h_max": 0.007011426967267198,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 39,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010543067290058161,
+      "normalizer_h_max": 0.015206988442116653,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 39,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.012465068521663625,
+      "normalizer_h_max": 0.011348842092900213,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 40,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006701232875627738,
+      "normalizer_h_max": 0.004942937155050231,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 40,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.014404426273415538,
+      "normalizer_h_max": 0.014879379786862046,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 41,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00616441244909538,
+      "normalizer_h_max": 0.004221242999278729,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 41,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005076824086330589,
+      "normalizer_h_max": 0.003921584038465653,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 42,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0036864250457426806,
+      "normalizer_h_max": 0.005565262790980796,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 42,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0031662296512990906,
+      "normalizer_h_max": 0.0023221149291430265,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 43,
+      "tag": "opposed_4x4_mixed_p_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01494606795191089,
+      "normalizer_h_max": 0.024853383508428806,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "far",
+      "frame": 43,
+      "tag": "opposed_4x4_mixed_q_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010953767454424224,
+      "normalizer_h_max": 0.009500014423224457,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.015299247240136538,
+      "normalizer_h_max": 0.02304846459099963,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007865194495309424,
+      "normalizer_h_max": 0.006877912226030958,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.021200407892166595,
+      "normalizer_h_max": 0.01982051810136909,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.009433268646972692,
+      "normalizer_h_max": 0.007701071558642525,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.011608115674874853,
+      "normalizer_h_max": 0.013522358952599234,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009144071755571304,
+      "normalizer_h_max": 0.006472549192267252,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007379452202002312,
+      "normalizer_h_max": 0.00805380461497407,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 0,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008980032796330306,
+      "normalizer_h_max": 0.005961900054643365,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 1,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007664016415958486,
+      "normalizer_h_max": 0.006730186693516771,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 1,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00398649062785239,
+      "normalizer_h_max": 0.003944815116113887,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 1,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006007143417747329,
+      "normalizer_h_max": 0.005534740537854077,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 1,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.0030882497749189497,
+      "normalizer_h_max": 0.003130851997980244,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 1,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.004926367473387927,
+      "normalizer_h_max": 0.005066121312836458,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 1,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0032809657074608367,
+      "normalizer_h_max": 0.0033109097152816958,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 1,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006936565458090627,
+      "normalizer_h_max": 0.004435822733796613,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 1,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.003467042355111971,
+      "normalizer_h_max": 0.003951889773361472,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 2,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0073018807749178904,
+      "normalizer_h_max": 0.008104191686840068,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 2,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005601091274883174,
+      "normalizer_h_max": 0.004930178327839485,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 2,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006285771885984559,
+      "normalizer_h_max": 0.007081187039545966,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 2,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006355828714418976,
+      "normalizer_h_max": 0.00416895976871956,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 2,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0061014444710565385,
+      "normalizer_h_max": 0.005554667313333539,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 2,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006896589226414562,
+      "normalizer_h_max": 0.007509406939135488,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 2,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.008591579938382665,
+      "normalizer_h_max": 0.010158425466471499,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 2,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008405198869979813,
+      "normalizer_h_max": 0.008320318648571856,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 3,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007904239363199395,
+      "normalizer_h_max": 0.006216200351900625,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 3,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005406288359694145,
+      "normalizer_h_max": 0.00706672991088908,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 3,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007838683583059947,
+      "normalizer_h_max": 0.006672971998995081,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 3,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.005707763198444127,
+      "normalizer_h_max": 0.015169149042918662,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 3,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.005969121612167783,
+      "normalizer_h_max": 0.0070275433628239625,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 3,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005601242359688285,
+      "normalizer_h_max": 0.005275231695492266,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 3,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0050321956442758164,
+      "normalizer_h_max": 0.004258626114847175,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 3,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.005277242981321706,
+      "normalizer_h_max": 0.0044487207246959315,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 4,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.01622798581979623,
+      "normalizer_h_max": 0.011610176556004603,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 4,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.02583213139040197,
+      "normalizer_h_max": 0.010612671633353443,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 4,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.014612871289656937,
+      "normalizer_h_max": 0.0168083788200164,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 4,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008433976307998137,
+      "normalizer_h_max": 0.010343827934448768,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 4,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.015904071328492364,
+      "normalizer_h_max": 0.017192644053210415,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 4,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01850380986239486,
+      "normalizer_h_max": 0.015461781210632353,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 4,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.017637954442093928,
+      "normalizer_h_max": 0.012357926241179484,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 4,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.01730879186608547,
+      "normalizer_h_max": 0.022186283926899364,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 5,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.01240452204772069,
+      "normalizer_h_max": 0.019636917980797364,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 5,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01892594750689547,
+      "normalizer_h_max": 0.017243431819283117,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 5,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.017881718363412347,
+      "normalizer_h_max": 0.020886707015691286,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 5,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.015194532357188706,
+      "normalizer_h_max": 0.015553352142283927,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 5,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.02355149914057364,
+      "normalizer_h_max": 0.02029094381596508,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 5,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01793408200894575,
+      "normalizer_h_max": 0.018851319229742813,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 5,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0183776813619545,
+      "normalizer_h_max": 0.01957592658308016,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 5,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.016644719533640995,
+      "normalizer_h_max": 0.014240449661883758,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 6,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.012050115546600182,
+      "normalizer_h_max": 0.004502964225366668,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 6,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00652456075556529,
+      "normalizer_h_max": 0.00846180702114907,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 6,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007846265732808888,
+      "normalizer_h_max": 0.004737447864954447,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 6,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006075293354570022,
+      "normalizer_h_max": 0.00764307724401192,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 6,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.005539222593881732,
+      "normalizer_h_max": 0.004563959315902366,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 6,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0041431146502759475,
+      "normalizer_h_max": 0.004555464325221692,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 6,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007195440956849097,
+      "normalizer_h_max": 0.00434978730822877,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 6,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.003919412875944772,
+      "normalizer_h_max": 0.004195273852531045,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 7,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.008717177768858164,
+      "normalizer_h_max": 0.006434766840357042,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 7,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006262723264342185,
+      "normalizer_h_max": 0.007617938112559841,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 7,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006671663990687193,
+      "normalizer_h_max": 0.0043641260338347365,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 7,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006687326455278253,
+      "normalizer_h_max": 0.005282109541809632,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 7,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.005005678606011088,
+      "normalizer_h_max": 0.00679395978633579,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 7,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008557280809668555,
+      "normalizer_h_max": 0.007067520553675877,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 7,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007026281196829132,
+      "normalizer_h_max": 0.0061195130555233845,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 7,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.010170515390484525,
+      "normalizer_h_max": 0.006749219453467958,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 8,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.006881773958468784,
+      "normalizer_h_max": 0.0062353774450514265,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 8,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007616097100424213,
+      "normalizer_h_max": 0.006174262119145624,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 8,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.00633181943294403,
+      "normalizer_h_max": 0.0051271345384975575,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 8,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.009055151243956061,
+      "normalizer_h_max": 0.011474935834229427,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 8,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.004718864301622716,
+      "normalizer_h_max": 0.004551882580727806,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 8,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.003856352978260702,
+      "normalizer_h_max": 0.0028646484473142664,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 8,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0044041359746245234,
+      "normalizer_h_max": 0.0038468834114553374,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 8,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.0030946095624813097,
+      "normalizer_h_max": 0.0035505266080804176,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 9,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.006362405333646848,
+      "normalizer_h_max": 0.00775533537279216,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 9,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009147374755826831,
+      "normalizer_h_max": 0.007600700469623689,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 9,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.00862614433424369,
+      "normalizer_h_max": 0.005656992473234368,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 9,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008816985133478283,
+      "normalizer_h_max": 0.007980763181762995,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 9,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.015278725499854318,
+      "normalizer_h_max": 0.013875483534945943,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 9,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009228635215293934,
+      "normalizer_h_max": 0.006518846879828288,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 9,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.009231089738477749,
+      "normalizer_h_max": 0.017246532971540773,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 9,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006364357657048458,
+      "normalizer_h_max": 0.006964081135862443,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 10,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.015069783531117764,
+      "normalizer_h_max": 0.013178025151105999,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 10,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.013839399825286591,
+      "normalizer_h_max": 0.012711865052452254,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 10,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.010489715561135426,
+      "normalizer_h_max": 0.011171025445051441,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 10,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.010614338549927993,
+      "normalizer_h_max": 0.011845807604615288,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 10,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.013459725503849995,
+      "normalizer_h_max": 0.010764759881098485,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 10,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.013758963758348841,
+      "normalizer_h_max": 0.023004936475985005,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 10,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.010724617360821753,
+      "normalizer_h_max": 0.014402925140373668,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 10,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.015893054457364997,
+      "normalizer_h_max": 0.01839795462387883,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 11,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007759354822269415,
+      "normalizer_h_max": 0.006550020292991121,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 11,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008351393414955055,
+      "normalizer_h_max": 0.00819838909026771,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 11,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006730299039759302,
+      "normalizer_h_max": 0.0066164532279060495,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 11,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006498642163336399,
+      "normalizer_h_max": 0.00995155197270492,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 11,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.015244079886500117,
+      "normalizer_h_max": 0.009842445973447411,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 11,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011451790796343175,
+      "normalizer_h_max": 0.01155014698009893,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 11,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.011757442231498771,
+      "normalizer_h_max": 0.010455856420094278,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 11,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008723109008059282,
+      "normalizer_h_max": 0.011979262243102085,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 12,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.008625132913593347,
+      "normalizer_h_max": 0.010056349838009737,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 12,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009696099172458617,
+      "normalizer_h_max": 0.010264752296563984,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 12,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007409474854648934,
+      "normalizer_h_max": 0.00682261815583729,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 12,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.012022614919402486,
+      "normalizer_h_max": 0.012088243531636067,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 12,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007634246762933117,
+      "normalizer_h_max": 0.010131714767027233,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 12,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004092663272501795,
+      "normalizer_h_max": 0.004522916308218328,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 12,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.008380741358138266,
+      "normalizer_h_max": 0.009776490898417478,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 12,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.0039458923185407,
+      "normalizer_h_max": 0.004729728380198139,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 13,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.008276077236871515,
+      "normalizer_h_max": 0.008659932523471525,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 13,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011020079037450614,
+      "normalizer_h_max": 0.010438497567179184,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 13,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007864379690573742,
+      "normalizer_h_max": 0.011363866647315035,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 13,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008905346634577427,
+      "normalizer_h_max": 0.011889878132393505,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 13,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.008685438351932362,
+      "normalizer_h_max": 0.007782065860283183,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 13,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008361453154236642,
+      "normalizer_h_max": 0.013085774097788772,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 13,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.011404646454593603,
+      "normalizer_h_max": 0.007841981889498584,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 13,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.007082615020749472,
+      "normalizer_h_max": 0.006909838584135741,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 14,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.004347749248609034,
+      "normalizer_h_max": 0.004359462039587925,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 14,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010758669346557781,
+      "normalizer_h_max": 0.006359117254874036,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 14,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0036426324616627426,
+      "normalizer_h_max": 0.003592068839992635,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 14,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.01184092320809782,
+      "normalizer_h_max": 0.008492937552176727,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 14,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.009765775546867417,
+      "normalizer_h_max": 0.007625971834414713,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 14,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00335520176346904,
+      "normalizer_h_max": 0.0027575404994877317,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 14,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006431749947779508,
+      "normalizer_h_max": 0.007511715747170911,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 14,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006640395149304368,
+      "normalizer_h_max": 0.005457791039276572,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 15,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.009666982905486066,
+      "normalizer_h_max": 0.00998406404065122,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 15,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.013599776567971844,
+      "normalizer_h_max": 0.013682496217626294,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 15,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.013345369340115099,
+      "normalizer_h_max": 0.01111135989286538,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 15,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.014039175134968218,
+      "normalizer_h_max": 0.008612937406866195,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 15,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.012556761654877846,
+      "normalizer_h_max": 0.012032191753206689,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 15,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007832675711398451,
+      "normalizer_h_max": 0.00869459175726206,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 15,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.015251412382838225,
+      "normalizer_h_max": 0.008218107467300229,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 15,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006299341744465892,
+      "normalizer_h_max": 0.00753578433531743,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 16,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.004217500858402445,
+      "normalizer_h_max": 0.005781784915853905,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 16,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0052436931994463976,
+      "normalizer_h_max": 0.006022404004255577,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 16,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0038195955601736387,
+      "normalizer_h_max": 0.003804773718428578,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 16,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.004649513836653796,
+      "normalizer_h_max": 0.0064931898400857335,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 16,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0046278432372162115,
+      "normalizer_h_max": 0.005475761972945747,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 16,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0027503117693754575,
+      "normalizer_h_max": 0.0037810364406993813,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 16,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0052047712735827645,
+      "normalizer_h_max": 0.003327577617795896,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 16,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.002570384090176958,
+      "normalizer_h_max": 0.002643902248593122,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 17,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.022142904137098185,
+      "normalizer_h_max": 0.023765763800923878,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 17,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.011499061768233787,
+      "normalizer_h_max": 0.008961164554420975,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 17,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.020378113778548368,
+      "normalizer_h_max": 0.028131921774956936,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 17,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.01396517858745483,
+      "normalizer_h_max": 0.020990081882359846,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 17,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.01198091219401931,
+      "normalizer_h_max": 0.009980543017718446,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 17,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.018028889793072267,
+      "normalizer_h_max": 0.016355699377328392,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 17,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007879920362199755,
+      "normalizer_h_max": 0.008893354066685788,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 17,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.011980069651713166,
+      "normalizer_h_max": 0.009771549319168571,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 18,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0041958115468503365,
+      "normalizer_h_max": 0.004282777795538095,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 18,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006785014675756429,
+      "normalizer_h_max": 0.004894951446061668,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 18,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.005128034710338625,
+      "normalizer_h_max": 0.004619488132505012,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 18,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006881939682841676,
+      "normalizer_h_max": 0.00631184418682551,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 18,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.006437979844491792,
+      "normalizer_h_max": 0.006613128637582122,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 18,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.00806836298082203,
+      "normalizer_h_max": 0.008496462659678627,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 18,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.004813128202528105,
+      "normalizer_h_max": 0.007295984351884499,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 18,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.0065368950060360476,
+      "normalizer_h_max": 0.006989747706768412,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 19,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.006138527902947999,
+      "normalizer_h_max": 0.0059725061382494005,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 19,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006336070467938271,
+      "normalizer_h_max": 0.006035955103470769,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 19,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006540881628865236,
+      "normalizer_h_max": 0.007428978374804274,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 19,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.010880167328338075,
+      "normalizer_h_max": 0.00598888339095538,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 19,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.00654201665051346,
+      "normalizer_h_max": 0.0056140289385098185,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 19,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005017476150641187,
+      "normalizer_h_max": 0.005570747101415918,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 19,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006098414747611969,
+      "normalizer_h_max": 0.004732491818487006,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 19,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006150015444774226,
+      "normalizer_h_max": 0.00592725142485051,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 20,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007261538705421344,
+      "normalizer_h_max": 0.008995164949084256,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 20,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009438402983334981,
+      "normalizer_h_max": 0.006043311402777363,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 20,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0053189520105263455,
+      "normalizer_h_max": 0.007228520480282441,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 20,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006559804591347529,
+      "normalizer_h_max": 0.005474898794261662,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 20,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.005349663167436347,
+      "normalizer_h_max": 0.006676185448355909,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 20,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005100789631683256,
+      "normalizer_h_max": 0.0049422934291385445,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 20,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006787865561364015,
+      "normalizer_h_max": 0.007708796592737599,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 20,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006576393738555453,
+      "normalizer_h_max": 0.004762679075469123,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 21,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007996266730003754,
+      "normalizer_h_max": 0.00881630374328779,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 21,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009288783765612152,
+      "normalizer_h_max": 0.011582506194827147,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 21,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006274932424474855,
+      "normalizer_h_max": 0.008865267468706861,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 21,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.007915390843834302,
+      "normalizer_h_max": 0.008237117374818581,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 21,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.004924823392315147,
+      "normalizer_h_max": 0.0053885667803683646,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 21,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008437214416318284,
+      "normalizer_h_max": 0.009342510136775672,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 21,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.005935932470777061,
+      "normalizer_h_max": 0.004928330973967832,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 21,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.00712160672645723,
+      "normalizer_h_max": 0.008341810283468476,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 22,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0045240437480629225,
+      "normalizer_h_max": 0.004166758502066159,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 22,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.003963844382724346,
+      "normalizer_h_max": 0.0049006196671257385,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 22,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007087199419970602,
+      "normalizer_h_max": 0.007204605489079086,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 22,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.002955529778205346,
+      "normalizer_h_max": 0.003635131700121974,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 22,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.002758554004145708,
+      "normalizer_h_max": 0.00303614187112089,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 22,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008087027436545213,
+      "normalizer_h_max": 0.007768725683320099,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 22,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0034171053326872425,
+      "normalizer_h_max": 0.002709864046067878,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 22,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006021332014512382,
+      "normalizer_h_max": 0.0056617955804085796,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 23,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.003879583941909459,
+      "normalizer_h_max": 0.002577564048038994,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 23,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.003304489092812446,
+      "normalizer_h_max": 0.003938342857281896,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 23,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.003071901668619148,
+      "normalizer_h_max": 0.005123523821993103,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 23,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.0038777032616224005,
+      "normalizer_h_max": 0.005551514124618961,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 23,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0037534348259100625,
+      "normalizer_h_max": 0.003930662221080183,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 23,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007361556854732498,
+      "normalizer_h_max": 0.004697665841405296,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 23,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.004346090905187339,
+      "normalizer_h_max": 0.0051518464924242835,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 23,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.0065966524196596765,
+      "normalizer_h_max": 0.004271333270537525,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 24,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.011459070772232849,
+      "normalizer_h_max": 0.006718033464125028,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 24,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.015934711890110975,
+      "normalizer_h_max": 0.00756494259212559,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 24,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.013585207776330321,
+      "normalizer_h_max": 0.009559317086285546,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 24,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.013424013471919238,
+      "normalizer_h_max": 0.008282920388879234,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 24,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.014868733985665017,
+      "normalizer_h_max": 0.011253018532514147,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 24,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.014653291137392443,
+      "normalizer_h_max": 0.010656337646338443,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 24,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.012719363501005887,
+      "normalizer_h_max": 0.01196833032240363,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 24,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.015727578496267824,
+      "normalizer_h_max": 0.017316323455872862,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 25,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.01149602640748526,
+      "normalizer_h_max": 0.013855549016227542,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 25,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0066752972147128276,
+      "normalizer_h_max": 0.0046998671170399575,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 25,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.017319131858272385,
+      "normalizer_h_max": 0.012639426379564611,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 25,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.004706647458476709,
+      "normalizer_h_max": 0.003912789263097238,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 25,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0035272861339308292,
+      "normalizer_h_max": 0.005140615008087934,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 25,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006061060084533665,
+      "normalizer_h_max": 0.009250629543998912,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 25,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.004588960726408686,
+      "normalizer_h_max": 0.004320203140252943,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 25,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.012787494784561204,
+      "normalizer_h_max": 0.010671439656164239,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 26,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.015467836369467136,
+      "normalizer_h_max": 0.008205573352199735,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 26,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.02032951919564141,
+      "normalizer_h_max": 0.01226554526755308,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 26,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0077468543413772295,
+      "normalizer_h_max": 0.010014300903037565,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 26,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.01612874487310023,
+      "normalizer_h_max": 0.022540453971302554,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 26,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.011030823624679442,
+      "normalizer_h_max": 0.010542582725719285,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 26,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.01995203089154529,
+      "normalizer_h_max": 0.015547177246432398,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 26,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.008300810950885307,
+      "normalizer_h_max": 0.007537730291048206,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 26,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.014203423625446021,
+      "normalizer_h_max": 0.01458625703273242,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 27,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.006853445232366084,
+      "normalizer_h_max": 0.004922057077550335,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 27,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006408345848598174,
+      "normalizer_h_max": 0.007602664041769458,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 27,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006463953559176616,
+      "normalizer_h_max": 0.0047183012973164296,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 27,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.005744666618596739,
+      "normalizer_h_max": 0.005418943636698259,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 27,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.00357514630576361,
+      "normalizer_h_max": 0.004724230039045096,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 27,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005544725943394724,
+      "normalizer_h_max": 0.005620583111863198,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 27,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.008389058426075735,
+      "normalizer_h_max": 0.005742185771708819,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 27,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.004329961211993805,
+      "normalizer_h_max": 0.007343256002201315,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 28,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.00618565948789751,
+      "normalizer_h_max": 0.005200253142561451,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 28,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005653187737692633,
+      "normalizer_h_max": 0.006176246637181748,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 28,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007638802615815621,
+      "normalizer_h_max": 0.007720948983234166,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 28,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.004794887878063037,
+      "normalizer_h_max": 0.0058846432382893,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 28,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.006598353599628126,
+      "normalizer_h_max": 0.006306246833702289,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 28,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005522336744661516,
+      "normalizer_h_max": 0.0053186903298581,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 28,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006889289265558318,
+      "normalizer_h_max": 0.0066130444666328,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 28,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.005542612457958285,
+      "normalizer_h_max": 0.00544593630553436,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 29,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.011932006613662338,
+      "normalizer_h_max": 0.008304660897067606,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 29,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.009841408545810282,
+      "normalizer_h_max": 0.018028878401409543,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 29,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.038853154472029416,
+      "normalizer_h_max": 0.0333887604561518,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 29,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.022158114928160444,
+      "normalizer_h_max": 0.017582558632096124,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 29,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.01264025093056631,
+      "normalizer_h_max": 0.016543156216783927,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 29,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.013226547751415296,
+      "normalizer_h_max": 0.033225485893217055,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 29,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.02545129852787653,
+      "normalizer_h_max": 0.01968444989963558,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 29,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.02005167461803481,
+      "normalizer_h_max": 0.025976700613593806,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 30,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.016587353566137608,
+      "normalizer_h_max": 0.01593463137855622,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 30,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0106094857485175,
+      "normalizer_h_max": 0.00982142861715829,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 30,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.01286444927721675,
+      "normalizer_h_max": 0.011184140332957782,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 30,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008423897213788223,
+      "normalizer_h_max": 0.008807498654448409,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 30,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.014249294327527195,
+      "normalizer_h_max": 0.014079895611985194,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 30,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.010278674407700805,
+      "normalizer_h_max": 0.014099728406904433,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 30,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.013300930070272443,
+      "normalizer_h_max": 0.01354884425563796,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 30,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.015706076950650072,
+      "normalizer_h_max": 0.011360205280823266,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 31,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.010479036560241184,
+      "normalizer_h_max": 0.01596335460659759,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 31,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007960145155010423,
+      "normalizer_h_max": 0.01184429108434415,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 31,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.009894459026895674,
+      "normalizer_h_max": 0.012194366566859571,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 31,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.009559628979118884,
+      "normalizer_h_max": 0.00833677274101774,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 31,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.009873335661524152,
+      "normalizer_h_max": 0.007136778419067014,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 31,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.012860595422949928,
+      "normalizer_h_max": 0.01457497417541731,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 31,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.011623450604560048,
+      "normalizer_h_max": 0.009931384080374528,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 31,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.01203472449931553,
+      "normalizer_h_max": 0.009224682379496585,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 32,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.003186189777039772,
+      "normalizer_h_max": 0.004302930229471258,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 32,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0043829161766382185,
+      "normalizer_h_max": 0.0032814812346089184,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 32,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0029790338129203064,
+      "normalizer_h_max": 0.0037045338032442032,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 32,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.0035732653069828757,
+      "normalizer_h_max": 0.0043518030207962966,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 32,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0038907604092344172,
+      "normalizer_h_max": 0.003221691422481854,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 32,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004654477713756933,
+      "normalizer_h_max": 0.004433359596191622,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 32,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0026667873266603692,
+      "normalizer_h_max": 0.003587191662177247,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 32,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.004997597038055801,
+      "normalizer_h_max": 0.003832686763075799,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 33,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007265494560783736,
+      "normalizer_h_max": 0.00955061985496286,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 33,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0049450340717669405,
+      "normalizer_h_max": 0.00528971047569371,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 33,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007300519996931598,
+      "normalizer_h_max": 0.007937811206687684,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 33,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.004505082515493086,
+      "normalizer_h_max": 0.00547398122128584,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 33,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.005388888065169795,
+      "normalizer_h_max": 0.00904524461367373,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 33,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0057781620559751445,
+      "normalizer_h_max": 0.006472340036737023,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 33,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.005189263285899415,
+      "normalizer_h_max": 0.005916976966574339,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 33,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008010797583239082,
+      "normalizer_h_max": 0.00898687912840046,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 34,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0037931227541605494,
+      "normalizer_h_max": 0.0027048092167660798,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 34,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.006741217878555972,
+      "normalizer_h_max": 0.005662411466005324,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 34,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0029280706821737112,
+      "normalizer_h_max": 0.00274276912057303,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 34,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.008179360225625487,
+      "normalizer_h_max": 0.005188863865583926,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 34,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0023039053406250787,
+      "normalizer_h_max": 0.002848817944681059,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 34,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0026224924532698424,
+      "normalizer_h_max": 0.0031443537879454198,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 34,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0058788169529293555,
+      "normalizer_h_max": 0.0027309559509376413,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 34,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.003205261787257996,
+      "normalizer_h_max": 0.0030554707097394385,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 35,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.00227555581938077,
+      "normalizer_h_max": 0.002525855285000489,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 35,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0029408636697496604,
+      "normalizer_h_max": 0.002762046510184746,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 35,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0021002834668593096,
+      "normalizer_h_max": 0.0020870487562660855,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 35,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.003173995642157479,
+      "normalizer_h_max": 0.003268870418565939,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 35,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.00276242309536201,
+      "normalizer_h_max": 0.0021881535440400057,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 35,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005322688954294108,
+      "normalizer_h_max": 0.0046539993565772875,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 35,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.003127730409147489,
+      "normalizer_h_max": 0.0031290150580502996,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 35,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.005611116305431096,
+      "normalizer_h_max": 0.0035209091835213258,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 36,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0024322317959786233,
+      "normalizer_h_max": 0.00288433289739487,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 36,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0053034037851205085,
+      "normalizer_h_max": 0.005826968336805294,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 36,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.002387924586372492,
+      "normalizer_h_max": 0.0025342329178670298,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 36,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.006855292029257498,
+      "normalizer_h_max": 0.00691209705311735,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 36,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.005929958257723911,
+      "normalizer_h_max": 0.00509843496044482,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 36,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0035282683575701412,
+      "normalizer_h_max": 0.0027889534973155605,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 36,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.006934825472143302,
+      "normalizer_h_max": 0.004450082003955913,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 36,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.00280703400181892,
+      "normalizer_h_max": 0.003140478677153169,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 37,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.01388341594295639,
+      "normalizer_h_max": 0.02459321225771305,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 37,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.020109191207808408,
+      "normalizer_h_max": 0.02119574587757711,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 37,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.021824912846824418,
+      "normalizer_h_max": 0.0213726168230437,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 37,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.02320918988766607,
+      "normalizer_h_max": 0.01583685248982647,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 37,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.018254372826930876,
+      "normalizer_h_max": 0.018476129542165154,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 37,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.017839920372665574,
+      "normalizer_h_max": 0.00832363715255724,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 37,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.013982379052492888,
+      "normalizer_h_max": 0.014571454735090583,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 37,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.01768344460293747,
+      "normalizer_h_max": 0.01911141925722859,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 38,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0040216934886814215,
+      "normalizer_h_max": 0.005614141241608195,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 38,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004702494158664194,
+      "normalizer_h_max": 0.003664043850278631,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 38,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.004567796725723383,
+      "normalizer_h_max": 0.00479240136095882,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 38,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.004321003778102295,
+      "normalizer_h_max": 0.004383239936942118,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 38,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0033519765690641634,
+      "normalizer_h_max": 0.003638507185655726,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 38,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.005082835815159115,
+      "normalizer_h_max": 0.005624449349852512,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 38,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007172201641765241,
+      "normalizer_h_max": 0.005156389858512966,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 38,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.005593364652696664,
+      "normalizer_h_max": 0.00502825335749435,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 39,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.00703695771915136,
+      "normalizer_h_max": 0.006871879742419651,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 39,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008936154473360602,
+      "normalizer_h_max": 0.00824176002450372,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 39,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.008623633072261327,
+      "normalizer_h_max": 0.008920032794037525,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 39,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.009921418176162433,
+      "normalizer_h_max": 0.0076420649195938495,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 39,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007072501770181816,
+      "normalizer_h_max": 0.006842014469683022,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 39,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008543421293552456,
+      "normalizer_h_max": 0.011399474454194092,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 39,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0070961211992539575,
+      "normalizer_h_max": 0.005569177229688194,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 39,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.010243888216677988,
+      "normalizer_h_max": 0.007572425489158263,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 40,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0039705506640359545,
+      "normalizer_h_max": 0.0057359042177722586,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 40,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.008416651477546111,
+      "normalizer_h_max": 0.007436652342107664,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 40,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.004390908278651295,
+      "normalizer_h_max": 0.0035330937753315084,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 40,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.007049335944230961,
+      "normalizer_h_max": 0.0070601896658786245,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 40,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.00898191140439053,
+      "normalizer_h_max": 0.007550643582305838,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 40,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0034892958403247576,
+      "normalizer_h_max": 0.004647159307324955,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 40,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.008536278095789385,
+      "normalizer_h_max": 0.005440066159394519,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 40,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.004841676301452935,
+      "normalizer_h_max": 0.002797262761731645,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 41,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.007662033858451878,
+      "normalizer_h_max": 0.0067645453545992495,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 41,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0073173259150678405,
+      "normalizer_h_max": 0.00559826233086369,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 41,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.007355425644192337,
+      "normalizer_h_max": 0.0059165442763173814,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 41,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.005333204396151814,
+      "normalizer_h_max": 0.008378573521667931,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 41,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0026686429787048382,
+      "normalizer_h_max": 0.0019514659027208836,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 41,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0019030510244704146,
+      "normalizer_h_max": 0.0032973508266707086,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 41,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.0030477256028689226,
+      "normalizer_h_max": 0.0026915918992642673,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 41,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.002643208582242096,
+      "normalizer_h_max": 0.003367036543920676,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 42,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0037894729431400265,
+      "normalizer_h_max": 0.0048635843050988115,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 42,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.0043369684177037016,
+      "normalizer_h_max": 0.004088890325448347,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 42,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.004435637391651426,
+      "normalizer_h_max": 0.0045929076458719464,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 42,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.005181589915679297,
+      "normalizer_h_max": 0.004826527080865617,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 42,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.0036103338369741778,
+      "normalizer_h_max": 0.0038251158266007224,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 42,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.004147302631452021,
+      "normalizer_h_max": 0.0039338226645782015,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 42,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.005297092642933876,
+      "normalizer_h_max": 0.0040932173294265795,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 42,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.003451436027347654,
+      "normalizer_h_max": 0.004315999584918018,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_draw_p",
+      "state": 0,
+      "normalizer_clean_max": 0.004705526775424573,
+      "normalizer_h_max": 0.00455808128992885,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_draw_p",
+      "state": 1,
+      "normalizer_clean_max": 0.003978667968766558,
+      "normalizer_h_max": 0.004748696670077379,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_draw_p",
+      "state": 2,
+      "normalizer_clean_max": 0.005289336336630868,
+      "normalizer_h_max": 0.0053317015976546145,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_draw_p",
+      "state": 3,
+      "normalizer_clean_max": 0.003937973378498327,
+      "normalizer_h_max": 0.0046157633005066145,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_reverse_p",
+      "state": 0,
+      "normalizer_clean_max": 0.009629559054303627,
+      "normalizer_h_max": 0.009010962210382445,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_reverse_p",
+      "state": 1,
+      "normalizer_clean_max": 0.007444547414138469,
+      "normalizer_h_max": 0.008594388755170712,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_reverse_p",
+      "state": 2,
+      "normalizer_clean_max": 0.00652442680447507,
+      "normalizer_h_max": 0.007442869080335868,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    },
+    {
+      "panel": "four_keys",
+      "frame": 43,
+      "tag": "4_reverse_p",
+      "state": 3,
+      "normalizer_clean_max": 0.012421833901584023,
+      "normalizer_h_max": 0.007006333047826274,
+      "all_positions_error": 0.0,
+      "source_all_error": 0.0
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "commit": "ad8437252372817d0ef707f98a7e9e316366a136",
+  "tree": "a08ece590a565c4fd6e008e6e47fbf0e5f1d10f4",
+  "python": "3.12.14",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "numpy": "2.2.3"
+  },
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272",
+  "panel_sha256": "da15107247469020064dc29a4d3e2298ecb3c0001860014ece7bb285e00ef7bc",
+  "inputs_sha256": "c24f1c99ddc6aebaf14555d491031102a45bbaa2c2090ec47826a8ba78068735",
+  "threads": 8,
+  "device": "cpu",
+  "dtype": "float64",
+  "step": 143000,
+  "experiment": "LRC-03",
+  "started_utc": "2026-12-21T15:20:21+00:00",
+  "max_allowed_logit_error": 1e-08,
+  "rows": 337920,
+  "readouts_sha256": "f7cacc3c13ab84674d511a77f39107086b4b8e0689369b4b5ac1b6425007cbbb",
+  "ended_utc": "2026-12-21T15:27:16+00:00",
+  "direct_checks": [
+    {
+      "frame": 0,
+      "kind": "tail_fragment",
+      "tag": "opposed_adjacent_0_p_p",
+      "max_abs_logit_error": 3.979039320256561e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_fragment",
+      "tag": "opposed_same_0_p_p",
+      "max_abs_logit_error": 5.258016244624741e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_fragment",
+      "tag": "opposed_switch_0_p_p",
+      "max_abs_logit_error": 1.0871303857129533e-12
+    },
+    {
+      "frame": 0,
+      "kind": "tail_fragment",
+      "tag": "opposed_fresh_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_fragment",
+      "tag": "parallel_adjacent_0_p_p",
+      "max_abs_logit_error": 4.263256414560601e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_fragment",
+      "tag": "parallel_same_0_p_p",
+      "max_abs_logit_error": 4.405364961712621e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_fragment",
+      "tag": "parallel_switch_0_p_p",
+      "max_abs_logit_error": 1.1723955140041653e-12
+    },
+    {
+      "frame": 0,
+      "kind": "tail_fragment",
+      "tag": "parallel_fresh_0_p_p",
+      "max_abs_logit_error": 5.115907697472721e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_ascii",
+      "tag": "opposed_adjacent_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_ascii",
+      "tag": "opposed_same_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_ascii",
+      "tag": "opposed_switch_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_ascii",
+      "tag": "opposed_fresh_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_ascii",
+      "tag": "parallel_adjacent_0_p_p",
+      "max_abs_logit_error": 7.958078640513122e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_ascii",
+      "tag": "parallel_same_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_ascii",
+      "tag": "parallel_switch_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "tail_ascii",
+      "tag": "parallel_fresh_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "word_ascii",
+      "tag": "opposed_adjacent_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "word_ascii",
+      "tag": "opposed_same_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "word_ascii",
+      "tag": "opposed_switch_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 0,
+      "kind": "word_ascii",
+      "tag": "opposed_fresh_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "word_ascii",
+      "tag": "parallel_adjacent_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "word_ascii",
+      "tag": "parallel_same_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "word_ascii",
+      "tag": "parallel_switch_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 0,
+      "kind": "word_ascii",
+      "tag": "parallel_fresh_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_fragment",
+      "tag": "opposed_adjacent_0_p_p",
+      "max_abs_logit_error": 5.684341886080801e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_fragment",
+      "tag": "opposed_same_0_p_p",
+      "max_abs_logit_error": 7.673861546209082e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_fragment",
+      "tag": "opposed_switch_0_p_p",
+      "max_abs_logit_error": 8.08242361927114e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_fragment",
+      "tag": "opposed_fresh_0_p_p",
+      "max_abs_logit_error": 5.826450433232822e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_fragment",
+      "tag": "parallel_adjacent_0_p_p",
+      "max_abs_logit_error": 4.689582056016661e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_fragment",
+      "tag": "parallel_same_0_p_p",
+      "max_abs_logit_error": 5.044853423896711e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_fragment",
+      "tag": "parallel_switch_0_p_p",
+      "max_abs_logit_error": 7.318590178329032e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_fragment",
+      "tag": "parallel_fresh_0_p_p",
+      "max_abs_logit_error": 6.963318810448982e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_ascii",
+      "tag": "opposed_adjacent_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_ascii",
+      "tag": "opposed_same_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_ascii",
+      "tag": "opposed_switch_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_ascii",
+      "tag": "opposed_fresh_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_ascii",
+      "tag": "parallel_adjacent_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_ascii",
+      "tag": "parallel_same_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_ascii",
+      "tag": "parallel_switch_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "tail_ascii",
+      "tag": "parallel_fresh_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 43,
+      "kind": "word_ascii",
+      "tag": "opposed_adjacent_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 43,
+      "kind": "word_ascii",
+      "tag": "opposed_same_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 43,
+      "kind": "word_ascii",
+      "tag": "opposed_switch_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "word_ascii",
+      "tag": "opposed_fresh_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "word_ascii",
+      "tag": "parallel_adjacent_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    },
+    {
+      "frame": 43,
+      "kind": "word_ascii",
+      "tag": "parallel_same_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 43,
+      "kind": "word_ascii",
+      "tag": "parallel_switch_0_p_p",
+      "max_abs_logit_error": 9.094947017729282e-13
+    },
+    {
+      "frame": 43,
+      "kind": "word_ascii",
+      "tag": "parallel_fresh_0_p_p",
+      "max_abs_logit_error": 6.821210263296962e-13
+    }
+  ]
+}

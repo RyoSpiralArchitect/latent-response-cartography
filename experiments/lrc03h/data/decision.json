@@ -1,0 +1,43 @@
+{
+  "panel": "four_keys",
+  "selected": 7,
+  "support": false,
+  "failed": [
+    "selected_above_half",
+    "selected_minus_rest"
+  ],
+  "estimates": {
+    "J_clean": {
+      "estimate": 0.037423343814045024,
+      "low": 0.03109340725946743,
+      "high": 0.044800395136970685,
+      "positive": 22,
+      "loo_min": 0.03506597276854376,
+      "loo_max": 0.03855184798308189
+    },
+    "all_above_half": {
+      "estimate": 0.011675659816819945,
+      "low": 0.00862283612475265,
+      "high": 0.015219906343604579,
+      "positive": 21,
+      "loo_min": 0.010483269315904336,
+      "loo_max": 0.012293350782957017
+    },
+    "selected_above_half": {
+      "estimate": -0.011787404727187471,
+      "low": -0.014140249279514728,
+      "high": -0.009786817519583858,
+      "positive": 0,
+      "loo_min": -0.012140506765577085,
+      "loo_max": -0.011103907225870655
+    },
+    "selected_minus_rest": {
+      "estimate": -0.016527979126736602,
+      "low": -0.020378357520934885,
+      "high": -0.01350393021902811,
+      "positive": 0,
+      "loo_min": -0.017072955713737167,
+      "loo_max": -0.015148124833250167
+    }
+  }
+}
