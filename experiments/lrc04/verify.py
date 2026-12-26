@@ -43,6 +43,8 @@ LOCAL = FROZEN | {
     "test_audit04.py",
     "prior04.py",
     "legacy.txt",
+    "posthoc04.py",
+    "test_posthoc04.py",
     "checks.md",
     "audit04.py",
     "data/run.json",
