@@ -1,0 +1,120 @@
+{
+  "binary": true,
+  "draws": 20000,
+  "empty": 0,
+  "estimates": {
+    "binary": {
+      "ci95": [
+        0.8544921875,
+        0.9244791666666666
+      ],
+      "count": 2738,
+      "estimate": 0.8912760416666666
+    },
+    "binary_vs_blind": {
+      "ci95": [
+        0.3466796875,
+        0.4459635416666667
+      ],
+      "count": 1219,
+      "estimate": 0.3968098958333333
+    },
+    "binary_vs_inconsistent": {
+      "ci95": [
+        0.3518880208333333,
+        0.4332682291666667
+      ],
+      "count": 1210,
+      "estimate": 0.3938802083333333
+    },
+    "binary_vs_split": {
+      "ci95": [
+        0.3453776041666667,
+        0.4768880208333333
+      ],
+      "count": 1263,
+      "estimate": 0.4111328125
+    },
+    "exact": {
+      "ci95": [
+        0.78125,
+        0.9166666666666666
+      ],
+      "count": 82,
+      "denominator": 96,
+      "estimate": 0.8541666666666666
+    },
+    "exact_vs_split": {
+      "ci95": [
+        0.6041666666666666,
+        0.7916666666666666
+      ],
+      "count": 67,
+      "denominator": 96,
+      "estimate": 0.6979166666666666
+    },
+    "top_both_vs_reverse": {
+      "ci95": [
+        0.6595052083333334,
+        0.7936197916666666
+      ],
+      "count": 1121,
+      "denominator": 1536,
+      "estimate": 0.7298177083333334
+    },
+    "top_vs_blind": {
+      "ci95": [
+        0.4059244791666667,
+        0.5188802083333334
+      ],
+      "count": 1424,
+      "estimate": 0.4635416666666667
+    },
+    "top_vs_inconsistent": {
+      "ci95": [
+        0.3616536458333333,
+        0.4430338541666667
+      ],
+      "count": 1239,
+      "estimate": 0.4033203125
+    },
+    "top_vs_reverse": {
+      "ci95": [
+        0.6878255208333334,
+        0.8232421875
+      ],
+      "count": 2332,
+      "estimate": 0.7591145833333334
+    },
+    "top_vs_split": {
+      "ci95": [
+        0.373046875,
+        0.5048828125
+      ],
+      "count": 1350,
+      "estimate": 0.439453125
+    }
+  },
+  "gates": {
+    "binary": true,
+    "binary_vs_blind": true,
+    "binary_vs_inconsistent": true,
+    "binary_vs_split": true,
+    "coverage": true,
+    "exact": true,
+    "exact_vs_split": true,
+    "top_both_vs_reverse": true,
+    "top_vs_blind": true,
+    "top_vs_inconsistent": true,
+    "top_vs_reverse": true,
+    "top_vs_split": true
+  },
+  "groups": 96,
+  "leader": true,
+  "n": 3072,
+  "recovered": true,
+  "returned": 85,
+  "seed": 207073000,
+  "selected_sha256": "c4ad08feefd80078f24924f031ad838dd41ffe6096ca1854aefa5244ba11dfd8",
+  "style": "colon"
+}

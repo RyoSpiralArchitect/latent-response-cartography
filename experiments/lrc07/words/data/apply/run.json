@@ -1,0 +1,77 @@
+{
+  "attention_softmax": "float32",
+  "commit": "82c85ddfc44c8ce6054394e701de5b52acf93d85",
+  "device": "cpu",
+  "direct": [
+    [
+      32,
+      "colon",
+      4,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      32,
+      "colon",
+      4,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      127,
+      "colon",
+      4,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      127,
+      "colon",
+      4,
+      "split",
+      1.3642420526593924e-12
+    ]
+  ],
+  "dtype": "float64",
+  "ended_utc": "2026-12-26T22:56:34+00:00",
+  "experiment": "LRC-07b",
+  "geometry": 0.0,
+  "groups": 96,
+  "inputs_sha256": "7c0182174d829facf1055af5a12a5b542cac84422d3ce7b46cdc35b6798034c0",
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "packages": {
+    "numpy": "2.2.3",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0"
+  },
+  "panel_sha256": "e3bbc6d87eeab0fcf422a80f3e4a9d9534bbd40d1fd3678702c4135b6f7c1750",
+  "parent": "6a4d38eed519a7ad4505d7da152e8f90f889bd68",
+  "pilot_decision_sha256": "9e12b9c8d267df6d8ebb1c91b430b722f715174f8be0bd3696e1147dd3ff4bac",
+  "plan_commit": "671bac217f2c70d05d909fd25908799581c458be",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.12.14",
+  "radius": 0.709870274515078,
+  "rotary_frequency": "float32",
+  "rows": {
+    "test.csv": 24576
+  },
+  "seed": 207072000,
+  "selected_sha256": "c4ad08feefd80078f24924f031ad838dd41ffe6096ca1854aefa5244ba11dfd8",
+  "sha256": {
+    "test.csv": "47e09bba67c659d66e4322f61ee267d51e0a6a4c3e81163e5e4bf969fa6289c7"
+  },
+  "source_sha256": "f65fa451a89e572f066ed585214b237e1d79244eda7d7dac4f2092f72a74d3ab",
+  "stage": "apply",
+  "started_utc": "2026-12-26T22:55:25+00:00",
+  "step": 143000,
+  "styles": [
+    "colon"
+  ],
+  "threads": 8,
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "tree": "7af7f899c03beeda01f07531a680bbf8a2e56c3c",
+  "vector_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272"
+}
