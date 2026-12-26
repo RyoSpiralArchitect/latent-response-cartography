@@ -1,0 +1,368 @@
+{
+  "initial_failures": {
+    "tracked": {
+      "cells": 1047,
+      "gained": 194,
+      "top": 11
+    },
+    "other": {
+      "cells": 675,
+      "gained": 72,
+      "top": 1
+    },
+    "same_assignment": {
+      "pairs": 95,
+      "tracked_only": 11,
+      "other_only": 4,
+      "both": 2,
+      "neither": 78
+    },
+    "same_order": {
+      "pairs": 429,
+      "tracked_only": 63,
+      "other_only": 44,
+      "both": 4,
+      "neither": 318
+    }
+  },
+  "both_away": {
+    "tracked": {
+      "cells": 687,
+      "gained": 117,
+      "top": 9
+    },
+    "other": {
+      "cells": 381,
+      "gained": 39,
+      "top": 0
+    },
+    "same_assignment": {
+      "pairs": 57,
+      "tracked_only": 9,
+      "other_only": 4,
+      "both": 2,
+      "neither": 42
+    },
+    "same_order": {
+      "pairs": 292,
+      "tracked_only": 39,
+      "other_only": 30,
+      "both": 4,
+      "neither": 219
+    }
+  },
+  "both_away_and_D_increased": {
+    "tracked": {
+      "cells": 461,
+      "gained": 85,
+      "top": 9
+    },
+    "other": {
+      "cells": 266,
+      "gained": 30,
+      "top": 0
+    },
+    "same_assignment": {
+      "pairs": 37,
+      "tracked_only": 7,
+      "other_only": 3,
+      "both": 1,
+      "neither": 26
+    },
+    "same_order": {
+      "pairs": 198,
+      "tracked_only": 27,
+      "other_only": 20,
+      "both": 4,
+      "neither": 147
+    }
+  },
+  "initial_failures_by_quartet": [
+    {
+      "tracked": {
+        "cells": 75,
+        "gained": 6,
+        "top": 0
+      },
+      "other": {
+        "cells": 87,
+        "gained": 9,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 10,
+        "tracked_only": 0,
+        "other_only": 2,
+        "both": 1,
+        "neither": 7
+      },
+      "same_order": {
+        "pairs": 48,
+        "tracked_only": 2,
+        "other_only": 6,
+        "both": 0,
+        "neither": 40
+      }
+    },
+    {
+      "tracked": {
+        "cells": 106,
+        "gained": 21,
+        "top": 4
+      },
+      "other": {
+        "cells": 57,
+        "gained": 2,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 9,
+        "tracked_only": 1,
+        "other_only": 0,
+        "both": 0,
+        "neither": 8
+      },
+      "same_order": {
+        "pairs": 40,
+        "tracked_only": 5,
+        "other_only": 2,
+        "both": 0,
+        "neither": 33
+      }
+    },
+    {
+      "tracked": {
+        "cells": 106,
+        "gained": 32,
+        "top": 2
+      },
+      "other": {
+        "cells": 54,
+        "gained": 5,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 10,
+        "tracked_only": 2,
+        "other_only": 1,
+        "both": 0,
+        "neither": 7
+      },
+      "same_order": {
+        "pairs": 38,
+        "tracked_only": 10,
+        "other_only": 3,
+        "both": 0,
+        "neither": 25
+      }
+    },
+    {
+      "tracked": {
+        "cells": 110,
+        "gained": 14,
+        "top": 1
+      },
+      "other": {
+        "cells": 60,
+        "gained": 4,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 9,
+        "tracked_only": 1,
+        "other_only": 0,
+        "both": 0,
+        "neither": 8
+      },
+      "same_order": {
+        "pairs": 46,
+        "tracked_only": 6,
+        "other_only": 2,
+        "both": 2,
+        "neither": 36
+      }
+    },
+    {
+      "tracked": {
+        "cells": 91,
+        "gained": 18,
+        "top": 1
+      },
+      "other": {
+        "cells": 68,
+        "gained": 7,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 12,
+        "tracked_only": 2,
+        "other_only": 0,
+        "both": 0,
+        "neither": 10
+      },
+      "same_order": {
+        "pairs": 45,
+        "tracked_only": 7,
+        "other_only": 3,
+        "both": 0,
+        "neither": 35
+      }
+    },
+    {
+      "tracked": {
+        "cells": 93,
+        "gained": 11,
+        "top": 0
+      },
+      "other": {
+        "cells": 74,
+        "gained": 9,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 9,
+        "tracked_only": 0,
+        "other_only": 1,
+        "both": 0,
+        "neither": 8
+      },
+      "same_order": {
+        "pairs": 54,
+        "tracked_only": 10,
+        "other_only": 7,
+        "both": 0,
+        "neither": 37
+      }
+    },
+    {
+      "tracked": {
+        "cells": 106,
+        "gained": 16,
+        "top": 0
+      },
+      "other": {
+        "cells": 51,
+        "gained": 0,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 5,
+        "tracked_only": 1,
+        "other_only": 0,
+        "both": 0,
+        "neither": 4
+      },
+      "same_order": {
+        "pairs": 32,
+        "tracked_only": 2,
+        "other_only": 0,
+        "both": 0,
+        "neither": 30
+      }
+    },
+    {
+      "tracked": {
+        "cells": 101,
+        "gained": 23,
+        "top": 0
+      },
+      "other": {
+        "cells": 48,
+        "gained": 5,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 6,
+        "tracked_only": 0,
+        "other_only": 0,
+        "both": 0,
+        "neither": 6
+      },
+      "same_order": {
+        "pairs": 27,
+        "tracked_only": 7,
+        "other_only": 3,
+        "both": 1,
+        "neither": 16
+      }
+    },
+    {
+      "tracked": {
+        "cells": 82,
+        "gained": 11,
+        "top": 0
+      },
+      "other": {
+        "cells": 79,
+        "gained": 14,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 9,
+        "tracked_only": 0,
+        "other_only": 0,
+        "both": 1,
+        "neither": 8
+      },
+      "same_order": {
+        "pairs": 53,
+        "tracked_only": 5,
+        "other_only": 10,
+        "both": 1,
+        "neither": 37
+      }
+    },
+    {
+      "tracked": {
+        "cells": 99,
+        "gained": 24,
+        "top": 0
+      },
+      "other": {
+        "cells": 38,
+        "gained": 4,
+        "top": 0
+      },
+      "same_assignment": {
+        "pairs": 8,
+        "tracked_only": 3,
+        "other_only": 0,
+        "both": 0,
+        "neither": 5
+      },
+      "same_order": {
+        "pairs": 21,
+        "tracked_only": 4,
+        "other_only": 2,
+        "both": 0,
+        "neither": 15
+      }
+    },
+    {
+      "tracked": {
+        "cells": 78,
+        "gained": 18,
+        "top": 3
+      },
+      "other": {
+        "cells": 59,
+        "gained": 13,
+        "top": 1
+      },
+      "same_assignment": {
+        "pairs": 8,
+        "tracked_only": 1,
+        "other_only": 0,
+        "both": 0,
+        "neither": 7
+      },
+      "same_order": {
+        "pairs": 25,
+        "tracked_only": 5,
+        "other_only": 6,
+        "both": 0,
+        "neither": 14
+      }
+    }
+  ]
+}
