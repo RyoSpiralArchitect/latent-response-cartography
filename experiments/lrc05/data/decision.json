@@ -1,0 +1,100 @@
+{
+  "1": {
+    "assignment_gate": true,
+    "h1": {
+      "word_edges": 147,
+      "units": 294,
+      "candidate": 11,
+      "case": 1,
+      "retained": 0,
+      "planes": {
+        "candidate": 9,
+        "case": 1,
+        "retained": 0
+      },
+      "retained_planes": [],
+      "support": false
+    },
+    "h2": {
+      "word_edges": 0,
+      "units": 0,
+      "candidate": 0,
+      "case": 0,
+      "retained": 0,
+      "planes": {
+        "candidate": 0,
+        "case": 0,
+        "retained": 0
+      },
+      "retained_planes": [],
+      "support": false
+    },
+    "cross": {
+      "both": {
+        "edges": 0,
+        "planes": 0
+      },
+      "change": {
+        "edges": 0,
+        "planes": 0
+      },
+      "oriented": {
+        "edges": 0,
+        "planes": 0
+      },
+      "oriented_robust": {
+        "edges": 0,
+        "planes": 0
+      }
+    }
+  },
+  "4": {
+    "assignment_gate": true,
+    "h1": {
+      "word_edges": 147,
+      "units": 294,
+      "candidate": 17,
+      "case": 0,
+      "retained": 0,
+      "planes": {
+        "candidate": 11,
+        "case": 0,
+        "retained": 0
+      },
+      "retained_planes": [],
+      "support": false
+    },
+    "h2": {
+      "word_edges": 0,
+      "units": 0,
+      "candidate": 0,
+      "case": 0,
+      "retained": 0,
+      "planes": {
+        "candidate": 0,
+        "case": 0,
+        "retained": 0
+      },
+      "retained_planes": [],
+      "support": false
+    },
+    "cross": {
+      "both": {
+        "edges": 0,
+        "planes": 0
+      },
+      "change": {
+        "edges": 0,
+        "planes": 0
+      },
+      "oriented": {
+        "edges": 0,
+        "planes": 0
+      },
+      "oriented_robust": {
+        "edges": 0,
+        "planes": 0
+      }
+    }
+  }
+}

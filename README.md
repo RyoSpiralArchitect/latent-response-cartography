@@ -113,6 +113,16 @@ We specified heads 2 and 7 before collecting 98,560 new inputs. At a query gap o
 
 With continuation bytes, switching the example and query gaps from (1,4) to (4,1) moved the mean unperturbed contrast from 0.1735 to 0.1750 nats. The difference between head exchange effects went from −0.0959 to +0.0782 nats. At (4,4) the head 2 exchange reversed the mean contrast, yet 331 of the 352 task queries kept both their binary choice and their vocabulary leader.
 
+## LRC-05 · Can the same two inputs agree in one context and diverge in another?
+
+[日本語の報告](experiments/lrc05/README.md) · [Plan](experiments/lrc05/protocol.md) · [Revisiting LRC-00 through 04](experiments/lrc05/revisit/README.md) · [All pairs](experiments/lrc05/data/pairs.csv) · [Decision](experiments/lrc05/data/decision.json) · [Replay and rounding](experiments/lrc05/replay.md)
+
+We sampled continuous inputs without selecting vocabulary items. The same four unseen points appeared in two groups of contexts. Changing only the example answers changed which coordinate distinguished the predicted choices. With a one-token query gap, the signed mapping contrast was positive for **96/96 planes in both groups**. The model chose the geometrically predicted candidate on 12,476 of 24,576 two-choice queries.
+
+**Both pair-level hypotheses were withheld.** For pairs with different next-token leaders, 11 of 294 edge and axis combinations showed matching responses in group A. One replicated in B and none survived all single-frame omissions. The other hypothesis required two points with the same leader and Jensen–Shannon divergence at most 0.05 nats. The smallest divergence across all 384 edges was 0.05104. There was no eligible pair.
+
+The head exchange with the larger effect on the mapping contrast switched from head 7 at one token to head 2 at four tokens when the exchange crossed the relevant coordinate. The same ranking for unsigned distribution shifts persisted even in controls without a consistent mapping from coordinate sign to answer.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -138,6 +148,8 @@ python3 -I experiments/lrc03h/verify.py
 python3 -I -S -m unittest discover -s experiments/lrc04
 python3 -I -S experiments/lrc04/verify.py
 python3 -I -S experiments/lrc05/revisit/verify_revisit.py
+python3 -I -S -m unittest discover -s experiments/lrc05
+python3 -I -S experiments/lrc05/verify.py
 ```
 
 ## Run the model
