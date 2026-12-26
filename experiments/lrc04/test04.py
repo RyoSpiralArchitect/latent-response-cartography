@@ -7,6 +7,7 @@ from itertools import product
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analyze04 as a
+import prior04
 from analyze04 import r, l
 
 
@@ -29,7 +30,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(l.ROWS, 98560)
 
     def test_novelty(self):
-        old = l.old_ids()
+        old = prior04.earlier()
         used = set()
         tails = set()
         for f in self.plan["frames"]:
