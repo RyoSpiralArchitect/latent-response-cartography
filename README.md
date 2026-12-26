@@ -123,6 +123,8 @@ We sampled continuous inputs without selecting vocabulary items. The same four u
 
 The head exchange with the larger effect on the mapping contrast switched from head 7 at one token to head 2 at four tokens when the exchange crossed the relevant coordinate. The same ranking for unsigned distribution shifts persisted even in controls without a consistent mapping from coordinate sign to answer.
 
+In a [post hoc comparison](experiments/lrc05/edges/README.md), an observer with access to both endpoints, two sets of examples and all four assignment and order combinations could infer which set distinguished the edge in both banks on 323/384 edges at one token. After exchanging the entire terminal state at block 3, the count was again 323. The intersection was 307 edges. In every one of those 307, the signed edge contrast reversed in both banks. Swapping the endpoint outputs would itself predict this reversal.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -150,6 +152,8 @@ python3 -I -S experiments/lrc04/verify.py
 python3 -I -S experiments/lrc05/revisit/verify_revisit.py
 python3 -I -S -m unittest discover -s experiments/lrc05
 python3 -I -S experiments/lrc05/verify.py
+python3 -I -S -m unittest discover -s experiments/lrc05/edges
+python3 -I -S experiments/lrc05/edges/trace_edges.py
 ```
 
 ## Run the model
