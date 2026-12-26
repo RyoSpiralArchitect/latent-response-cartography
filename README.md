@@ -137,6 +137,7 @@ python3 -I -m unittest discover -s experiments/lrc03h
 python3 -I experiments/lrc03h/verify.py
 python3 -I -S -m unittest discover -s experiments/lrc04
 python3 -I -S experiments/lrc04/verify.py
+python3 -I -S experiments/lrc05/revisit/verify_revisit.py
 ```
 
 ## Run the model
@@ -154,6 +155,6 @@ LRC-00-B ran in one pinned Linux environment built from [requirements.lock](expe
 
 ## Provenance and license
 
-The [LRC-00 archive inventory](experiments/lrc00/evidence.sha256) covers the original CSVs, logs, figure and weight manifest from 2026-12-18 JST. The import preserves the measured rows. We separated reruns from the archive, added offline checks and made the precision switch explicit. The [LRC-00-B inventory](experiments/lrc00b/evidence.sha256) covers the exploration and confirmation records. The 60 MB context table of the confirmation is not committed. Its SHA-256 is listed in [tables.sha256](experiments/lrc00b/data/confirm/attempt-2/tables.sha256). See [AGENTS.md](AGENTS.md) for the contribution workflow.
+The [LRC-00 archive inventory](experiments/lrc00/evidence.sha256) covers the original CSVs, logs, figure and weight manifest from 2026-12-18 JST. The import preserves the measured rows. We separated reruns from the archive, added offline checks and made the precision switch explicit. The [LRC-00-B inventory](experiments/lrc00b/evidence.sha256) covers the exploration and confirmation records. LRC-05 [recovers and checks the original 60 MB confirmation context table](experiments/lrc05/revisit/README.md) from a lossless compressed copy. Its SHA-256 is listed in [tables.sha256](experiments/lrc00b/data/confirm/attempt-2/tables.sha256). See [AGENTS.md](AGENTS.md) for the contribution workflow.
 
 [MIT](LICENSE) covers the original research code, documentation and results in this repository. Model weights and dependencies are distributed separately under their own licenses. [Pythia model card](https://huggingface.co/EleutherAI/pythia-70m) · [Pythia paper](https://arxiv.org/abs/2304.01373)
