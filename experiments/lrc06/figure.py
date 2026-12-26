@@ -272,6 +272,171 @@ def rotation():
     plt.close(fig)
 
 
+def effects():
+    records = {
+        r["code"]: r for r in load("roles/data/summary.csv") if r["group"] == "eligible"
+    }
+    changes = {r["role"] + r["before"]: r for r in load("roles/data/switches.csv")}
+    r = doc("roles/data/decision.json")
+    total = r["principal"]["n"]
+    fig = plt.figure(figsize=(11.4, 6.7))
+    title(
+        fig,
+        "LRC   /   06d     •     PAIRED SUBSTITUTIONS",
+        "Which tokens change the readout?",
+        f"Same {total} eligible edges in every condition. Each success requires the axis and its sign in both banks.",
+    )
+    a = fig.add_axes([0.095, 0.20, 0.365, 0.489])
+    b = fig.add_axes([0.626, 0.20, 0.296, 0.489])
+    a.set_title("All eight combinations")
+    b.set_title("Replacing one role at a time")
+    a.set_xlim(0, 1.08)
+    a.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    a.xaxis.set_major_formatter(PercentFormatter(1, 0))
+    a.set_axisbelow(True)
+    a.grid(axis="x", c=GRID)
+    top = r["leading"]
+    slot = {"answers": 0, "marker": 1, "background": 2}.get(top, 0)
+    order = sorted(records, key=lambda k: (k[:slot] + k[slot + 1 :], k[slot]))
+    y = [x for j in range(4) for x in (4.5 - 1.25 * j + 0.25, 4.5 - 1.25 * j - 0.25)]
+    a.set_ylim(0, 5.25)
+    a.set_yticks(y, labels=order, fontfamily="monospace", fontweight="bold")
+    for x, k in zip(y, order, strict=True):
+        count = int(records[k]["map_success"])
+        c = TEAL if k[slot] == "U" else BLUE
+        a.barh(x, count / total, height=0.38, color=c)
+        a.text(
+            count / total + 0.021,
+            x,
+            str(count),
+            va="center",
+            ha="left",
+            color=c,
+            weight="bold",
+        )
+    for tick, k in zip(a.get_yticklabels(), order, strict=True):
+        tick.set_color(TEAL if k[slot] == "U" else BLUE)
+    rows = []
+    for i, name in enumerate(["answers", "marker", "background"]):
+        z = r["role_comparisons"]["estimates"][name]
+        lo, hi = z["ci95"]
+        v = z["estimate"]
+        ds = [
+            (int(t["gained"]) - int(t["lost"])) / total
+            for t in changes.values()
+            if t["role"] == name
+        ]
+        assert len(ds) == 4 and abs(sum(ds) / 4 - v) < 1e-10
+        rows.append((v, lo, hi, ds))
+    xs = [x for v, low, high, vs in rows for x in [low, high, *vs]]
+    b.set_ylim(-0.45, 2.45)
+    b.set_yticks([2, 1, 0], labels=["Answers", "Marker", "Other tokens"])
+    b.set_xlim(min(0, min(xs)) - 0.05, max(0, max(xs)) + 0.05)
+    b.axvline(0, color=MUTED, lw=1)
+    b.set_axisbelow(True)
+    b.grid(axis="x", c=GRID)
+    b.xaxis.set_major_formatter(
+        lambda x, p: f"{x * 100:+.0f}" if abs(x) > 0.0005 else "0"
+    )
+    for j, (v, lo, hi, ds) in enumerate(rows):
+        y = 2 - j
+        b.scatter(
+            ds, [y + 0.18] * 4, facecolor="white", edgecolor=ORANGE, zorder=3, s=34
+        )
+        b.plot([lo, hi], [y, y], lw=3, c=TEAL, solid_capstyle="round")
+        b.scatter([v], [y], c=TEAL, s=74, zorder=4)
+        b.text(
+            v,
+            y - 0.22,
+            f"{v * 100:+.1f} pp",
+            ha="center",
+            va="center",
+            weight="bold",
+            color=TEAL,
+        )
+    a.set_xlabel("Share of eligible edges", labelpad=9)
+    b.set_xlabel("Change in percentage points", labelpad=9)
+    text(fig, 0.054, 0.064, "Each code lists answers, marker, then other tokens.", 9.5)
+    text(
+        fig,
+        0.536,
+        0.064,
+        "Open circles show four contrasts. Bars show 95% intervals.",
+        9.5,
+    )
+    fig.savefig(HERE / "roles.png", dpi=165)
+    plt.close(fig)
+
+
+def transfer():
+    files = ["rotation/data", "transfer/data/paired", "transfer/data/new"]
+    panels = [doc(path + "/decision.json") for path in files]
+    fig = plt.figure(figsize=(11.4, 6.2))
+    title(
+        fig,
+        "LRC   /   06c + 06e     •     RECOVERING AN OBLIQUE DIRECTION",
+        "One estimator across two token inventories",
+        "The first two panels share their hidden directions. The third uses 96 new draws. Both banks use the same rules.",
+    )
+    positions = [(0.158, 0.24, 0.335, 0.436), (0.606, 0.24, 0.31, 0.436)]
+    for j, (metric, name, line) in enumerate(
+        [
+            ("cos", "Cosine with the hidden direction", 0.30),
+            ("advantage", "Cosine minus |split cosine|", 0),
+        ]
+    ):
+        a = fig.add_axes(positions[j])
+        a.set_title(name)
+        a.set_ylim(-0.55, 2.55)
+        a.set_yticks(
+            [2, 1, 0],
+            labels=["L  •  original", "U  •  matched", "U  •  new"]
+            if j == 0
+            else [""] * 3,
+        )
+        a.set_xlim((0, 1.03) if j == 0 else (-0.22, 0.84))
+        a.set_axisbelow(True)
+        a.grid(axis="x", c=GRID)
+        a.axvline(line, linestyle=(0, (3, 3)), color=ORANGE, lw=1.5)
+        for i, panel in enumerate(panels):
+            for bank, color, offset in [("A", TEAL, 0.178), ("B", BLUE, -0.178)]:
+                key = bank + "_" + metric
+                val = panel["estimates"][key]
+                lo, hi = panel["ci95"][key]
+                y = 2 - i + offset
+                a.plot([lo, hi], [y, y], c=color, lw=2.8, solid_capstyle="round")
+                a.scatter([val], [y], c=color, zorder=4, s=57)
+                a.text(
+                    hi + 0.024,
+                    y,
+                    f"{val:+.3f}",
+                    va="center",
+                    color=color,
+                    size=10,
+                    weight="bold",
+                )
+    text(fig, 0.055, 0.119, "●  Bank A", 11, TEAL, True)
+    text(fig, 0.185, 0.119, "●  Bank B", 11, BLUE, True)
+    text(
+        fig,
+        0.323,
+        0.119,
+        "Mean and 95% interval across groups, including zero estimates.",
+        10,
+    )
+    text(
+        fig,
+        0.055,
+        0.061,
+        "Dashed lines mark the required lower bounds. Component signs and coverage are assessed separately.",
+        10,
+    )
+    fig.savefig(HERE / "transfer.png", dpi=165)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     close()
     rotation()
+    effects()
+    transfer()
