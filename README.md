@@ -67,6 +67,44 @@ This exploratory follow-up grew out of the LRC-02 diagnostics. We paired ID 212 
 
 In a separate task, the same examples assigned **opposite answers** to the two keys depending on the fragment. All four queries were correct in 157/352 cases by two-choice preference and 39/352 by unique vocabulary leader. After ASCII punctuation the same bytes scored 170/352 by two-choice preference, but none of the 1,408 individual answers ranked first. The model could use an exact two-token match to a demonstrated sequence. This test leaves generalization to unseen combinations open.
 
+## LRC-03 · What survives when the final two tokens never appeared together?
+
+[日本語の総括](experiments/lrc03-series.md) · [実験報告](experiments/lrc03/README.md) · [Frozen contract](experiments/lrc03/contract.md) · [Decision](experiments/lrc03/data/decision.json) · [Crossed-distance plan](experiments/lrc03b/plan.md)
+
+We placed a different spacer between the key and the final fragment in every example and introduced a new spacer at test. With opposite mappings for the two fragments, we exchanged the assignment of both answers and tested whether the ordering of the two keys followed both assignments. It did in **259/352 pairs** for character completions and **252/352** for bytes after ASCII. All six pre-specified checks passed. Only 2 and 6 pairs, respectively, had all four forced choices correct under both assignments. The key and fragment were always shown together at the same separation. Exact matching of the final two tokens is unnecessary in this setup.
+
+## LRC-03B · How far can the key be from the final fragment?
+
+[日本語の実験報告](experiments/lrc03b/README.md) · [Plan](experiments/lrc03b/plan.md) · [Decision](experiments/lrc03b/data/decision.json) · [Post hoc comparison](experiments/lrc03b/motion.md)
+
+We crossed the gap in the examples with the gap in the query, keeping prompts at 86 tokens. With four intervening tokens in both places, a nonperiodic example order and no ID 212, the task contrast was **0.0947 nats** (95% interval 0.0802–0.1100, resampling 22 pairs of frames). The ordering of the two keys followed both assignments at both endings in 37/176 pairs, compared with 48/704 for unrelated keys and 1/176 in the reverse direction. All three pre-specified checks passed. None of the 352 example lists gave four correct two-choice answers.
+
+The four individual log odds moved toward their new targets in only 1/176 pairs, outside the 37. We found after inspection that both keys often moved together. Re-pairing the same rows to change only the demonstrated keys, keeping the demonstrated answers in place, altered the frequency of individual movement while leaving the average contrast unchanged.
+
+## LRC-03I · When does swapping the last state reverse the contrast?
+
+[日本語の介入報告](experiments/lrc03i/README.md) · [Plan](experiments/lrc03i/protocol.md) · [Decision](experiments/lrc03i/data/decision.json) · [Layer effects](experiments/lrc03i/data/effects.csv)
+
+We exchanged one group of residual states at a time between prompts differing only in the query key. **The block-3 spacer criterion was withheld.** Both intervals included zero. In the exploratory four-spacer comparison the strongest effect changed location. After block 2, exchanging just the key gave a signed half-drop of 0.06617 nats, compared with 0.01159 at the last token. After block 3, exchanging just the last token changed the contrast from +0.09473 to −0.09423 nats. Only 48/1,408 forced choices changed. These exchanges reuse earlier prompts and do not establish a unique information path.
+
+## LRC-03C · Which pair changed, and which mapping did it carry?
+
+[日本語の実験報告](experiments/lrc03c/README.md) · [Plan](experiments/lrc03c/contract.md) · [Decision](experiments/lrc03c/data/decision.json) · [Single-list analysis](experiments/lrc03c/single.md)
+
+Both pairs of keys occurred equally often in the examples. We changed the mapping of just one pair by exchanging four key tokens, keeping the example answers in place. With four intervening tokens, an observer comparing candidate log odds across the two lists identified the changed pair in **1,264/1,408 comparisons**. All four criteria passed. In 894 comparisons neither the two-choice preference nor the vocabulary leader changed for any of the eight queries. The observer got 799 of those 894 right.
+
+In a post hoc test using just one example list, an observer who knew the task structure could infer the mapping from four queries in **1,776/2,816 groups**. The model got all four two-choice answers right in **0/2,816 groups**. The two observers used different information and made different predictions.
+
+## LRC-03H · Exchanging one attention head at the final token
+
+[日本語の介入報告](experiments/lrc03h/README.md) · [Plan](experiments/lrc03h/protocol.md) · [Selection record](experiments/lrc03h/data/selection.json) · [Decision](experiments/lrc03h/data/decision.json) · [Four-list examples](experiments/lrc03h/placements.md)
+
+We selected head 7 using only the one-spacer panel. **The single-head transfer criterion was withheld.** With four spacers and four keys, exchanging its output at the terminal token reduced the signed contrast from +0.03742 to +0.02357 nats. Exchanging the other seven heads together reversed it to −0.00948.
+
+Post hoc, the largest single-head effect occurred at head 7 in all 22 frame pairs with one spacer, and at head 2 in all 22 with four spacers on both layouts. In 112 of 704 quartets, the binary choice and vocabulary leader for each query stayed fixed across all four example lists and six intervention conditions. The signed interaction went from positive to negative in 3 of those 112 quartets after a head 7 exchange, 84 after a head 2 exchange and 110 after exchanging the entire terminal state. These quartets were selected on the observed outcomes.
+
+**Precision note for the LRC-03 series.** FP64 describes the model parameters, residual states and final readouts. In this pinned Transformers implementation, eager attention normalizes scores with a float32 softmax and casts back to the query type. Rotary frequencies also use float32. [Numerical controls](experiments/lrc03h/attempts.md)
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -79,6 +117,16 @@ python3 -I -m unittest discover -s experiments/lrc02
 python3 -I experiments/lrc02/verify.py
 python3 -I -m unittest discover -s experiments/lrc02x
 python3 -I experiments/lrc02x/verify.py
+python3 -I -m unittest discover -s experiments/lrc03
+python3 -I experiments/lrc03/verify.py
+python3 -I -m unittest discover -s experiments/lrc03b
+python3 -I experiments/lrc03b/verify.py
+python3 -I -m unittest discover -s experiments/lrc03i
+python3 -I experiments/lrc03i/verify.py
+python3 -I -m unittest discover -s experiments/lrc03c
+python3 -I experiments/lrc03c/verify.py
+python3 -I -m unittest discover -s experiments/lrc03h
+python3 -I experiments/lrc03h/verify.py
 ```
 
 ## Run the model
