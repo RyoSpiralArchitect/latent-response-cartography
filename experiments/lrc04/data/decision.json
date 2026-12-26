@@ -1,0 +1,26 @@
+{
+  "byte": {
+    "diagonal_support": true,
+    "pattern": "query",
+    "anchor_support": true,
+    "standard": [
+      7,
+      2,
+      7,
+      2
+    ],
+    "anchor_unresolved_or_different": []
+  },
+  "word": {
+    "diagonal_support": true,
+    "pattern": "query",
+    "anchor_support": true,
+    "standard": [
+      7,
+      2,
+      7,
+      2
+    ],
+    "anchor_unresolved_or_different": []
+  }
+}

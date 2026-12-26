@@ -105,6 +105,14 @@ Post hoc, the largest single-head effect occurred at head 7 in all 22 frame pair
 
 **Precision note for the LRC-03 series.** FP64 describes the model parameters, residual states and final readouts. In this pinned Transformers implementation, eager attention normalizes scores with a float32 softmax and casts back to the query type. Rotary frequencies also use float32. [Numerical controls](experiments/lrc03h/attempts.md)
 
+## LRC-04 · Which gap predicts the stronger head exchange?
+
+[日本語の報告](experiments/lrc04/README.md) · [Plan](experiments/lrc04/protocol.md) · [Placement grid](experiments/lrc04/data/grid.csv) · [Decision](experiments/lrc04/data/decision.json) · [Checks and reproduction](experiments/lrc04/attempts.md)
+
+We specified heads 2 and 7 before collecting 98,560 new inputs. At a query gap of one token, exchanging head 7 at the final position weakened the signed assignment contrast more. At four tokens, head 2 did. The pattern held for both example gaps and across all 16 combinations of gaps and key positions in each inventory. These are averages over 22 frames. The byte and alphabetic inventories share backgrounds.
+
+With continuation bytes, switching the example and query gaps from (1,4) to (4,1) moved the mean unperturbed contrast from 0.1735 to 0.1750 nats. The difference between head exchange effects went from −0.0959 to +0.0782 nats. At (4,4) the head 2 exchange reversed the mean contrast, yet 331 of the 352 task queries kept both their binary choice and their vocabulary leader.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -127,6 +135,8 @@ python3 -I -m unittest discover -s experiments/lrc03c
 python3 -I experiments/lrc03c/verify.py
 python3 -I -m unittest discover -s experiments/lrc03h
 python3 -I experiments/lrc03h/verify.py
+python3 -I -S -m unittest discover -s experiments/lrc04
+python3 -I -S experiments/lrc04/verify.py
 ```
 
 ## Run the model
