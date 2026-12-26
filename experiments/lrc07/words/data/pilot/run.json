@@ -1,0 +1,236 @@
+{
+  "attention_softmax": "float32",
+  "commit": "903587e534e9b0955708f18973634d77fd1785be",
+  "device": "cpu",
+  "direct": [
+    [
+      0,
+      "solo",
+      -1,
+      "solo",
+      1.5916157281026244e-12
+    ],
+    [
+      0,
+      "colon",
+      0,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "colon",
+      0,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "colon",
+      4,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "colon",
+      4,
+      "split",
+      1.5916157281026244e-12
+    ],
+    [
+      0,
+      "arrow",
+      0,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "arrow",
+      0,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "arrow",
+      4,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "arrow",
+      4,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "gap",
+      0,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "gap",
+      0,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "gap",
+      4,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      "gap",
+      4,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "solo",
+      -1,
+      "solo",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "colon",
+      0,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "colon",
+      0,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "colon",
+      4,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "colon",
+      4,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "arrow",
+      0,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "arrow",
+      0,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "arrow",
+      4,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "arrow",
+      4,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "gap",
+      0,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "gap",
+      0,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "gap",
+      4,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      31,
+      "gap",
+      4,
+      "split",
+      1.3642420526593924e-12
+    ]
+  ],
+  "dtype": "float64",
+  "ended_utc": "2026-12-26T22:49:53+00:00",
+  "experiment": "LRC-07b",
+  "geometry": 3.3306690738754696e-16,
+  "groups": 32,
+  "inputs_sha256": "7c0182174d829facf1055af5a12a5b542cac84422d3ce7b46cdc35b6798034c0",
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "packages": {
+    "numpy": "2.2.3",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0"
+  },
+  "panel_sha256": "e3bbc6d87eeab0fcf422a80f3e4a9d9534bbd40d1fd3678702c4135b6f7c1750",
+  "parent": "6a4d38eed519a7ad4505d7da152e8f90f889bd68",
+  "plan_commit": "671bac217f2c70d05d909fd25908799581c458be",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.12.14",
+  "radius": 0.709870274515078,
+  "rotary_frequency": "float32",
+  "roundtrips": 1179648,
+  "rows": {
+    "solo.csv": 256,
+    "support.csv": 49152,
+    "test.csv": 24576
+  },
+  "seed": 207072000,
+  "sha256": {
+    "solo.csv": "4f6aa629bde707b383ecfb2fb789d1fadfa49e93dca53cc3d8a19c2fe45ffa9e",
+    "support.csv": "b9ab7ca724592733184d8923c2fcff490880c974ea90811c975542515a3b8a54",
+    "test.csv": "11561ecc4e81565b902fb75546ef06f2f6b99266d896ed1b98899e63c09d6883"
+  },
+  "source_sha256": "f65fa451a89e572f066ed585214b237e1d79244eda7d7dac4f2092f72a74d3ab",
+  "stage": "pilot",
+  "started_utc": "2026-12-26T22:46:06+00:00",
+  "step": 143000,
+  "styles": [
+    "colon",
+    "arrow",
+    "gap"
+  ],
+  "threads": 8,
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "tree": "84fd8a86994ae8faed5aa259dd6df16d011ba20f",
+  "vector_sha256": "03334bd4555d5e554b55be8e8f1592d31d6af2601857b8a4e352687fad9cb765",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272"
+}
