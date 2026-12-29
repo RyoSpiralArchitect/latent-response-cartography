@@ -38,3 +38,8 @@ jobs:
       - run: python3 -I -S experiments/lrc05/verify.py
       - run: python3 -I -S -m unittest discover -s experiments/lrc05/edges
       - run: python3 -I -S experiments/lrc05/edges/trace_edges.py
+      - run: python3 -I -S -m unittest discover -s experiments/lrc06
+      - run: python3 -I -S -m unittest discover -s experiments/lrc06/rotation
+      - run: python3 -I -S -m unittest discover -s experiments/lrc06/roles
+      - run: python3 -I -S -m unittest discover -s experiments/lrc06/transfer
+      - run: python3 -I -S experiments/lrc06/verify.py

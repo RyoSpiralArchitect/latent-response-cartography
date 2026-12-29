@@ -1,0 +1,43 @@
+{
+  "draws": 20000,
+  "empty": 0,
+  "estimates": {
+    "minus_split": {
+      "ci95": [
+        0.015209125475285171,
+        0.21292775665399238
+      ],
+      "count": 32,
+      "estimate": 0.11510791366906475
+    },
+    "minus_unsigned": {
+      "ci95": [
+        0.09310344827586207,
+        0.27941176470588236
+      ],
+      "count": 52,
+      "estimate": 0.18705035971223022
+    },
+    "success": {
+      "ci95": [
+        0.3925925925925926,
+        0.5423728813559322
+      ],
+      "count": 130,
+      "estimate": 0.4676258992805755
+    }
+  },
+  "gates": {
+    "coverage": true,
+    "flat": true,
+    "no_empty": true,
+    "rate": false,
+    "split": true,
+    "unsigned": true
+  },
+  "groups": 128,
+  "n": 278,
+  "represented": 105,
+  "seed": 206061800,
+  "supported": false
+}

@@ -1,0 +1,12 @@
+{
+  "amplitude_quarter": 0.006077126087120632,
+  "amplitude_small": 0.0007949622476353113,
+  "both": 108,
+  "edges": 267,
+  "neither": 115,
+  "paired": 534,
+  "quarter_only": 22,
+  "same_sign": 495,
+  "scaled_error": 0.0008204545277870068,
+  "small_only": 22
+}

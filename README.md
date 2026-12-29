@@ -125,6 +125,14 @@ The head exchange with the larger effect on the mapping contrast switched from h
 
 In a [post hoc comparison](experiments/lrc05/edges/README.md), an observer with access to both endpoints, two sets of examples and all four assignment and order combinations could infer which set distinguished the edge in both banks on 323/384 edges at one token. After exchanging the entire terminal state at block 3, the count was again 323. The intersection was 307 edges. In every one of those 307, the signed edge contrast reversed in both banks. Swapping the endpoint outputs would itself predict this reversal.
 
+## LRC-06 · Can two nearby inputs reveal a functional direction?
+
+[日本語の報告](experiments/lrc06/README.md) · [First test](experiments/lrc06/result-b.md) · [Oblique estimates](experiments/lrc06/rotation/README.md) · [Token roles](experiments/lrc06/roles/README.md) · [Replacement and new draws](experiments/lrc06/transfer/README.md) · [Replay](experiments/lrc06/replay.md)
+
+Two isolated continuous inputs had to share a top token, with each margin at least 0.10 nats and full-vocabulary JS at most 0.05 nats. The observer averaged signed differences in answer log odds over 16 controlled lists per direction and bank. The initial axis and sign test fell short at 130/278 eligible edges in both banks. On a new panel, changing the example and query tokens while keeping the same points and layout raised joint success from 97/255 to 205/255. The recurring marker and the other background tokens each had a larger mean effect than changing the answers. Their relative order remained uncertain.
+
+In a separate oblique task, changing the inventory increased alignment on the original 96 groups. With fresh directions and the replacement inventory, 455/598 and 453/598 component signs agreed with the target. Mean cosine was 0.491 and 0.543 across all 96 groups, including 19 zeros. The observer used eight pairs of inputs to reconstruct a direction. Its prediction of the other bank's response sign on a ninth probe succeeded on 49/96 groups.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -154,6 +162,11 @@ python3 -I -S -m unittest discover -s experiments/lrc05
 python3 -I -S experiments/lrc05/verify.py
 python3 -I -S -m unittest discover -s experiments/lrc05/edges
 python3 -I -S experiments/lrc05/edges/trace_edges.py
+python3 -I -S -m unittest discover -s experiments/lrc06
+python3 -I -S -m unittest discover -s experiments/lrc06/rotation
+python3 -I -S -m unittest discover -s experiments/lrc06/roles
+python3 -I -S -m unittest discover -s experiments/lrc06/transfer
+python3 -I -S experiments/lrc06/verify.py
 ```
 
 ## Run the model
