@@ -1,0 +1,47 @@
+{
+  "draws": 20000,
+  "family_size": 24,
+  "gates": {
+    "advantage": {
+      "negative": false,
+      "positive": true,
+      "small": false
+    },
+    "distance_inner": {
+      "negative": false,
+      "positive": true,
+      "small": false
+    },
+    "distance_outer": {
+      "negative": false,
+      "positive": true,
+      "small": false
+    },
+    "interaction": {
+      "negative": false,
+      "positive": true,
+      "small": false
+    },
+    "midpoint_far": {
+      "negative": false,
+      "positive": true,
+      "small": false
+    },
+    "midpoint_near": {
+      "negative": false,
+      "positive": false,
+      "small": true
+    }
+  },
+  "groups": 96,
+  "larger": "distance",
+  "max_multiplier": 2.8794834180218323,
+  "overlap_07d": {
+    "max_abs_JS": 0.0,
+    "max_abs_L": 0.0,
+    "pairs": 24576
+  },
+  "predictions_sha256": "3f7529e3481df9a9a3ab00b7b45ad613997aa1b771abe9fac75e4c81ee28c5fe",
+  "seed": 208080000,
+  "small": 0.02
+}
