@@ -133,6 +133,14 @@ Two isolated continuous inputs had to share a top token, with each margin at lea
 
 In a separate oblique task, changing the inventory increased alignment on the original 96 groups. With fresh directions and the replacement inventory, 455/598 and 453/598 component signs agreed with the target. Mean cosine was 0.491 and 0.543 across all 96 groups, including 19 zeros. The observer used eight pairs of inputs to reconstruct a direction. Its prediction of the other bank's response sign on a ninth probe succeeded on 49/96 groups.
 
+## LRC-07 · Can a measured direction be used?
+
+[日本語の報告](experiments/lrc07/README.md) · [Continuous inputs](experiments/lrc07/result-a.md) · [Literal queries](experiments/lrc07/words/README.md) · [New keys](experiments/lrc07/projection/README.md) · [Original estimates](experiments/lrc07/reuse/README.md) · [Replay](experiments/lrc07/replay.md)
+
+The first continuous two-query test fell short in all four settings. In a separate token dictionary task, the observer recovered the pair and orientation on 82/96 groups using small input contrasts. Applying the selected tokens in new lists gave 2,609/3,072 correct vocabulary leaders. Direct calibration with the actual tokens did better at 2,859. Replacing the query keys with words absent from the examples reduced the first figure to 1,501. A nearest-neighbour comparison gave 1,576.
+
+The final test used the original 96 estimates from the new LRC-06e panel unchanged, including 19 zeros. Expanding the queries along those directions on short lists gave 2,122/3,072 correct binary choices and 2,014 correct vocabulary leaders. A 90° turn gave 1,542 and 1,441. Across the 52 groups where every eligible pair used in estimation had identical binary and top choices, both new queries led the vocabulary correctly on 8/832 pairs at the small separation, 410 after expansion and 96 after a turn. This breakdown is exploratory. The examples still use continuous inputs and the same underlying directions. The short-list attempt to express those directions with literal query words fell short.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -167,6 +175,11 @@ python3 -I -S -m unittest discover -s experiments/lrc06/rotation
 python3 -I -S -m unittest discover -s experiments/lrc06/roles
 python3 -I -S -m unittest discover -s experiments/lrc06/transfer
 python3 -I -S experiments/lrc06/verify.py
+python3 -I -S -m unittest discover -s experiments/lrc07
+python3 -I -S -m unittest discover -s experiments/lrc07/words
+python3 -I -S -m unittest discover -s experiments/lrc07/projection
+python3 -I -S -m unittest discover -s experiments/lrc07/reuse
+python3 -I -S experiments/lrc07/verify.py
 ```
 
 ## Run the model

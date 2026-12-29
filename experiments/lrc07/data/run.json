@@ -1,0 +1,101 @@
+{
+  "attention_softmax": "float32",
+  "commit": "6c59029dcea58fb0e54dc4cd6e1f0e3af649f948",
+  "device": "cpu",
+  "direct": [
+    [
+      0,
+      0,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      0,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      3,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      3,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      0,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      0,
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      3,
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      3,
+      "split",
+      1.3642420526593924e-12
+    ]
+  ],
+  "dtype": "float64",
+  "ended_utc": "2026-12-26T22:35:43+00:00",
+  "estimates_sha256": {
+    "L": "bd4926e6807c3b8338670d750bba7d2f97aaaa22fbfaeaafaa67c289dfd7a26b",
+    "U": "69d531d965bef11278da43b86a3fcd1b15fac9d3dede06acac0f8cf77fbe83c7"
+  },
+  "experiment": "LRC-07a",
+  "geometry": 8.881784197001252e-16,
+  "inputs_sha256": "8b46d17c1a2e48cc9c262b53367857239ed76bd2593eee9a93daecdbe2e04d82",
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "marker": "L",
+  "packages": {
+    "numpy": "2.2.3",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0"
+  },
+  "panel_sha256": "3dcef6ad059dbdd5d3f35eca5379ef7cbce6b482daaad2744f74b8f38145123b",
+  "parent": "ca27470d4967926f3f5faa42cf65af26b827eb50",
+  "plan_commit": "08f26f52332f4fddd544a374f6b86636d5513eef",
+  "planes": 96,
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "prompts": 82944,
+  "python": "3.12.14",
+  "radius": 0.709870274515078,
+  "rotary_frequency": "float32",
+  "rows": {
+    "actions.csv": 9984,
+    "labels.csv": 3072,
+    "output.csv": 43008
+  },
+  "seed": 207070000,
+  "sha256": {
+    "actions.csv": "ac09f7e56cbf2ab272946974df193e4e69b57c505124c45c296398380eafb0cd",
+    "labels.csv": "b72e1506e9f3f31316ef57831f54e6f9cff0c1ae131d62929bab8fb706a18dea",
+    "output.csv": "b0a8ef02d7b125eacb6e47c65d5f90232fe60daff056781a2f4e9f08462f4b00"
+  },
+  "source_sha256": "f65fa451a89e572f066ed585214b237e1d79244eda7d7dac4f2092f72a74d3ab",
+  "started_utc": "2026-12-26T22:31:19+00:00",
+  "step": 143000,
+  "threads": 8,
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "tree": "45437303e6ff5a982d7757c1c48b7b5dc61b8f1d",
+  "vector_sha256": "4ec4b9706dd45628222157bdc59163218ce8c964a22e648a17d2229baa714efb",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272"
+}

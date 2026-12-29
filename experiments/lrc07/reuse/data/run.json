@@ -1,0 +1,163 @@
+{
+  "attention_softmax": "float32",
+  "chosen_sha256": "327327b2b8d1086844af8414bd1c92c966a1cab26ade468af4d769227d37c899",
+  "commit": "995402542c0c6e7b237b94c952c715f05372b964",
+  "device": "cpu",
+  "direct": [
+    [
+      0,
+      0,
+      "short",
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      0,
+      "short",
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      0,
+      "padded",
+      "map",
+      1.5916157281026244e-12
+    ],
+    [
+      0,
+      0,
+      "padded",
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      3,
+      "short",
+      "map",
+      1.5916157281026244e-12
+    ],
+    [
+      0,
+      3,
+      "short",
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      0,
+      3,
+      "padded",
+      "map",
+      1.5916157281026244e-12
+    ],
+    [
+      0,
+      3,
+      "padded",
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      0,
+      "short",
+      "map",
+      1.5916157281026244e-12
+    ],
+    [
+      95,
+      0,
+      "short",
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      0,
+      "padded",
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      0,
+      "padded",
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      3,
+      "short",
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      3,
+      "short",
+      "split",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      3,
+      "padded",
+      "map",
+      1.3642420526593924e-12
+    ],
+    [
+      95,
+      3,
+      "padded",
+      "split",
+      1.3642420526593924e-12
+    ]
+  ],
+  "dtype": "float64",
+  "ended_utc": "2026-12-26T23:20:23+00:00",
+  "estimates_sha256": "36339888619dbca6896736b50522f3edcf2a3d86eec2881c0a5609679a4e42c5",
+  "experiment": "LRC-07d",
+  "geometry": 9.992007221626409e-16,
+  "groups": 96,
+  "inputs_sha256": "4c5078d882b0c8b54af0ea714eb68459014347a6bb778318ac805a79e9a5dd34",
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "packages": {
+    "numpy": "2.2.3",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0"
+  },
+  "parent": "1355fac740e5209692bbe1b6649fbed830a77774",
+  "plan_commit": "1edbc83f840e3f3a1737663903c9f88b16360b00",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "pool_sha256": "db7ffdc6c0dcf31eae185050897226580958aac18d6e363b9e4765cd745b9bc5",
+  "prepared_sha256": "8d6e641ef7adc1de247a905f37a0733a3043952b0a829111690db470bba6f355",
+  "prompts": 221184,
+  "python": "3.12.14",
+  "radius": 0.709870274515078,
+  "rotary_frequency": "float32",
+  "rows": {
+    "labels.csv": 6144,
+    "output.csv": 110592
+  },
+  "seed": 207075000,
+  "sha256": {
+    "labels.csv": "84b39d6f5de05f20f3daa720c548eb73e400d7e4680390c41360de8db00e72cd",
+    "output.csv": "106f51a4e361b8a0728975d8cf8cdb72eaf23802ad11a942e840939a30bff223"
+  },
+  "source_sha256": "f65fa451a89e572f066ed585214b237e1d79244eda7d7dac4f2092f72a74d3ab",
+  "source_vectors": "0f597365b93dd155ce90c74b8795fbbcdeba7996fe5f126f8fffa66374634f02",
+  "started_utc": "2026-12-26T23:12:01+00:00",
+  "step": 143000,
+  "threads": 8,
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "tree": "77ef612627f12ff4f7f218c0b9155b07b9715691",
+  "truth_sha256": "cb4abde0bff38f096cf4bf93cd63cacad5ca5bfcbca3da6eec79129e9ac8c720",
+  "vector_sha256": "a5160e9733828c4b4b912338a857a853dfe2c2b2c45b741d079d143e6a8e71c0",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272"
+}

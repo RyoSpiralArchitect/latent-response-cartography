@@ -1,0 +1,206 @@
+{
+  "L": {
+    "native": {
+      "draws": 20000,
+      "empty": 0,
+      "estimates": {
+        "binary": {
+          "ci95": [
+            0.5032552083333334,
+            0.51171875
+          ],
+          "count": 1559,
+          "estimate": 0.5074869791666666
+        },
+        "binary_turn": {
+          "ci95": [
+            0.0006510416666666666,
+            0.01171875
+          ],
+          "count": 19,
+          "estimate": 0.006184895833333333
+        }
+      },
+      "gates": {
+        "binary": true,
+        "binary_turn": true
+      },
+      "groups": 96,
+      "n": 3072,
+      "seed": 207071000,
+      "supported": true
+    },
+    "paired": {
+      "draws": 20000,
+      "empty": 0,
+      "estimates": {
+        "decoded": {
+          "ci95": [
+            0.4205729166666667,
+            0.501953125
+          ],
+          "count": 711,
+          "estimate": 0.462890625
+        },
+        "decoded_inconsistent": {
+          "ci95": [
+            0.020182291666666668,
+            0.060546875
+          ],
+          "count": 61,
+          "estimate": 0.039713541666666664
+        },
+        "decoded_next": {
+          "ci95": [
+            -0.020182291666666668,
+            0.09440104166666667
+          ],
+          "count": 58,
+          "estimate": 0.037760416666666664
+        },
+        "decoded_split_read": {
+          "ci95": [
+            0.018229166666666668,
+            0.059244791666666664
+          ],
+          "count": 59,
+          "estimate": 0.038411458333333336
+        },
+        "decoded_turn": {
+          "ci95": [
+            0.014322916666666666,
+            0.055338541666666664
+          ],
+          "count": 53,
+          "estimate": 0.034505208333333336
+        }
+      },
+      "gates": {
+        "decoded": false,
+        "decoded_inconsistent": true,
+        "decoded_next": false,
+        "decoded_split_read": true,
+        "decoded_turn": true
+      },
+      "groups": 96,
+      "n": 1536,
+      "seed": 207071000,
+      "supported": false
+    }
+  },
+  "U": {
+    "native": {
+      "draws": 20000,
+      "empty": 0,
+      "estimates": {
+        "binary": {
+          "ci95": [
+            0.505859375,
+            0.5152994791666666
+          ],
+          "count": 1568,
+          "estimate": 0.5104166666666666
+        },
+        "binary_turn": {
+          "ci95": [
+            0.0035807291666666665,
+            0.014973958333333334
+          ],
+          "count": 28,
+          "estimate": 0.009114583333333334
+        }
+      },
+      "gates": {
+        "binary": true,
+        "binary_turn": true
+      },
+      "groups": 96,
+      "n": 3072,
+      "seed": 207071000,
+      "supported": true
+    },
+    "paired": {
+      "draws": 20000,
+      "empty": 0,
+      "estimates": {
+        "decoded": {
+          "ci95": [
+            0.451171875,
+            0.5384114583333334
+          ],
+          "count": 763,
+          "estimate": 0.4967447916666667
+        },
+        "decoded_inconsistent": {
+          "ci95": [
+            0.048828125,
+            0.091796875
+          ],
+          "count": 108,
+          "estimate": 0.0703125
+        },
+        "decoded_next": {
+          "ci95": [
+            0.018880208333333332,
+            0.13802083333333334
+          ],
+          "count": 122,
+          "estimate": 0.07942708333333333
+        },
+        "decoded_split_read": {
+          "ci95": [
+            0.035807291666666664,
+            0.08723958333333333
+          ],
+          "count": 93,
+          "estimate": 0.060546875
+        },
+        "decoded_turn": {
+          "ci95": [
+            0.057291666666666664,
+            0.095703125
+          ],
+          "count": 117,
+          "estimate": 0.076171875
+        }
+      },
+      "gates": {
+        "decoded": false,
+        "decoded_inconsistent": true,
+        "decoded_next": true,
+        "decoded_split_read": true,
+        "decoded_turn": true
+      },
+      "groups": 96,
+      "n": 1536,
+      "seed": 207071000,
+      "supported": false
+    }
+  },
+  "change": {
+    "draws": 20000,
+    "empty": 0,
+    "estimates": {
+      "binary": {
+        "ci95": [
+          -0.001953125,
+          0.0078125
+        ],
+        "count": 9,
+        "estimate": 0.0029296875
+      },
+      "decoded": {
+        "ci95": [
+          0.016276041666666668,
+          0.051432291666666664
+        ],
+        "count": 104,
+        "estimate": 0.033854166666666664
+      }
+    },
+    "groups": 96,
+    "n": 3072,
+    "seed": 207071000
+  },
+  "predictions_sha256": "e6054e5c0a1821bb9662086fbac408b73f5f50b8445f78671bc850853d1014b5"
+}

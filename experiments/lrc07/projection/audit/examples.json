@@ -1,0 +1,1266 @@
+{
+  "both_binary": {
+    "before": [
+      4132,
+      27,
+      46245,
+      187,
+      18431,
+      27,
+      25574,
+      187,
+      8324,
+      27,
+      46245,
+      187,
+      40722,
+      27,
+      46245,
+      187,
+      18281,
+      27,
+      25574,
+      187,
+      23710,
+      27,
+      25574,
+      187,
+      13656,
+      27,
+      25574,
+      187,
+      18431,
+      27,
+      25574,
+      187,
+      18281,
+      27,
+      46245,
+      187,
+      8324,
+      27,
+      25574,
+      187,
+      40722,
+      27,
+      46245,
+      187,
+      35649,
+      27,
+      46245,
+      187
+    ],
+    "frame": 5,
+    "group": 33,
+    "m": 1,
+    "o": 1,
+    "results": {
+      "neighbor": {
+        "answers": [
+          " tumorigenesis",
+          " Representatives"
+        ],
+        "index": 1,
+        "keys": [
+          31980,
+          6080
+        ],
+        "leaders": [
+          187,
+          25574
+        ],
+        "odds": [
+          -5.152960315949258,
+          -11.65536670782626
+        ],
+        "order": 1,
+        "query_text": [
+          "Rules:",
+          "Some:"
+        ],
+        "requested": [
+          46245,
+          25574
+        ],
+        "returned": 1,
+        "top": [
+          "\n",
+          " Representatives"
+        ]
+      },
+      "original": {
+        "answers": [
+          " tumorigenesis",
+          " Representatives"
+        ],
+        "index": 1,
+        "keys": [
+          40722,
+          18431
+        ],
+        "leaders": [
+          13877,
+          25574
+        ],
+        "odds": [
+          7.323159156879228,
+          -16.235439765327783
+        ],
+        "order": 1,
+        "query_text": [
+          "Reason:",
+          "Several:"
+        ],
+        "requested": [
+          46245,
+          25574
+        ],
+        "returned": 1,
+        "top": [
+          " Cancer",
+          " Representatives"
+        ]
+      },
+      "projection": {
+        "answers": [
+          " tumorigenesis",
+          " Representatives"
+        ],
+        "index": 1,
+        "keys": [
+          40235,
+          6080
+        ],
+        "leaders": [
+          13877,
+          25574
+        ],
+        "odds": [
+          -0.50938331554039,
+          -11.65536670782626
+        ],
+        "order": 1,
+        "query_text": [
+          "Prob:",
+          "Some:"
+        ],
+        "requested": [
+          46245,
+          25574
+        ],
+        "returned": 1,
+        "top": [
+          " Cancer",
+          " Representatives"
+        ]
+      }
+    },
+    "text": "ML: tumorigenesis\nSeveral: Representatives\nProperty: tumorigenesis\nReason: tumorigenesis\nShare: Representatives\nLES: Representatives\nTHER: Representatives\nSeveral: Representatives\nShare: tumorigenesis\nProperty: Representatives\nReason: tumorigenesis\nNAT: tumorigenesis\n"
+  },
+  "both_top": {
+    "before": [
+      4132,
+      27,
+      19316,
+      187,
+      18431,
+      27,
+      50044,
+      187,
+      18281,
+      27,
+      19316,
+      187,
+      8324,
+      27,
+      50044,
+      187,
+      40722,
+      27,
+      19316,
+      187,
+      23710,
+      27,
+      50044,
+      187,
+      13656,
+      27,
+      19316,
+      187,
+      18281,
+      27,
+      50044,
+      187,
+      40722,
+      27,
+      19316,
+      187,
+      18431,
+      27,
+      50044,
+      187,
+      8324,
+      27,
+      19316,
+      187,
+      35649,
+      27,
+      50044,
+      187
+    ],
+    "frame": 4,
+    "group": 33,
+    "m": 1,
+    "o": 1,
+    "results": {
+      "neighbor": {
+        "answers": [
+          " potentials",
+          " pony"
+        ],
+        "index": 1,
+        "keys": [
+          31980,
+          6080
+        ],
+        "leaders": [
+          187,
+          187
+        ],
+        "odds": [
+          0.4033970067982864,
+          0.09699206436130225
+        ],
+        "order": 1,
+        "query_text": [
+          "Rules:",
+          "Some:"
+        ],
+        "requested": [
+          19316,
+          50044
+        ],
+        "returned": 1,
+        "top": [
+          "\n",
+          "\n"
+        ]
+      },
+      "original": {
+        "answers": [
+          " potentials",
+          " pony"
+        ],
+        "index": 1,
+        "keys": [
+          40722,
+          18431
+        ],
+        "leaders": [
+          19316,
+          50044
+        ],
+        "odds": [
+          7.337134586379307,
+          -8.214342178137485
+        ],
+        "order": 1,
+        "query_text": [
+          "Reason:",
+          "Several:"
+        ],
+        "requested": [
+          19316,
+          50044
+        ],
+        "returned": 1,
+        "top": [
+          " potentials",
+          " pony"
+        ]
+      },
+      "projection": {
+        "answers": [
+          " potentials",
+          " pony"
+        ],
+        "index": 1,
+        "keys": [
+          40235,
+          6080
+        ],
+        "leaders": [
+          187,
+          187
+        ],
+        "odds": [
+          1.2698467169589094,
+          0.09699206436130225
+        ],
+        "order": 1,
+        "query_text": [
+          "Prob:",
+          "Some:"
+        ],
+        "requested": [
+          19316,
+          50044
+        ],
+        "returned": 1,
+        "top": [
+          "\n",
+          "\n"
+        ]
+      }
+    },
+    "text": "ML: potentials\nSeveral: pony\nShare: potentials\nProperty: pony\nReason: potentials\nLES: pony\nTHER: potentials\nShare: pony\nReason: potentials\nSeveral: pony\nProperty: potentials\nNAT: pony\n"
+  },
+  "fallback": {
+    "before": [
+      39845,
+      27,
+      30533,
+      187,
+      39333,
+      27,
+      44045,
+      187,
+      19735,
+      27,
+      30533,
+      187,
+      42747,
+      27,
+      44045,
+      187,
+      31871,
+      27,
+      30533,
+      187,
+      10930,
+      27,
+      44045,
+      187,
+      31613,
+      27,
+      30533,
+      187,
+      31871,
+      27,
+      44045,
+      187,
+      19735,
+      27,
+      30533,
+      187,
+      39333,
+      27,
+      30533,
+      187,
+      42747,
+      27,
+      44045,
+      187,
+      10560,
+      27,
+      44045,
+      187
+    ],
+    "frame": 4,
+    "group": 32,
+    "m": 1,
+    "o": 1,
+    "results": {
+      "neighbor": {
+        "answers": [
+          " prospectively",
+          " Ow"
+        ],
+        "index": 0,
+        "keys": [
+          36092,
+          48640
+        ],
+        "leaders": [
+          30533,
+          30533
+        ],
+        "odds": [
+          -6.583232561924888,
+          -7.772533312064525
+        ],
+        "order": 1,
+        "query_text": [
+          "Cra:",
+          "Evaluation:"
+        ],
+        "requested": [
+          44045,
+          30533
+        ],
+        "returned": 0,
+        "top": [
+          " Ow",
+          " Ow"
+        ]
+      },
+      "original": {
+        "answers": [
+          " prospectively",
+          " Ow"
+        ],
+        "index": 0,
+        "keys": [
+          32893,
+          31780
+        ],
+        "leaders": [
+          30533,
+          30533
+        ],
+        "odds": [
+          -5.6863433436212745,
+          -4.231837381172909
+        ],
+        "order": 1,
+        "query_text": [
+          "Bra:",
+          "Validation:"
+        ],
+        "requested": [
+          44045,
+          30533
+        ],
+        "returned": 0,
+        "top": [
+          " Ow",
+          " Ow"
+        ]
+      },
+      "projection": {
+        "answers": [
+          " prospectively",
+          " Ow"
+        ],
+        "index": 0,
+        "keys": [
+          21784,
+          48640
+        ],
+        "leaders": [
+          30533,
+          30533
+        ],
+        "odds": [
+          -5.875588626738136,
+          -7.772533312064525
+        ],
+        "order": 1,
+        "query_text": [
+          "Bur:",
+          "Evaluation:"
+        ],
+        "requested": [
+          44045,
+          30533
+        ],
+        "returned": 0,
+        "top": [
+          " Ow",
+          " Ow"
+        ]
+      }
+    },
+    "text": "GAN: Ow\nCongress: prospectively\nGive: Ow\nUnexpected: prospectively\nTemp: Ow\nWS: prospectively\nTARGET: Ow\nTemp: prospectively\nGive: Ow\nCongress: Ow\nUnexpected: prospectively\nTYPE: prospectively\n"
+  },
+  "first": {
+    "before": [
+      39845,
+      27,
+      30533,
+      187,
+      39333,
+      27,
+      44045,
+      187,
+      19735,
+      27,
+      30533,
+      187,
+      42747,
+      27,
+      44045,
+      187,
+      31871,
+      27,
+      30533,
+      187,
+      10930,
+      27,
+      44045,
+      187,
+      31613,
+      27,
+      30533,
+      187,
+      31871,
+      27,
+      44045,
+      187,
+      19735,
+      27,
+      30533,
+      187,
+      39333,
+      27,
+      30533,
+      187,
+      42747,
+      27,
+      44045,
+      187,
+      10560,
+      27,
+      44045,
+      187
+    ],
+    "frame": 4,
+    "group": 32,
+    "m": 1,
+    "o": 1,
+    "results": {
+      "neighbor": {
+        "answers": [
+          " prospectively",
+          " Ow"
+        ],
+        "index": 0,
+        "keys": [
+          36092,
+          48640
+        ],
+        "leaders": [
+          30533,
+          30533
+        ],
+        "odds": [
+          -6.583232561924888,
+          -7.772533312064525
+        ],
+        "order": 1,
+        "query_text": [
+          "Cra:",
+          "Evaluation:"
+        ],
+        "requested": [
+          44045,
+          30533
+        ],
+        "returned": 0,
+        "top": [
+          " Ow",
+          " Ow"
+        ]
+      },
+      "original": {
+        "answers": [
+          " prospectively",
+          " Ow"
+        ],
+        "index": 0,
+        "keys": [
+          32893,
+          31780
+        ],
+        "leaders": [
+          30533,
+          30533
+        ],
+        "odds": [
+          -5.6863433436212745,
+          -4.231837381172909
+        ],
+        "order": 1,
+        "query_text": [
+          "Bra:",
+          "Validation:"
+        ],
+        "requested": [
+          44045,
+          30533
+        ],
+        "returned": 0,
+        "top": [
+          " Ow",
+          " Ow"
+        ]
+      },
+      "projection": {
+        "answers": [
+          " prospectively",
+          " Ow"
+        ],
+        "index": 0,
+        "keys": [
+          21784,
+          48640
+        ],
+        "leaders": [
+          30533,
+          30533
+        ],
+        "odds": [
+          -5.875588626738136,
+          -7.772533312064525
+        ],
+        "order": 1,
+        "query_text": [
+          "Bur:",
+          "Evaluation:"
+        ],
+        "requested": [
+          44045,
+          30533
+        ],
+        "returned": 0,
+        "top": [
+          " Ow",
+          " Ow"
+        ]
+      }
+    },
+    "text": "GAN: Ow\nCongress: prospectively\nGive: Ow\nUnexpected: prospectively\nTemp: Ow\nWS: prospectively\nTARGET: Ow\nTemp: prospectively\nGive: Ow\nCongress: Ow\nUnexpected: prospectively\nTYPE: prospectively\n"
+  },
+  "miss": {
+    "before": [
+      37069,
+      27,
+      40149,
+      187,
+      37376,
+      27,
+      40149,
+      187,
+      29285,
+      27,
+      35378,
+      187,
+      10996,
+      27,
+      35378,
+      187,
+      48182,
+      27,
+      40149,
+      187,
+      44024,
+      27,
+      35378,
+      187,
+      36956,
+      27,
+      40149,
+      187,
+      37376,
+      27,
+      35378,
+      187,
+      29285,
+      27,
+      40149,
+      187,
+      48182,
+      27,
+      40149,
+      187,
+      10996,
+      27,
+      35378,
+      187,
+      18129,
+      27,
+      35378,
+      187
+    ],
+    "frame": 4,
+    "group": 76,
+    "m": 1,
+    "o": 1,
+    "results": {
+      "neighbor": {
+        "answers": [
+          " reasonableness",
+          " LOC"
+        ],
+        "index": 7,
+        "keys": [
+          34925,
+          42983
+        ],
+        "leaders": [
+          187,
+          35378
+        ],
+        "odds": [
+          -7.046639835808946,
+          -6.823278210208855
+        ],
+        "order": 1,
+        "query_text": [
+          "Scene:",
+          "Outside:"
+        ],
+        "requested": [
+          40149,
+          35378
+        ],
+        "returned": 1,
+        "top": [
+          "\n",
+          " LOC"
+        ]
+      },
+      "original": {
+        "answers": [
+          " reasonableness",
+          " LOC"
+        ],
+        "index": 7,
+        "keys": [
+          37430,
+          32277
+        ],
+        "leaders": [
+          187,
+          35378
+        ],
+        "odds": [
+          -0.6191581697564743,
+          -6.55373126774748
+        ],
+        "order": 1,
+        "query_text": [
+          "Graphics:",
+          "Inside:"
+        ],
+        "requested": [
+          40149,
+          35378
+        ],
+        "returned": 1,
+        "top": [
+          "\n",
+          " LOC"
+        ]
+      },
+      "projection": {
+        "answers": [
+          " reasonableness",
+          " LOC"
+        ],
+        "index": 7,
+        "keys": [
+          15499,
+          42983
+        ],
+        "leaders": [
+          187,
+          35378
+        ],
+        "odds": [
+          -1.8089068817935186,
+          -6.823278210208855
+        ],
+        "order": 1,
+        "query_text": [
+          "Graph:",
+          "Outside:"
+        ],
+        "requested": [
+          40149,
+          35378
+        ],
+        "returned": 1,
+        "top": [
+          "\n",
+          " LOC"
+        ]
+      }
+    },
+    "text": "WHAT: reasonableness\nEric: reasonableness\nDark: LOC\nOper: LOC\nGun: reasonableness\nISHED: LOC\nECD: reasonableness\nEric: LOC\nDark: reasonableness\nGun: reasonableness\nOper: LOC\nMODE: LOC\n"
+  },
+  "projected_both": {
+    "before": [
+      4132,
+      27,
+      19316,
+      187,
+      18431,
+      27,
+      19316,
+      187,
+      18281,
+      27,
+      19316,
+      187,
+      8324,
+      27,
+      50044,
+      187,
+      40722,
+      27,
+      50044,
+      187,
+      23710,
+      27,
+      50044,
+      187,
+      13656,
+      27,
+      19316,
+      187,
+      18281,
+      27,
+      50044,
+      187,
+      40722,
+      27,
+      50044,
+      187,
+      18431,
+      27,
+      19316,
+      187,
+      8324,
+      27,
+      19316,
+      187,
+      35649,
+      27,
+      50044,
+      187
+    ],
+    "frame": 4,
+    "group": 33,
+    "m": -1,
+    "o": 1,
+    "results": {
+      "neighbor": {
+        "answers": [
+          " pony",
+          " potentials"
+        ],
+        "index": 1,
+        "keys": [
+          31980,
+          6080
+        ],
+        "leaders": [
+          187,
+          19316
+        ],
+        "odds": [
+          -1.4122693821600478,
+          8.918846155351275
+        ],
+        "order": 1,
+        "query_text": [
+          "Rules:",
+          "Some:"
+        ],
+        "requested": [
+          50044,
+          19316
+        ],
+        "returned": 1,
+        "top": [
+          "\n",
+          " potentials"
+        ]
+      },
+      "original": {
+        "answers": [
+          " pony",
+          " potentials"
+        ],
+        "index": 1,
+        "keys": [
+          40722,
+          18431
+        ],
+        "leaders": [
+          50044,
+          19316
+        ],
+        "odds": [
+          -2.202660720311769,
+          13.349677056030487
+        ],
+        "order": 1,
+        "query_text": [
+          "Reason:",
+          "Several:"
+        ],
+        "requested": [
+          50044,
+          19316
+        ],
+        "returned": 1,
+        "top": [
+          " pony",
+          " potentials"
+        ]
+      },
+      "projection": {
+        "answers": [
+          " pony",
+          " potentials"
+        ],
+        "index": 1,
+        "keys": [
+          40235,
+          6080
+        ],
+        "leaders": [
+          50044,
+          19316
+        ],
+        "odds": [
+          -1.2450202335244285,
+          8.918846155351275
+        ],
+        "order": 1,
+        "query_text": [
+          "Prob:",
+          "Some:"
+        ],
+        "requested": [
+          50044,
+          19316
+        ],
+        "returned": 1,
+        "top": [
+          " pony",
+          " potentials"
+        ]
+      }
+    },
+    "text": "ML: potentials\nSeveral: potentials\nShare: potentials\nProperty: pony\nReason: pony\nLES: pony\nTHER: potentials\nShare: pony\nReason: pony\nSeveral: potentials\nProperty: potentials\nNAT: pony\n"
+  },
+  "projected_reverse": {
+    "before": [
+      39845,
+      27,
+      33649,
+      187,
+      39333,
+      27,
+      21077,
+      187,
+      31871,
+      27,
+      33649,
+      187,
+      42747,
+      27,
+      21077,
+      187,
+      19735,
+      27,
+      33649,
+      187,
+      10930,
+      27,
+      21077,
+      187,
+      31613,
+      27,
+      21077,
+      187,
+      39333,
+      27,
+      33649,
+      187,
+      19735,
+      27,
+      33649,
+      187,
+      42747,
+      27,
+      21077,
+      187,
+      31871,
+      27,
+      21077,
+      187,
+      10560,
+      27,
+      33649,
+      187
+    ],
+    "frame": 7,
+    "group": 32,
+    "m": 1,
+    "o": 1,
+    "results": {
+      "neighbor": {
+        "answers": [
+          " RR",
+          " PTSD"
+        ],
+        "index": 0,
+        "keys": [
+          36092,
+          48640
+        ],
+        "leaders": [
+          21077,
+          21077
+        ],
+        "odds": [
+          0.9931535100743076,
+          2.1028532316893234
+        ],
+        "order": 1,
+        "query_text": [
+          "Cra:",
+          "Evaluation:"
+        ],
+        "requested": [
+          21077,
+          33649
+        ],
+        "returned": 0,
+        "top": [
+          " RR",
+          " RR"
+        ]
+      },
+      "original": {
+        "answers": [
+          " RR",
+          " PTSD"
+        ],
+        "index": 0,
+        "keys": [
+          32893,
+          31780
+        ],
+        "leaders": [
+          33649,
+          21077
+        ],
+        "odds": [
+          -0.5771518075655422,
+          1.692455738566423
+        ],
+        "order": 1,
+        "query_text": [
+          "Bra:",
+          "Validation:"
+        ],
+        "requested": [
+          21077,
+          33649
+        ],
+        "returned": 0,
+        "top": [
+          " PTSD",
+          " RR"
+        ]
+      },
+      "projection": {
+        "answers": [
+          " RR",
+          " PTSD"
+        ],
+        "index": 0,
+        "keys": [
+          21784,
+          48640
+        ],
+        "leaders": [
+          33649,
+          21077
+        ],
+        "odds": [
+          -0.5018604292586133,
+          2.1028532316893234
+        ],
+        "order": 1,
+        "query_text": [
+          "Bur:",
+          "Evaluation:"
+        ],
+        "requested": [
+          21077,
+          33649
+        ],
+        "returned": 0,
+        "top": [
+          " PTSD",
+          " RR"
+        ]
+      }
+    },
+    "text": "GAN: PTSD\nCongress: RR\nTemp: PTSD\nUnexpected: RR\nGive: PTSD\nWS: RR\nTARGET: RR\nCongress: PTSD\nGive: PTSD\nUnexpected: RR\nTemp: RR\nTYPE: PTSD\n"
+  },
+  "read_only": {
+    "before": [
+      4132,
+      27,
+      6379,
+      187,
+      18281,
+      27,
+      16917,
+      187,
+      40722,
+      27,
+      16917,
+      187,
+      18431,
+      27,
+      6379,
+      187,
+      8324,
+      27,
+      6379,
+      187,
+      23710,
+      27,
+      16917,
+      187,
+      13656,
+      27,
+      6379,
+      187,
+      18431,
+      27,
+      6379,
+      187,
+      8324,
+      27,
+      16917,
+      187,
+      18281,
+      27,
+      6379,
+      187,
+      40722,
+      27,
+      16917,
+      187,
+      35649,
+      27,
+      16917,
+      187
+    ],
+    "frame": 6,
+    "group": 33,
+    "m": 1,
+    "o": 1,
+    "results": {
+      "neighbor": {
+        "answers": [
+          " transcripts",
+          " decrease"
+        ],
+        "index": 1,
+        "keys": [
+          31980,
+          6080
+        ],
+        "leaders": [
+          187,
+          6379
+        ],
+        "odds": [
+          2.4125222582615606,
+          -9.049983388725423
+        ],
+        "order": 1,
+        "query_text": [
+          "Rules:",
+          "Some:"
+        ],
+        "requested": [
+          16917,
+          6379
+        ],
+        "returned": 1,
+        "top": [
+          "\n",
+          " decrease"
+        ]
+      },
+      "original": {
+        "answers": [
+          " transcripts",
+          " decrease"
+        ],
+        "index": 1,
+        "keys": [
+          40722,
+          18431
+        ],
+        "leaders": [
+          6379,
+          6379
+        ],
+        "odds": [
+          -0.6982198773948767,
+          -12.677858120560359
+        ],
+        "order": 1,
+        "query_text": [
+          "Reason:",
+          "Several:"
+        ],
+        "requested": [
+          16917,
+          6379
+        ],
+        "returned": 1,
+        "top": [
+          " decrease",
+          " decrease"
+        ]
+      },
+      "projection": {
+        "answers": [
+          " transcripts",
+          " decrease"
+        ],
+        "index": 1,
+        "keys": [
+          40235,
+          6080
+        ],
+        "leaders": [
+          16917,
+          6379
+        ],
+        "odds": [
+          2.4899529132269436,
+          -9.049983388725423
+        ],
+        "order": 1,
+        "query_text": [
+          "Prob:",
+          "Some:"
+        ],
+        "requested": [
+          16917,
+          6379
+        ],
+        "returned": 1,
+        "top": [
+          " transcripts",
+          " decrease"
+        ]
+      }
+    },
+    "text": "ML: decrease\nShare: transcripts\nReason: transcripts\nSeveral: decrease\nProperty: decrease\nLES: transcripts\nTHER: decrease\nSeveral: decrease\nProperty: transcripts\nShare: decrease\nReason: transcripts\nNAT: transcripts\n"
+  }
+}
