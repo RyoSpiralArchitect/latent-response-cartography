@@ -141,6 +141,14 @@ The first continuous two-query test fell short in all four settings. In a separa
 
 The final test used the original 96 estimates from the new LRC-06e panel unchanged, including 19 zeros. Expanding the queries along those directions on short lists gave 2,122/3,072 correct binary choices and 2,014 correct vocabulary leaders. A 90° turn gave 1,542 and 1,441. Across the 52 groups where every eligible pair used in estimation had identical binary and top choices, both new queries led the vocabulary correctly on 8/832 pairs at the small separation, 410 after expansion and 96 after a turn. This breakdown is exploratory. The examples still use continuous inputs and the same underlying directions. The short-list attempt to express those directions with literal query words fell short.
 
+## LRC-08 · Which mattered more, the distance or the midpoint?
+
+[日本語の報告](experiments/lrc08/README.md) · [Plan](experiments/lrc08/protocol.md) · [Contrasts](experiments/lrc08/data/effects.csv) · [Replay](experiments/lrc08/replay.md)
+
+We varied separation and midpoint independently for the queries from LRC-07d. On the original short lists, widening at a fixed midpoint improved binary accuracy by 16.76 percentage points. Translating the pair toward the origin improved it by 0.23 points at the original separation and by 1.76 points after widening. The interaction was +1.53 points (simultaneous 95% interval +0.55 to +2.51). Both short formats passed the prespecified tests, including comparisons adjusted for a 90° turn. They shared all 96 estimated directions, including 19 zeros. The second format changed the answer tokens and order.
+
+Among the 394 previously tracked pairs where both vocabulary leaders became correct after both changes, 352 also succeeded with widening alone. The remaining 42 needed both changes to succeed among these four settings. On the original lists, shortening both endpoints of the widened pair along their rays to radius R added two correct binary choices. Increasing the angle to the central axis from 35.27° to 45° at that radius added 52 more. This is a result for the specified inputs on one checkpoint.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -180,6 +188,8 @@ python3 -I -S -m unittest discover -s experiments/lrc07/words
 python3 -I -S -m unittest discover -s experiments/lrc07/projection
 python3 -I -S -m unittest discover -s experiments/lrc07/reuse
 python3 -I -S experiments/lrc07/verify.py
+python3 -I -S -m unittest discover -s experiments/lrc08
+python3 -I -S experiments/lrc08/verify.py
 ```
 
 ## Run the model
