@@ -139,6 +139,7 @@ details p{max-width:80ch;margin-top:9px}
     <label id="ns">指定値に最も近い実測点へ<input id="nearest" type="number" min="0" max="65536" step="1" autocomplete="off"></label>
   </div>
   <p id="coords" class="compact"></p>
+  <p id="relation" class="compact"></p>
   <p id="now" class="compact"></p>
   <div class="cards" id="sides" aria-live="polite"></div>
   <div id="window" hidden>
@@ -149,6 +150,7 @@ details p{max-width:80ch;margin-top:9px}
 </article>
 <details>
   <summary>座標と数値の読み方</summary>
+  <p>例示のキーまでの距離は、正側の問いから例示の正側キーまでの長さ。負側同士でも同じ値になる。d は例示の割当軸、e は対応が一貫しない妨害軸。各内積は中心軸に直交する単位方向とこれらの軸の間で取る。split では幾何的に同じ側のキーを見ており、答えの対応は一貫しない。</p>
   <p>横軸は始点から終点までの進み具合。丸印は今選んだ実測点で、線は測った点を順に結んだもの。下の操作では実測点を一つずつ進められる。密な測定点の間隔は一定ではない。R は入力埋め込みの半径の中央値。</p>
   <p>正解と誤答の差は、対応する二つの候補の logit 差。両方の線が0を上回ると両端とも二択正答。この条件は、正解の向きにそろえた二問の半差 g が共通の偏りの絶対値 |b| を超えることと同じ。候補外の語が上にいれば全語彙では首位を取れない。split の正解は途中で対応を崩す前に決めた名目の割当。</p>
   <p>全語彙は出力層の全50,304 ID。JS は二つの全分布の違いを表す。現在位置での二問の比較と、一問ずつ変化区間の直前と直後を比べる値を別々に示す。「候補の優位」は二択の上位候補と最強の候補外トークンとの logit 差。負なら首位は候補外。角度は中心軸から片側まで、φ はそれと直交する部分の向き。表記の前後の空白は省いた。語の表示を用意していないものは ID で示す。</p>
@@ -195,14 +197,21 @@ function traces(r){
 }
 function wins(r){return [scores(r).every(x=>x>0),r[3]===target(0)&&r[4]===target(1)]}
 function geometry(k){
-  if (+record.zero)return "二点とも中心軸上の同一点に固定";
+  if (+record.zero){text("relation","");return "二点とも中心軸上の同一点に固定"}
   const {m0,m1,h0,h1,theta0}=manifest;
   const t=k/T,M=m0+(m1-m0)*t,H=h0+(h1-h0)*t;
   const a=(theta0+(45-theta0)*t)*Math.PI/180;
   const [m,h]=({AB:[m0,H],CD:[m1,H],BD:[M,h1],AC:[M,h0],ray:[m1,H*m1/m0],
     aim:[m1,h1],sham:[m1,h1]})[path()]||[Math.cos(a),Math.sin(a)];
-  const phi=["aim","sham"].includes(path())?"　φ "+val((t-.5)*180,4)+"°":"";
-  return "距離 "+(2*h).toFixed(6)+" R　中点まで "+m.toFixed(6)+" R　角度 "+(Math.atan2(h,m)*180/Math.PI).toFixed(5)+"°"+phi;
+  const phi=["aim","sham"].includes(path())?"　φ "+val((t-.5)*180,5)+"°":"";
+  let [d,e,u,v]=manifest.projections[record.plane];
+  if(path()==="turn"){d=u;e=v}
+  if(path()==="aim")d=Math.sqrt(1-e*e)*Math.sin((t-.5)*Math.PI);
+  if(path()==="sham")d=0;
+  const z=Math.SQRT1_2;
+  const distance=Math.sqrt((m-z)**2+(h-z)**2+Math.SQRT2*h*(1-d));
+  text("relation","例示のキーまで "+distance.toFixed(8)+" R　d との内積 "+val(d,8)+"　e との内積 "+val(e,8));
+  return "二点間 "+(2*h).toFixed(7)+" R　中点まで "+m.toFixed(7)+" R　角度 "+(Math.atan2(h,m)*180/Math.PI).toFixed(7)+"°"+phi;
 }
 function around(left){
   const i=points.findIndex(r=>r[0]===left);

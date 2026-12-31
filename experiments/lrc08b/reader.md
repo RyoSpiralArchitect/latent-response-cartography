@@ -35,3 +35,4 @@ python3 -I experiments/lrc08b/explore.py runs/words.html --tokenizer "$TOKENIZER
 - `data/events.csv` は状態が変化した側ごとに1行。left が変化前の目盛り、次の目盛りが変化後。side の0は正側、1は負側。両側が同じ区間で変わった場合は2行になる。pass と lead はそれぞれ**両問**の二択正答と首位正答。末尾の0と1は変化前と変化後。
 - `data/BD.csv.gz` などは trial と tick で引く。lo_p と lo_n は両側それぞれでの X から Y を引いた logit 差。top_p と top_n は語彙首位。js は同じ目盛りにおける正負二問の全分布の差。
 - `data/close.csv.gz` は各区間を再計算した両側2行。末尾の0と1は区間の左右。gap は首位と次点の差、over は上位の候補から最強の候補外トークンを引いた差。jump_js は同じ問いについての左右の全分布の差。対数の単位は nat。[記述集計の定義](tracing.md)
+- `data/locations.csv` のキーは trial、path、left。目盛りの左右の角度、原点から中点までの長さ、二点の距離、例示のキーへの距離と各軸への射影を小数点以下8桁で表示する。画面では他の実測点でも位置を確かめられる。[座標と補助比較](locations.md)

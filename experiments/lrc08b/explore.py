@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import plan as q
+from locations import axes
 from readings import lines
 from transitions import Pair
 
@@ -89,6 +90,7 @@ def payload(root, tokenizer, only):
         "unknown trial",
     )
     header = dict(
+        projections=axes(),
         names=names(selected, tokenizer),
         labels=selected,
         paths=q.PATHS,
