@@ -1,0 +1,120 @@
+{
+  "cell": 0,
+  "double": {
+    "max_abs": 5.9117155615240335e-12,
+    "same_binary": true,
+    "same_top": true
+  },
+  "double_layers": [
+    {
+      "block_output": 3.9968028886505635e-15,
+      "cast_changes": 2250,
+      "post_softmax": 1.8318679906315083e-15,
+      "pre_softmax": 1.4210854715202004e-14,
+      "probability_changes": 3016
+    },
+    {
+      "block_output": 3.3306690738754696e-15,
+      "cast_changes": 2914,
+      "post_softmax": 2.7200464103316335e-15,
+      "pre_softmax": 4.263256414560601e-14,
+      "probability_changes": 3114
+    },
+    {
+      "block_output": 3.552713678800501e-15,
+      "cast_changes": 2952,
+      "post_softmax": 4.468647674116255e-15,
+      "pre_softmax": 5.684341886080802e-14,
+      "probability_changes": 3090
+    },
+    {
+      "block_output": 1.3677947663381929e-12,
+      "cast_changes": 2899,
+      "post_softmax": 1.0159650898344808e-12,
+      "pre_softmax": 3.637978807091713e-11,
+      "probability_changes": 3155
+    },
+    {
+      "block_output": 4.5643488988389436e-12,
+      "cast_changes": 3168,
+      "post_softmax": 8.216427538343396e-12,
+      "pre_softmax": 3.238164936192334e-08,
+      "probability_changes": 3145
+    },
+    {
+      "block_output": 2.184030734042608e-12,
+      "cast_changes": 3159,
+      "post_softmax": 2.0017321133991572e-12,
+      "pre_softmax": 7.189009920693934e-08,
+      "probability_changes": 2981
+    }
+  ],
+  "first_difference": null,
+  "inputs": 24,
+  "layers": [
+    {
+      "block_output": 8.881784197001252e-16,
+      "cast_changes": 0,
+      "post_softmax": 0.0,
+      "pre_softmax": 1.4210854715202004e-14,
+      "probability_changes": 0
+    },
+    {
+      "block_output": 1.3322676295501878e-15,
+      "cast_changes": 0,
+      "post_softmax": 0.0,
+      "pre_softmax": 2.4868995751603507e-14,
+      "probability_changes": 0
+    },
+    {
+      "block_output": 1.4432899320127035e-15,
+      "cast_changes": 0,
+      "post_softmax": 0.0,
+      "pre_softmax": 8.526512829121202e-14,
+      "probability_changes": 0
+    },
+    {
+      "block_output": 1.9984014443252818e-15,
+      "cast_changes": 0,
+      "post_softmax": 0.0,
+      "pre_softmax": 1.8189894035458565e-11,
+      "probability_changes": 0
+    },
+    {
+      "block_output": 6.217248937900877e-15,
+      "cast_changes": 0,
+      "post_softmax": 0.0,
+      "pre_softmax": 4.3655745685100555e-11,
+      "probability_changes": 0
+    },
+    {
+      "block_output": 5.329070518200751e-15,
+      "cast_changes": 0,
+      "post_softmax": 0.0,
+      "pre_softmax": 1.1641532182693481e-10,
+      "probability_changes": 0
+    }
+  ],
+  "left": 675,
+  "legacy": {
+    "max_abs": 1.3642420526593924e-12,
+    "same_binary": true,
+    "same_top": true
+  },
+  "path": "CD",
+  "precision_shift": {
+    "cache": {
+      "max_abs": 0.0006728370858581911,
+      "same_binary": true,
+      "same_top": false
+    },
+    "full": {
+      "max_abs": 0.0006728370894961699,
+      "same_binary": true,
+      "same_top": false
+    }
+  },
+  "probe_error": 0.0,
+  "swaps": null,
+  "trial": 9744
+}
