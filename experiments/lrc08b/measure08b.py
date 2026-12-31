@@ -138,7 +138,7 @@ class Prefix:
         return maxerr
 
 
-def acquire(ctx, labels, paths, quota):
+def acquire(ctx, labels, paths, quota, cap=q.MAX_ADD):
     records = {(j, p): {} for j in range(len(labels)) for p in paths}
 
     def take(keys):
@@ -159,7 +159,7 @@ def acquire(ctx, labels, paths, quota):
         if not todo:
             break
         quota["refinements"] += len(todo)
-        require(quota["refinements"] <= q.MAX_ADD, "refinement budget")
+        require(quota["refinements"] <= cap, "refinement budget")
         take(todo)
         edges = {key: tr.descend(records[key], e) for key, e in edges.items()}
     found = []
@@ -206,8 +206,8 @@ def previous(lab, path, observations):
         yield observations[tick].compare(tr.Pair(*book[idx][pos + "_" + method]))
 
 
-def collect(ctx, labels, paths, quota, writers, direct):
-    records, found = acquire(ctx, labels, paths, quota)
+def collect(ctx, labels, paths, quota, writers, direct, cap):
+    records, found = acquire(ctx, labels, paths, quota, cap)
     direct.extend(check_direct(ctx, labels, paths, records, found))
     for batch in itertools.batched(found, CAP // 2):
         err = ctx.brackets(batch, labels, records, writers["close.csv"].writerow)
@@ -244,9 +244,14 @@ def counts(plan, quota, direct):
         == plan["base_pairs"] + plan["dense_extra_pairs"] + quota["refinements"],
         "pair count",
     )
-    total = quota["pairs"] * 2 + quota["brackets"] * 4 + fixed + extra
+    total = quota["pairs"] * 2 + quota["brackets"] * 4 + 2 * (fixed + extra)
     require(total <= q.MAX_Q, "input budget")
-    return dict(**quota, direct_prompts=fixed + extra, total_prompts=total)
+    return dict(
+        **quota,
+        direct_prompts=fixed + extra,
+        reference_cache_prompts=fixed + extra,
+        total_prompts=total,
+    )
 
 
 @t.inference_mode()
@@ -265,6 +270,14 @@ def run(weights, tokenizer, out):
     )
     require(meta["radius"] == config["radius"], "radius")
     direct = []
+    # Charge both the dense pass and its separately batched cached reference.
+    cap = min(
+        q.MAX_ADD,
+        (q.MAX_Q - 4 * q.MAX_EDGES - 2 * 12240) // 2
+        - info["base_pairs"]
+        - info["dense_extra_pairs"],
+    )
+    require(cap > 0, "budget reservation")
     quota = Counter(
         refinements=0, brackets=0, max_bracket_dL=0.0, max_abs_L=0.0, max_abs_JS=0.0
     )
@@ -294,7 +307,7 @@ def run(weights, tokenizer, out):
                     path for path in q.PATHS if (path == "split") == (arm == "split")
                 ]
                 ctx = Prefix(model, tables[key], planes[i], arm)
-                collect(ctx, items[key], subset, quota, writers, direct)
+                collect(ctx, items[key], subset, quota, writers, direct, cap)
             if k % 10 == 0 or k == 1:
                 for fp in streams.values():
                     fp.flush()
