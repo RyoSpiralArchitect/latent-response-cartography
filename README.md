@@ -157,6 +157,8 @@ We traced 3,840 query pairs on ten paths. On the original short lists, the vocab
 
 [LRC-08B stopped](experiments/lrc08b/stopped/README.md) when shared-prefix and full calculations exceeded the tolerance. We sealed the partial responses, [isolated the discrepancy in one frame](experiments/lrc08b/numerics/README.md) and ran LRC-08C from the start with double-precision attention softmax. We found 22,453 intervals with a change. The two surrounding leaders also matched in the earlier precision with full computation for 5,524/19,164 leader changes at the finest width and 17,885/19,154 at 128 times that width. Ten wider intervals had different endpoint choices in the primary calculation. Changes between equal sampled states may have gone undetected.
 
+A [post hoc comparison with the target held fixed](experiments/lrc08c/order/README.md) matched the same twelve demonstrations, including multiplicities, in two orders. Of 1,540 comparisons with a nonzero estimated direction, 941 differed in joint top success at one or more of the 65 common angles. Of 478 with one entry in each order, 435 still had disjoint entry windows with both queries' leaders matching across calculations at both ends of each window at 1/64 of the path.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.

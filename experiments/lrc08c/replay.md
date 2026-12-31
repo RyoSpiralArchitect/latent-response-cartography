@@ -86,6 +86,8 @@ Pythia-70M の step143000。乱数種 208082000。Linux x86-64 CPU、8スレッ�
 
 [本集計の後に調べた内訳](after/README.md)は、選んだ例の二問の首位を一緒に照合した表と、同じ対で回転前後の成否を比べた表。[landmarks.py](landmarks.py) が確定済みの表と原本から作る。検証器はこれらも別に再計算する。
 
+[順序を替えた比較](order/README.md)も事後集計。[order.py](order.py) が確定した各枠の例示を組み直して4トークンずつ照合する。arc の測定表、成否の推移、旧精度の4幅の表から5つの CSV を再計算する。08C の18対比の採否や測定には加えていない。
+
 ## 測定を再現する場合
 
 08C の測定には表の [08C の測定版](https://github.com/RyoSpiralArchitect/latent-response-cartography/commit/d2b4b284509a95ea8f0be4b1f3acd05e7c445c1d)を使う。[依存ロック](../lrc00b/requirements.lock) に合う Python 3.12 と CPU 環境、ハッシュの一致する重みとトークナイザーのファイルを用意し、絶対パスを W と T に指定する。元の測定版の変更のない作業ツリーから、新しい出力先を使う。再測定した場合は別の試行として残す。

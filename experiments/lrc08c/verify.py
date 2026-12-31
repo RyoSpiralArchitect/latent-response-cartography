@@ -18,6 +18,7 @@ import attempts
 import widths
 import prior
 import landmarks
+import order
 import hashlib
 import lookback
 import primary
@@ -429,6 +430,8 @@ def regenerate():
         ev.same(DATA, tmp, widths.FILES)
         landmarks.derive(DATA, tmp / "after")
         ev.same(HERE / "after", tmp / "after", landmarks.FILES)
+        order.derive(DATA, tmp / "order")
+        ev.same(HERE / "order", tmp / "order", order.FILES)
         return verdict, other
 
 

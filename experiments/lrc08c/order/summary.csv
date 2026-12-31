@@ -1,0 +1,7 @@
+style,subset,frames,comparisons,binary_different,binary_positions,binary_end,leader_different,leader_positions,leader_end,both_01,apart,median_gap_degrees
+fresh,active,308,616,415,10593,179,383,9727,175,189,189,9.221907611618493
+fresh,zero,76,152,0,0,0,0,0,0,0,0,
+hold,active,154,308,204,5003,82,191,4680,79,105,105,10.026797161607233
+hold,zero,38,76,0,0,0,0,0,0,0,0,
+short,active,308,616,390,9678,160,367,8983,162,184,184,8.402548893298015
+short,zero,76,152,0,0,0,0,0,0,0,0,
