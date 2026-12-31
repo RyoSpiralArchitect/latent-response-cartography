@@ -3,6 +3,7 @@
 import csv
 import gzip
 import itertools
+import json
 from collections import Counter
 from contextlib import ExitStack
 from plan import (
@@ -66,9 +67,16 @@ def compare_prior(lab, path, obs, count):
 def panel(folder):
     _, items, _, plan = manifest()
     counts = Counter(max_abs_L=0.0, max_abs_JS=0.0)
+    receipt = json.loads((folder / "run.json").read_bytes())
     with ExitStack() as stack:
         inputs = csv.reader(stack.enter_context(lines(folder, "labels.csv")))
         require(tuple(next(inputs)) == Label._fields, "labels header")
+        # 08C repeats the parent points in the parent's original precision.
+        # This stream is only for the replay check, never for the task scores.
+        bridge = None
+        if receipt.get("experiment") == "LRC-08C":
+            bridge = csv.reader(stack.enter_context(lines(folder, "bridge.csv")))
+            require(tuple(next(bridge)) == ("path", *RAW), "bridge header")
         data = {
             path: traces(stack.enter_context(lines(folder, path + ".csv")))
             for path in PATHS
@@ -95,7 +103,21 @@ def panel(folder):
                     counts["pairs"] += len(trace)
                     counts["refinements"] += len(trace) - len(lab.ticks(path))
                     counts["brackets"] += len(brackets[path])
-                    compare_prior(lab, path, trace, counts)
+                    if bridge is not None and lab.style != "hold" and path in LOOKUP:
+                        legacy = {}
+                        for k in (0, LIMIT):
+                            row = next(bridge)
+                            require(
+                                row[:3] == [path, str(n), str(k)], "parent coordinate"
+                            )
+                            a, b, c, d, js = row[3:]
+                            legacy[k] = Pair(
+                                float(a), float(b), int(c), int(d), float(js)
+                            )
+                            legacy[k].valid(lab.X, lab.Y)
+                        compare_prior(lab, path, legacy, counts)
+                    else:
+                        compare_prior(lab, path, trace, counts)
                     observed[path] = trace
                 # These repeats use different paths or cache batches but identical inputs.
                 for names in (("AB", "AC", "arc"), ("CD", "BD", "arc")):
@@ -114,9 +136,7 @@ def panel(folder):
             all(next(z, None) is None for z in [inputs, *data.values()]),
             "additional records",
         )
-    import json
-
-    receipt = json.loads((folder / "run.json").read_bytes())
+        require(bridge is None or next(bridge, None) is None, "trailing parent records")
     require(
         all(v == receipt[k] for k, v in counts.items()),
         "measured row counts or replay maxima",

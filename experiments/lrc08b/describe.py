@@ -289,6 +289,8 @@ def checked_frames(data, iterator=panel):
         "dense budget",
     )
     total = 2 * receipt["pairs"] + 4 * receipt["brackets"] + 2 * (grid + extra)
+    if receipt.get("experiment") == "LRC-08C":
+        total += 86016 + 16 * receipt["brackets"]
     require(total == receipt["total_prompts"] <= q.MAX_Q, "total budget")
 
 
