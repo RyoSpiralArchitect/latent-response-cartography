@@ -1,0 +1,12 @@
+{
+  "decision": {
+    "aim": "positive",
+    "angle": "positive",
+    "use": "positive"
+  },
+  "draws": 20000,
+  "family": 18,
+  "groups": 96,
+  "max_multiplier": 2.786348303894913,
+  "seed": 208082000
+}
