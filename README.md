@@ -159,6 +159,14 @@ We traced 3,840 query pairs on ten paths. On the original short lists, the vocab
 
 A [post hoc comparison with the target held fixed](experiments/lrc08c/order/README.md) matched the same twelve demonstrations, including multiplicities, in two orders. Of 1,540 comparisons with a nonzero estimated direction, 941 differed in joint top success at one or more of the 65 common angles. In 478 comparisons, each order went from failure to joint success and stayed there through the last sampled point. All 478 pairs of entry windows were disjoint. At a coarser width of 1/64 of the path, 435 remained disjoint with both queries' leaders matching across calculations at both ends of each window.
 
+## LRC-09 · Does a map of responses survive a change of keys?
+
+[日本語の報告](experiments/lrc09/README.md) · [Plan](experiments/lrc09/protocol.md) · [Held-out scores](experiments/lrc09/data/confirm/decision.json) · [Pairs](experiments/lrc09/data/confirm/ends.csv) · [Replay and local viewer](experiments/lrc09/replay.md)
+
+We swapped the answers assigned to two keys in twelve demonstrations. For each of 368 query tokens absent from the demonstrations, we measured which side of the panel median its log-odds change fell on after adjustment for proximity to the keys and token-specific tendencies. We selected a map on 192 key pairs, then tested it on 192 new pairs with the same query tokens. A weighted vote of the other 367 tokens in a different context predicted a token's side **60.46%** of the time (99% interval 59.44–61.48%). A proximity rule learned on the first panel reached 59.52% using just the keys and token positions. Removing its fitted contribution left the map at 57.66%. The binary choice changed on 40,691/141,312 swaps for these queries.
+
+Sharing the same most likely continuation in isolation, with similar next-token distributions, added 0.33 percentage points of agreement over matched controls (99% interval −0.51 to +1.17). Among pairs chosen in advance, the 40 near pairs with different continuations agreed 54.83% of the time (53.47–56.20%), and the 40 far pairs with the same continuation agreed 47.25% of the time (45.89–48.61%). Both group means passed the planned thresholds. The latter interval extends to within two points of 50%, where splitting a panel at its median can produce apparent differences. The comparisons concern relative responses in this panel. They do not establish effects for individual pairs, transfer to unseen query tokens or shared meanings.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -203,6 +211,8 @@ python3 -I -S experiments/lrc08/verify.py
 python3 -I -S -m unittest discover -s experiments/lrc08b
 python3 -I -S -m unittest discover -s experiments/lrc08c
 python3 -I -S experiments/lrc08c/verify.py
+python3 -I -S -m unittest discover -s experiments/lrc09
+python3 -I -S experiments/lrc09/verify.py --published
 ```
 
 ## Run the model

@@ -1,0 +1,11 @@
+words of the shape 6652
+outside the LRC-00-B pairs 6419
+key or asked word after examples (07b, 07c): 0 of 6419
+answer (07b, 07c): 177 of 6419
+answer or marker (05, 06d, 06e): 3197 of 6419
+keys 768
+beside 1536
+candidates 4115
+answers 1536
+decoys 612
+sha256 70ec0290787923252f23748897c5411a582123254a0d5df8047a6bedf919e918

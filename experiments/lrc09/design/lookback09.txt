@@ -1,0 +1,60 @@
+list groups 96 asked words 2109 distinct 555
+
+Two different words: same side (%), by input cosine
+  -1.00 to 0.00  pairs  5625  45.1 [44.3, 46.0]
+   0.00 to 0.05  pairs  7679  47.8 [47.3, 48.3]
+   0.05 to 0.10  pairs  5598  50.6 [49.9, 51.3]
+   0.10 to 0.15  pairs  2282  54.0 [52.8, 55.2]
+   0.15 to 0.20  pairs   709  56.1 [54.0, 58.3]
+   0.20 to 1.00  pairs   360  62.6 [59.8, 65.6]
+One word against itself: 71.5 [70.4, 72.7]
+
+How much of the repeating side is closeness to the two keys
+  share 41% [37, 45]
+  a match in rank of the ID, beside the two cosines: -0.2% [-0.7, -0.0]
+  a match in length, beside the two cosines: -0.1% [-0.5, -0.0]
+  spread of how strongly keys pull: 0.30 [0.09, 0.42]
+  learned on other lists, a line: 41%
+  learned on other lists, with squares: 42%
+
+The key a word goes with, as measured and against the other words of its list
+  changed by taking out the middle word: 25%
+  changed by taking out a line and the middle word: 33%
+  words that go with the same key in a list: median 73%, over 80% in 35% of the lists
+
+Other asked words vote on a word's side, weighted by input closeness
+  as measured, told by itself: 71.5 [70.4, 72.8]
+  as measured, told by table cosine: 61.0 [59.5, 62.7]
+  as measured, told by cosine in 30 directions: 62.7 [61.0, 64.3]
+  a line taken out, told by itself: 67.2 [66.0, 68.3]
+  a line taken out, told by table cosine: 56.4 [55.1, 57.6]
+  a line taken out, told by cosine in 30 directions: 57.9 [56.5, 59.4]
+
+One map fitted on other lists, tested on lists whose keys it never saw
+   8 directions: partial r 0.194 [0.144, 0.245]
+  16 directions: partial r 0.275 [0.220, 0.330]
+  30 directions: partial r 0.346 [0.294, 0.393]
+
+Words whose single-input top token is stored (LRC-00-B, FP64)
+  same token minus other token, input closeness free: +1.7 points [-3.3, 7.1] (87 and 355 pairs)
+  same token minus other token, input closeness held: +0.3 points [-5.0, 5.9] (87 and 355 pairs)
+
+Single inputs of the shape used in LRC-09
+  LRC-00-B: words 233 top token of letters only 78
+    the input word goes on in 46 and " of" follows in 14
+    same token minus controls alike in the other two, cosine in 8 directions, letters only: +0.078 (90 pairs)
+    same token minus controls alike in the other two, cosine in 8 directions, all tokens: +0.052 (4490 pairs)
+    letters only: 49 different tokens, the largest 18% of the words, two words share one with chance 3.9%
+    the token begins a new word: 32 of 78; chance 0.95 that such a word lies higher in direction 1
+    controls alike in the two wider cosines only: 39% have a token of the kind of the pair (90 pairs)
+    pairs of any shape with letters only, median JS: same token 0.164 (9 pairs), other token 0.515 (86 pairs)
+    log JS = -0.664 -0.083 z(cosine) -0.052 z(cosine in 8) -0.914 (same token) -0.230 (same kind), rest sd 0.282
+  LRC-00: words 89 same top token with a start token 12
+
+Sizes for the invented worlds (nat^2)
+  side of a word, repeating 1.149, in one list only 0.668
+  lean of a list, repeating 0.335, in one list only 0.730
+    the lean that repeats: 0.335 [0.242, 0.432]
+  spread of how strongly words follow the lean 0.36 [0.06, 0.50]
+  weight of the cosine in 30 directions, the full one being 1: 4.7 [2.9, 9.6]
+  spread of the size of all changes over the list groups 0.17 [0.12, 0.21]
