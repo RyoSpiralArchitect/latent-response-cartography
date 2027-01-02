@@ -1,0 +1,127 @@
+{
+  "few": {
+    "gate": {
+      "go on": true,
+      "keys asked": 768,
+      "keys on their own side": 768,
+      "told by itself": [
+        61.514945652173914,
+        59.92620010411557,
+        63.103691200232255
+      ]
+    },
+    "map": 1,
+    "max_error": 2.1316282072803006e-14,
+    "n": 184,
+    "read": {
+      "far": "not found",
+      "map": "stays",
+      "near": "found",
+      "word": "no mark"
+    },
+    "seed": 1000
+  },
+  "nearline": {
+    "gate": {
+      "go on": false,
+      "keys asked": 768,
+      "keys on their own side": 768,
+      "told by itself": [
+        49.90942028985507,
+        48.22274126041921,
+        51.59609931929093
+      ]
+    },
+    "max_error": 7.105427357601002e-15,
+    "n": 368,
+    "seed": 1005
+  },
+  "one": {
+    "gate": {
+      "go on": true,
+      "keys asked": 768,
+      "keys on their own side": 768,
+      "told by itself": [
+        63.436933876811594,
+        62.35422463470164,
+        64.51964311892155
+      ]
+    },
+    "map": 1,
+    "max_error": 2.842170943040401e-14,
+    "n": 368,
+    "read": {
+      "far": "found",
+      "map": "stays",
+      "near": "found",
+      "word": "no mark"
+    },
+    "seed": 1002
+  },
+  "outside": {
+    "gate": {
+      "go on": true,
+      "keys asked": 768,
+      "keys on their own side": 768,
+      "told by itself": [
+        64.84941123188406,
+        63.75492640147364,
+        65.94389606229448
+      ]
+    },
+    "map": 0,
+    "max_error": 3.552713678800501e-14,
+    "n": 368,
+    "read": {
+      "far": "found",
+      "map": "stays",
+      "near": "found",
+      "word": "no mark"
+    },
+    "seed": 1004
+  },
+  "redrawn": {
+    "gate": {
+      "go on": true,
+      "keys asked": 768,
+      "keys on their own side": 768,
+      "told by itself": [
+        64.54936594202898,
+        63.573435255995115,
+        65.52529662806286
+      ]
+    },
+    "map": 0,
+    "max_error": 2.1316282072803006e-14,
+    "n": 368,
+    "read": {
+      "far": "not read",
+      "map": "not seen",
+      "near": "not read",
+      "word": "no mark"
+    },
+    "seed": 1001
+  },
+  "words100": {
+    "gate": {
+      "go on": true,
+      "keys asked": 768,
+      "keys on their own side": 768,
+      "told by itself": [
+        65.11548913043478,
+        64.34462267292382,
+        65.88635558794574
+      ]
+    },
+    "map": 2,
+    "max_error": 2.1316282072803006e-14,
+    "n": 368,
+    "read": {
+      "far": "not found",
+      "map": "stays",
+      "near": "not found",
+      "word": "mark"
+    },
+    "seed": 1003
+  }
+}
