@@ -1,0 +1,196 @@
+{
+  "attention_softmax": "float32",
+  "commit": "3b97e206ebeb6699540b471830029439063a474d",
+  "device": "cpu",
+  "direct_prompts": 1728,
+  "directions_sha256": "0d0dec975ff00ac40e55789269a8b5e28b99b60b1a28fc0a658301b3647dc699",
+  "dtype": "float64",
+  "estimates_sha256": "36339888619dbca6896736b50522f3edcf2a3d86eec2881c0a5609679a4e42c5",
+  "experiment": "LRC-08",
+  "geometry": [
+    {
+      "h": 0.015625,
+      "m": 0.9998779222360098,
+      "name": "A",
+      "ray": "A",
+      "scale": "unit"
+    },
+    {
+      "h": 0.7071067811865475,
+      "m": 0.9998779222360098,
+      "name": "B",
+      "ray": "B",
+      "scale": "high"
+    },
+    {
+      "h": 0.015625,
+      "m": 0.7071067811865476,
+      "name": "C",
+      "ray": "C",
+      "scale": "low"
+    },
+    {
+      "h": 0.7071067811865475,
+      "m": 0.7071067811865476,
+      "name": "D",
+      "ray": "D",
+      "scale": "unit"
+    },
+    {
+      "h": 0.011051240525152614,
+      "m": 0.7071930505228791,
+      "name": "A_low",
+      "ray": "A",
+      "scale": "low"
+    },
+    {
+      "h": 0.01913508120848262,
+      "m": 1.2244956953955146,
+      "name": "A_high",
+      "ray": "A",
+      "scale": "high"
+    },
+    {
+      "h": 0.4083811837911016,
+      "m": 0.5774677041622143,
+      "name": "B_low",
+      "ray": "B",
+      "scale": "low"
+    },
+    {
+      "h": 0.5773972598110513,
+      "m": 0.8164633515122949,
+      "name": "B_unit",
+      "ray": "B",
+      "scale": "unit"
+    },
+    {
+      "h": 0.022091694090300193,
+      "m": 0.9997559487456028,
+      "name": "C_unit",
+      "ray": "C",
+      "scale": "unit"
+    },
+    {
+      "h": 0.027054487068854383,
+      "m": 1.2243463211462846,
+      "name": "C_high",
+      "ray": "C",
+      "scale": "high"
+    },
+    {
+      "h": 0.5001220554149757,
+      "m": 0.5001220554149758,
+      "name": "D_low",
+      "ray": "D",
+      "scale": "low"
+    },
+    {
+      "h": 0.8659549235886934,
+      "m": 0.8659549235886935,
+      "name": "D_high",
+      "ray": "D",
+      "scale": "high"
+    },
+    {
+      "h": 0.125,
+      "m": 0.9998779222360098,
+      "name": "outer_8",
+      "ray": "",
+      "scale": ""
+    },
+    {
+      "h": 0.25,
+      "m": 0.9998779222360098,
+      "name": "outer_4",
+      "ray": "",
+      "scale": ""
+    },
+    {
+      "h": 0.5,
+      "m": 0.9998779222360098,
+      "name": "outer_2",
+      "ray": "",
+      "scale": ""
+    },
+    {
+      "h": 0.125,
+      "m": 0.7071067811865476,
+      "name": "inner_8",
+      "ray": "",
+      "scale": ""
+    },
+    {
+      "h": 0.25,
+      "m": 0.7071067811865476,
+      "name": "inner_4",
+      "ray": "",
+      "scale": ""
+    },
+    {
+      "h": 0.5,
+      "m": 0.7071067811865476,
+      "name": "inner_2",
+      "ray": "",
+      "scale": ""
+    }
+  ],
+  "geometry_file_sha256": "9f16e969720976e6531717236bbce3826cd8b3380ac2b41adf68c2b8ab128439",
+  "groups": 96,
+  "inputs_sha256": "34a1bdb96299f4110863ba5e189376e02adf0264d518cb98f56f2bf94df233ca",
+  "inventory_sha256": "f7b88063cff1d202371afb9638ccaa9dae5db98f1588fd9c26eae6e21985cc98",
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "method_order": [
+    "read",
+    "turn"
+  ],
+  "packages": {
+    "numpy": "2.2.3",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0"
+  },
+  "parent": "a6dddfc6d7b7dae1a32cdb57bcbb2acf5f072c90",
+  "plan_commit": "9f6407c33422436bc032005b625b16d933cabb2e",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "previous_templates": "4c5078d882b0c8b54af0ea714eb68459014347a6bb778318ac805a79e9a5dd34",
+  "prompts": 663552,
+  "python": "3.12.14",
+  "radius": 0.709870274515078,
+  "rotary_frequency": "float32",
+  "rows": {
+    "labels.csv": 9216,
+    "output.csv": 331776
+  },
+  "seed": 208080000,
+  "source_sha256": "f65fa451a89e572f066ed585214b237e1d79244eda7d7dac4f2092f72a74d3ab",
+  "source_vectors": "0f597365b93dd155ce90c74b8795fbbcdeba7996fe5f126f8fffa66374634f02",
+  "started_utc": "2026-12-29T20:54:32+00:00",
+  "step": 143000,
+  "threads": 8,
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "tree": "d9da86aaa6f2cbea276123d031ea8ec73169ad8f",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272",
+  "zeros": [
+    12,
+    13,
+    14,
+    24,
+    25,
+    29,
+    33,
+    41,
+    44,
+    49,
+    54,
+    56,
+    65,
+    68,
+    76,
+    79,
+    81,
+    89,
+    94
+  ]
+}
