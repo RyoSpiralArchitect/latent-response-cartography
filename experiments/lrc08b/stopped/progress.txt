@@ -1,0 +1,93 @@
+Thu Dec 31 11:40:23 UTC 2026
+c21c87fc8acb2ed22c93fde7953a825c4865bedc
+524221f1b580302aef69e4a7b859dbaa6a84c783
+Fixed geometry, environment and templates verified
+1/960 frames, 21.5 s
+10/960 frames, 103.3 s
+20/960 frames, 210.6 s
+30/960 frames, 296.5 s
+40/960 frames, 391.0 s
+50/960 frames, 481.1 s
+60/960 frames, 572.0 s
+70/960 frames, 662.8 s
+80/960 frames, 753.0 s
+90/960 frames, 842.9 s
+100/960 frames, 930.8 s
+110/960 frames, 1026.4 s
+120/960 frames, 1119.0 s
+130/960 frames, 1195.3 s
+140/960 frames, 1273.1 s
+150/960 frames, 1351.0 s
+160/960 frames, 1438.1 s
+170/960 frames, 1539.7 s
+180/960 frames, 1630.7 s
+190/960 frames, 1716.6 s
+200/960 frames, 1804.5 s
+210/960 frames, 1891.4 s
+220/960 frames, 1979.6 s
+230/960 frames, 2091.3 s
+240/960 frames, 2193.7 s
+250/960 frames, 2283.6 s
+260/960 frames, 2372.3 s
+270/960 frames, 2477.7 s
+280/960 frames, 2583.2 s
+290/960 frames, 2706.5 s
+300/960 frames, 2796.7 s
+310/960 frames, 2909.9 s
+320/960 frames, 3012.5 s
+330/960 frames, 3114.7 s
+340/960 frames, 3196.8 s
+350/960 frames, 3301.3 s
+360/960 frames, 3387.3 s
+370/960 frames, 3483.0 s
+380/960 frames, 3594.2 s
+390/960 frames, 3688.5 s
+400/960 frames, 3769.5 s
+410/960 frames, 3847.7 s
+420/960 frames, 3916.7 s
+430/960 frames, 4013.0 s
+440/960 frames, 4101.0 s
+450/960 frames, 4173.4 s
+460/960 frames, 4275.7 s
+470/960 frames, 4381.2 s
+480/960 frames, 4476.6 s
+490/960 frames, 4584.1 s
+500/960 frames, 4673.3 s
+510/960 frames, 4770.7 s
+520/960 frames, 4886.9 s
+530/960 frames, 4989.9 s
+540/960 frames, 5109.1 s
+550/960 frames, 5203.7 s
+560/960 frames, 5322.6 s
+570/960 frames, 5415.2 s
+580/960 frames, 5521.7 s
+590/960 frames, 5626.4 s
+600/960 frames, 5733.2 s
+610/960 frames, 5849.4 s
+620/960 frames, 5954.7 s
+630/960 frames, 6053.5 s
+640/960 frames, 6170.7 s
+650/960 frames, 6270.3 s
+660/960 frames, 6357.1 s
+Traceback (most recent call last):
+  File "experiments/lrc08b/measure08b.py", line 330, in <module>
+    run(**vars(opt))
+  File "<env>/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "experiments/lrc08b/measure08b.py", line 310, in run
+    collect(ctx, items[key], subset, quota, writers, direct, cap)
+  File "experiments/lrc08b/measure08b.py", line 211, in collect
+    direct.extend(check_direct(ctx, labels, paths, records, found))
+  File "experiments/lrc08b/measure08b.py", line 190, in check_direct
+    err = ctx.dense(tasks, z)
+          ^^^^^^^^^^^^^^^^^^^
+  File "experiments/lrc08b/measure08b.py", line 73, in dense
+    delta = c.compare(actual, ref)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "experiments/lrc05/circuit05.py", line 225, in compare
+    require(err <= s.TOL, "direct logit error " + str(err))
+  File "experiments/lrc02/panel.py", line 26, in require
+    raise ValueError(label)
+ValueError: direct logit error 0.0002946103902559116
+Thu Dec 31 13:28:05 UTC 2026

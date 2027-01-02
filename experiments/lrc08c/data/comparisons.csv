@@ -1,0 +1,7 @@
+style,metric,queries,distance_miss,angle_miss,only_distance_miss,only_angle_miss,both_miss
+fresh,binary,199680,5715,1169,5040,494,675
+fresh,leader,199680,6473,1244,5768,539,705
+hold,binary,99840,2989,640,2636,287,353
+hold,leader,99840,3638,781,3177,320,461
+short,binary,199680,5400,1032,4850,482,550
+short,leader,199680,6733,1305,6062,634,671

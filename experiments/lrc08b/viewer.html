@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LRC-08B ｜ 選択の境界</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f6f7;--panel:#fff;--ink:#172a38;--mid:#536574;--line:#d6dfe3;--grid:#e6ecef;
+  --one:#006f69;--two:#a7470a;--blue:#24587e;--pale:#daf0ec;--bar:#247b69;
+  --target:#f7ecd5;--off:#e8eef2;--focus:#3d6fd0;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#11191e;--panel:#19242c;--ink:#ecf3f6;--mid:#b4c6cf;--line:#3a4c55;--grid:#293b44;
+  --one:#66d5cb;--two:#ffb675;--blue:#8ec4f3;--pale:#153e41;--bar:#5ec7ae;
+  --target:#53391f;--off:#283c48;--focus:#95b9fd}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1200px,100%);margin:auto;padding:28px 32px 32px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.35;letter-spacing:.03em}
+h2{font-size:18px}h3{font-size:16px}
+.compact{font-size:13px;color:var(--mid)}.caps{font-size:12px;letter-spacing:.14em;font-weight:650;color:var(--one)}
+button,input,select{font:inherit;color:inherit;min-width:0;max-width:100%;margin:0;font-size:14px}
+button,input[type=number],select{border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--panel);padding:8px 11px;min-height:40px}
+button{cursor:pointer;white-space:normal}button:hover:not(:disabled),button[aria-pressed=true]{border-color:var(--one);background:var(--pale)}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;accent-color:var(--one);min-height:36px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.spread{justify-content:space-between}
+.smallrow{display:flex;align-items:center;gap:6px;min-width:0}
+.head{margin-bottom:20px}
+.head p{margin:3px 0}
+nav{display:grid;grid-template-columns:1.15fr 1fr 1.18fr .8fr;gap:12px;align-items:end}
+nav>div{min-width:0}
+label{display:grid;gap:5px;font-size:13px;font-weight:550;min-width:0}
+label>select{width:100%}input[type=number]{width:100%}
+.choices{margin:14px 0 16px}
+.choices button{padding:5px 10px;min-height:34px;font-size:13px}
+article{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin:12px 0 0;padding:20px 24px;min-width:0}
+#graph{display:block;width:100%;touch-action:pan-y;cursor:crosshair;margin-top:8px}
+#graph text{font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#graph .thin{stroke:var(--grid)}
+#headline{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.one{color:var(--one)}.two{color:var(--two)}
+#leg1:before,#leg2:before{content:"";display:inline-block;width:19px;border-top:2px solid currentColor;vertical-align:middle;margin:0 6px 3px 0}
+#leg2:before{border-top-style:dashed}
+#scrub{flex:1}
+#metric{min-height:34px;font-size:13px}
+.progress{margin:10px 0 5px;border-top:1px solid var(--line);padding-top:10px}
+#nearest{width:7em;min-height:32px;padding:4px 8px}
+#ns{flex-direction:row;align-items:center;display:flex;gap:6px;flex-wrap:wrap}
+#now{margin:6px 0 0}
+#notice:not(:empty){border-left:3px solid var(--two);padding:4px 9px;margin:6px 0}
+#event{flex:1 1 270px}#event:disabled{opacity:1}
+#coords{overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.cards>div{padding:10px 14px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;overflow-wrap:anywhere}
+.kv b{font-size:18px;font-weight:600;max-width:100%}
+.token{font:600 16px ui-monospace,Menlo,monospace}
+#window{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+#window h3{margin-bottom:4px}
+#window .kv{margin-top:7px}
+#resolution{margin-bottom:5px}
+#jump{padding-top:4px}
+#comparison{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:5px 20px}
+#comparison>div{min-width:0;overflow-wrap:anywhere}
+footer{padding:14px 2px;color:var(--mid);font-size:12px}
+details{margin-top:12px;font-size:14px;color:var(--mid)}summary{cursor:pointer}
+details p{max-width:80ch;margin-top:9px}
+[hidden]{display:none!important}
+#sample{font-size:15px}
+@media (max-width:960px){
+  nav{grid-template-columns:1fr 1fr}
+}
+@media (max-width:780px){
+  main{padding:18px 14px}
+  article{padding:14px}
+}
+@media (max-width:580px){
+  nav,.cards,#comparison{grid-template-columns:1fr}
+  .cards{gap:8px}
+  #heading{align-items:flex-start}
+  #metric{width:100%}
+  #event{width:100%;flex-basis:100%}
+}
+@media (pointer:coarse){button,select,.choices button,input[type=number]{min-height:44px;font-size:16px}}
+</style>
+<main>
+<header class="head row spread">
+  <div><p class="caps">LRC-08B　/　PYTHIA-70M</p><h1>選択が入れ替わる境界</h1></div>
+  <div class="compact" id="source"></div>
+</header>
+<nav aria-label="観測した例示と経路">
+  <label>二点の動かし方<select id="path"></select></label>
+  <label>例示の絞り込み<select id="bank"></select></label>
+  <label>この経路での変化<select id="pattern"></select></label>
+  <div><label for="trial">列番号（trial）</label><div class="smallrow">
+    <button id="prev" type="button" aria-label="前の列">←</button>
+    <input id="trial" type="number" step="1" autocomplete="off">
+    <button id="next" type="button" aria-label="次の列">→</button></div></div>
+</nav>
+<div class="row spread choices">
+  <div id="shortcuts" class="row"></div>
+  <span class="compact" id="label"></span>
+</div>
+<div role="alert" id="notice"></div>
+<article>
+  <div class="row spread" id="heading">
+    <div><h2 id="route">実測点を読み込み中</h2><p id="subtitle" class="compact"></p></div>
+    <select id="metric" aria-label="縦軸">
+      <option value="margin">各問いの正解と誤答の差</option>
+      <option value="bias">二問の半差と共通の偏り</option>
+    </select>
+  </div>
+  <div id="headline"><span id="leg1" class="one"></span><span id="leg2" class="two"></span><span class="compact">単位 nat</span></div>
+  <svg id="graph" role="img"></svg>
+  <div class="row spread compact">
+    <span id="count"></span>
+    <span id="codes"></span>
+    <span>色付き部分と ○ は両問とも正答</span>
+  </div>
+  <div class="row progress">
+    <select id="event" aria-label="検出したすべての変化区間"></select>
+    <button id="before" type="button">変化の直前</button>
+    <button id="after" type="button">直後</button>
+  </div>
+  <div class="smallrow">
+    <button type="button" id="less" aria-label="前の実測点">−</button>
+    <input type="range" min="0" max="1" value="0" step="1" id="scrub" aria-label="経路上の実測点">
+    <button type="button" id="more" aria-label="次の実測点">＋</button>
+  </div>
+  <div class="row spread">
+    <strong id="sample"></strong>
+    <label id="ns">指定値に最も近い実測点へ<input id="nearest" type="number" min="0" max="65536" step="1" autocomplete="off"></label>
+  </div>
+  <p id="coords" class="compact"></p>
+  <p id="relation" class="compact"></p>
+  <p id="now" class="compact"></p>
+  <div class="cards" id="sides" aria-live="polite"></div>
+  <div id="window" hidden>
+    <div class="row spread"><h3 id="edgeTitle"></h3><span id="resolution" class="compact"></span></div>
+    <div id="comparison"></div>
+    <div id="jump" class="compact"></div>
+  </div>
+</article>
+<details>
+  <summary>座標と数値の読み方</summary>
+  <p>例示のキーまでの距離は、正側の問いから例示の正側キーまでの長さ。負側同士でも同じ値になる。d は例示の割当軸、e は対応が一貫しない妨害軸。各内積は中心軸に直交する単位方向とこれらの軸の間で取る。split では幾何的に同じ側のキーを見ており、答えの対応は一貫しない。</p>
+  <p>横軸は始点から終点までの進み具合。丸印は今選んだ実測点で、線は測った点を順に結んだもの。下の操作では実測点を一つずつ進められる。密な測定点の間隔は一定ではない。R は入力埋め込みの半径の中央値。</p>
+  <p>正解と誤答の差は、対応する二つの候補の logit 差。両方の線が0を上回ると両端とも二択正答。この条件は、正解の向きにそろえた二問の半差 g が共通の偏りの絶対値 |b| を超えることと同じ。候補外の語が上にいれば全語彙では首位を取れない。split の正解は途中で対応を崩す前に決めた名目の割当。</p>
+  <p>全語彙は出力層の全50,304 ID。JS は二つの全分布の違いを表す。現在位置での二問の比較と、一問ずつ変化区間の直前と直後を比べる値を別々に示す。「候補の優位」は二択の上位候補と最強の候補外トークンとの logit 差。負なら首位は候補外。角度は中心軸から片側まで、φ はそれと直交する部分の向き。表記の前後の空白は省いた。語の表示を用意していないものは ID で示す。</p>
+  <p>検出した区間の幅は全長の1/65,536。帯は隣接する観測の間を区間の中点で区切って描いている。同じ状態が続く実測点の間にも、短い変化が残る可能性がある。矢印キーはスライダーにフォーカスがあるときに使用できる。</p>
+</details>
+<footer id="version"></footer>
+</main>
+<!--MEASURED_POINTS-->
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const manifest=$("manifest")?JSON.parse($("manifest").textContent):null;
+const outcomes=manifest?JSON.parse($("outcomes").textContent):null;
+const text=(id,x)=>$(id).textContent=x;
+const fmt=x=>x.toLocaleString("ja-JP");
+const setOptions=(node,values)=>node.replaceChildren(...values.map(([k,v])=>new Option(v,k)));
+const T=65536,NS="http://www.w3.org/2000/svg";
+const routes={
+  AB:["A → B　距離だけを広げる","中点を元の位置に固定"],
+  CD:["C → D　中点を移してから広げる","中点を原点寄りの位置に固定"],
+  BD:["B → D　広いまま中点を移す","二点間の距離を √2 R に固定"],
+  AC:["A → C　近いまま中点を移す","二点間の距離を R/32 に固定"],
+  ray:["AB と同じ角度で縮める","AB の各端点を原点から見た同じ方向に保ち、CD と中点を合わせる"],
+  arc:["A → D　半径を保って開く","原点から各端点までの長さを R に固定"],
+  turn:["推定方向を90°回して開く","arc と同じ半径と開き、方向だけが異なる"],
+  split:["例示の対応を途中で崩す","arc と同じ二点、途中で正負のキーを交換"],
+  aim:["割当の軸に向けて回す","距離・中点・妨害軸への射影を固定し、正解キーへの近さを変える"],
+  sham:["例示への射影を保って回す","距離・中点に加え、四つの連続キーへの近さも固定"]
+};
+const groups={short:"元の例示",fresh:"前回の新しい例示",hold:"今回の新しい例示"};
+let rows=[],bag=[],record=null,data=null,points=[],edges={},sites=[],cursor=0,job=0,xPos=null;
+const path=()=>$("path").value;
+const word=id=>manifest.names[id]?.trim()||"ID "+id;
+const val=(x,d=5)=>(x>0?"+":x<0?"−":"")+(x!==0&&Math.abs(x)<10**-d?Math.abs(x).toExponential(3):Math.abs(x).toFixed(d));
+function signs(){
+  const s=Number(path()==="split"?record.split_sign:record.polarity);
+  return [s,-s];
+}
+function target(j){return Number(signs()[j]>0?record.X:record.Y)}
+function scores(r){return [signs()[0]*r[1],signs()[1]*r[2]]}
+function traces(r){
+  const [a,b]=scores(r);
+  return $("metric").value==="margin"?[a,b]:[(a+b)/2,Math.abs((a-b)/2)];
+}
+function wins(r){return [scores(r).every(x=>x>0),r[3]===target(0)&&r[4]===target(1)]}
+function geometry(k){
+  if (+record.zero){text("relation","");return "二点とも中心軸上の同一点に固定"}
+  const {m0,m1,h0,h1,theta0}=manifest;
+  const t=k/T,M=m0+(m1-m0)*t,H=h0+(h1-h0)*t;
+  const a=(theta0+(45-theta0)*t)*Math.PI/180;
+  const [m,h]=({AB:[m0,H],CD:[m1,H],BD:[M,h1],AC:[M,h0],ray:[m1,H*m1/m0],
+    aim:[m1,h1],sham:[m1,h1]})[path()]||[Math.cos(a),Math.sin(a)];
+  const phi=["aim","sham"].includes(path())?"　φ "+val((t-.5)*180,5)+"°":"";
+  let [d,e,u,v]=manifest.projections[record.plane];
+  if(path()==="turn"){d=u;e=v}
+  if(path()==="aim")d=Math.sqrt(1-e*e)*Math.sin((t-.5)*Math.PI);
+  if(path()==="sham")d=0;
+  const z=Math.SQRT1_2;
+  const distance=Math.sqrt((m-z)**2+(h-z)**2+Math.SQRT2*h*(1-d));
+  text("relation","例示のキーまで "+distance.toFixed(8)+" R　d との内積 "+val(d,8)+"　e との内積 "+val(e,8));
+  return "二点間 "+(2*h).toFixed(7)+" R　中点まで "+m.toFixed(7)+" R　角度 "+(Math.atan2(h,m)*180/Math.PI).toFixed(7)+"°"+phi;
+}
+function around(left){
+  const i=points.findIndex(r=>r[0]===left);
+  if(i<0||!points[i+1]||points[i+1][0]!==left+1)throw Error("変化区間の両端を特定できません");
+  return i;
+}
+function kind(k){
+  const i=around(k),r=points[i],v=points[i+1],tags=[];
+  for(const j of [0,1]){
+    const b=Math.sign(r[1+j])!==Math.sign(v[1+j]),w=r[j+3]!==v[j+3];
+    if(b||w)tags.push((j===0?"正":"負")+"側の"+(b&&w?"二択と首位":b?"二択":"首位"));
+  }
+  return tags.join("、");
+}
+function add(parent,tag,cls,label){
+  const n=document.createElement(tag);if(cls)n.className=cls;
+  n.textContent=label||"";parent.appendChild(n);return n;
+}
+function showWindow(){
+  const k=Number($("event").value),part=edges[k];
+  $("window").hidden=!part;
+  if(!part)return;
+  const i=around(k);
+  text("edgeTitle","最寄りの変化　"+kind(k));
+  text("resolution","目盛り "+fmt(k)+" → "+fmt(k+1));
+  $("comparison").replaceChildren();
+  const jumps=[];
+  for(const j of [0,1]){
+    const [js,second0,gap0,other0,over0,second1,gap1,other1,over1]=part[j];
+    const box=add($("comparison"),"div","");
+    const side=j?"負側":"正側";
+    add(box,"div",j?"two":"one",side+"　"+word(points[i][j+3])+" → "+word(points[i+1][j+3]));
+    add(box,"div","compact","正解余裕　"+val(scores(points[i])[j],8)+" → "+val(scores(points[i+1])[j],8));
+    add(box,"div","compact","首位差　"+gap0.toPrecision(4)+" → "+gap1.toPrecision(4));
+    add(box,"div","compact","次点　"+word(second0)+" → "+word(second1));
+    add(box,"div","compact","最強の候補外　"+word(other0)+" → "+word(other1));
+    add(box,"div","compact","候補の優位　"+val(over0,7)+" → "+val(over1,7));
+    jumps.push(side+" "+js.toExponential(3));
+  }
+  text("jump","直前と直後の JS　"+jumps.join("　／　")+" nat");
+}
+function display(){
+  const r=points[cursor];
+  const k=r[0];
+  $("scrub").value=String(cursor);
+  $("scrub").setAttribute("aria-valuetext","目盛り "+k);
+  $("less").disabled=cursor===0;
+  $("more").disabled=cursor+1===points.length;
+  text("sample","目盛り "+fmt(k)+" / 65,536");
+  $("nearest").value=String(k);
+  text("coords",geometry(k));
+  const [a,b]=scores(r);
+  text("now","半差 g "+val((a+b)/2,6)+"　偏り |b| "+(Math.abs((a-b)/2)).toFixed(6)+"　小さい方の余裕 "+val(Math.min(a,b),7)+"　同じ位置での二問間 JS "+r[5].toPrecision(4)+" nat");
+  $("sides").replaceChildren();
+  for(const j of [0,1]){
+    const margin=scores(r)[j],goal=target(j);
+    const block=add($("sides"),"div","");
+    const label=add(block,"div","kv");
+    add(label,"strong",j?"two":"one",(j?"負側":"正側")+"　目標 "+word(goal));
+    add(label,"span","compact","ID "+goal);
+    const lead=add(block,"div","kv");
+    add(lead,"span","compact","全語彙の首位");
+    add(lead,"b","token",word(r[3+j])+(r[3+j]===goal?" ✓":" ×"));
+    const binary=add(block,"div","kv");
+    add(binary,"span","compact","二択の正解余裕");
+    add(binary,"span","",val(margin,7)+" nat");
+  }
+  const pos=$("pointer");
+  if(pos&&xPos){
+    const x=xPos(k);
+    pos.setAttribute("x1",x);pos.setAttribute("x2",x);
+    for(const j of [0,1]){
+      const mark=$("now"+j);
+      mark.setAttribute("cx",x);mark.setAttribute("cy",xPos.y(traces(r)[j]));
+    }
+  }
+  if(sites.length){
+    const active=Number($("event").value);
+    const closest=sites.reduce((best,z)=>Math.abs(z+.5-k)<Math.abs(best+.5-k)?z:best,sites.includes(active)?active:sites[0]);
+    $("event").value=String(closest);
+    showWindow();
+  }
+}
+function draw(){
+  if(!points.length)return;
+  const svg=$("graph"),width=Math.max(210,Math.round(svg.getBoundingClientRect().width));
+  const l=width<400?52:78,w=width-l-12,h=width<600?172:210,top=16;
+  const V=points.map(traces),values=V.flat();
+  let extent=Math.max(.15,...values.map(Math.abs))*1.07;
+  const unit=Math.pow(10,Math.floor(Math.log10(extent)));
+  extent=Math.ceil(extent/unit*2)*unit/2;
+  const x=k=>l+k*w/T,y=v=>top+h/2-v*h/(2*extent);
+  x.y=y;xPos=x;
+  const height=h+112;
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);svg.setAttribute("height",height);
+  svg.setAttribute("aria-label",routes[path()][0]+"。"+points.length+"実測点で"+sites.length+"区間を検出。");
+  svg.replaceChildren();
+  const put=(tag,obj,label)=>{
+    const el=document.createElementNS(NS,tag);
+    for(const [a,b] of Object.entries(obj))el.setAttribute(a,b);
+    if(label!==undefined)el.textContent=label;
+    svg.appendChild(el);
+  };
+  const txt=(u,v,s,anchor="middle")=>put("text",{x:u,y:v,"text-anchor":anchor,fill:"var(--mid)"},s);
+  for(const f of [-1,-.5,0,.5,1]){
+    const v=f*extent;
+    put("line",{x1:l,x2:l+w,y1:y(v),y2:y(v),stroke:f===0?"var(--mid)":"var(--grid)"});
+    txt(l-8,y(v)+4,String(+v.toFixed(3)),"end");
+  }
+  for(const f of width<360?[0,.5,1]:[0,.25,.5,.75,1]){
+    txt(l+f*w,h+98,String(100*f)+"%",f===1?"end":f===0?"start":"middle");
+  }
+  for(const j of [0,1]){
+    const color=j?"var(--two)":"var(--one)";
+    const d=points.map((r,i)=>(i?"L":"M")+x(r[0]).toFixed(3)+" "+y(V[i][j]).toFixed(3)).join("");
+    put("path",{d,fill:"none",stroke:color,"stroke-width":2.35,"stroke-dasharray":j?"7 4":"none"});
+    const stripe=h+32+j*24;
+    txt(l-8,stripe+11,j?"首位":"二択","end");
+    put("rect",{x:l,y:stripe,width:w,height:13,fill:"var(--off)"});
+    const flags=points.map(r=>wins(r)[j]);
+    let begin=0;
+    for(let i=1;i<=flags.length;i++){
+      if(i<flags.length&&flags[begin]===flags[i])continue;
+      if(flags[begin]){
+        const lo=begin===0?0:(points[begin-1][0]+points[begin][0])/2;
+        const hi=i===flags.length?T:(points[i-1][0]+points[i][0])/2;
+        put("rect",{x:x(lo),y:stripe,width:x(hi)-x(lo),height:13,fill:"var(--bar)"});
+      }
+      begin=i;
+    }
+  }
+  for(const k of sites)put("line",{x1:x(k+.5),x2:x(k+.5),y1:top,y2:h+72,stroke:"var(--mid)","stroke-dasharray":"2 4",opacity:.55});
+  put("line",{id:"pointer",x1:x(points[cursor][0]),x2:x(points[cursor][0]),y1:top,y2:h+72,stroke:"var(--ink)","stroke-width":1.5});
+  for(const j of [0,1])put("circle",{id:"now"+j,cx:x(points[cursor][0]),cy:y(V[cursor][j]),r:4.7,
+    fill:j?"var(--two)":"var(--one)",stroke:"var(--panel)","stroke-width":1.5});
+}
+function go(k){cursor=Math.max(0,Math.min(points.length-1,k));display()}
+function jump(d){
+  if(sites.length)go(around(Number($("event").value))+d);
+}
+function changePath(){
+  if(!data)return;
+  const key=path();
+  [points,edges]=data[key];
+  sites=Object.keys(edges).map(Number).sort((a,b)=>a-b);
+  cursor=sites.length?around(sites[0]):Math.floor(points.length/2);
+  $("scrub").max=String(points.length-1);
+  text("route",routes[key][0]);
+  const note=+record.zero?"推定ゼロのため全て同じ入力":routes[key][1];
+  text("subtitle",note+(key==="split"?"　名目の割当で評価　split 列 "+record.split_trial:""));
+  text("count",points.length+" 実測点　·　"+sites.length+" 変化区間");
+  const marks=s=>Array.from(s,c=>c==="1"?"○":"×").join("→");
+  const [a,b]=summary(record);
+  text("codes","二択 "+marks(a)+"　首位 "+marks(b));
+  setOptions($("event"),sites.length?sites.map((k,i)=>[k,(i+1)+"　"+fmt(k)+" → "+fmt(k+1)+"　"+kind(k)]):[["","変化を検出せず"]]);
+  for(const id of ["event","before","after"])$(id).disabled=sites.length===0;
+  $("window").hidden=true;
+  draw();display();
+}
+async function selectTrial(n){
+  text("notice","");
+  const found=bag.find(r=>+r.trial===n);
+  if(!found){
+    text("notice","この絞り込みに列 "+n+" はありません。表示中の列を保ちました。");
+    if(record)$("trial").value=record.trial;
+    return;
+  }
+  const turn=++job;
+  const bytes=Uint8Array.from(atob($("t"+n).textContent),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const value=await new Response(stream).json();
+  if(turn!==job)return;
+  record=found;data=value;$("trial").value=String(n);
+  const i=bag.indexOf(found);
+  $("prev").disabled=i<=0;$("next").disabled=i+1===bag.length;
+  text("label",groups[found.style]+"　組 "+found.plane+"　枠 "+found.frame+"　配置 "+found.cell+"　"+(i+1)+" / "+fmt(bag.length));
+  for(const btn of $("shortcuts").querySelectorAll("button"))btn.setAttribute("aria-pressed",String(+btn.value===n));
+  changePath();
+}
+function load(n){
+  selectTrial(n).catch(err=>text("notice","表示できませんでした。 "+err.message));
+}
+const summary=r=>outcomes[r.trial][manifest.paths.indexOf(path())];
+const patterns=[
+  ["all","すべての推移",()=>true],
+  ["changes","変化あり",([,,n])=>n>0],
+  ["many","変化区間が複数",([,,n])=>n>1],
+  ["entry","途中で両問とも首位正答",([,b])=>b.includes("01")],
+  ["lost","途中で成功し終点で失敗",([,b])=>b.includes("1")&&b.endsWith("0")],
+  ["hidden","始終で同じ成否、途中で変化",([,b])=>b.length>1&&b[0]===b.at(-1)],
+  ["back","首位正答に再び入る",([,b])=>b.includes("101")],
+  ["late","首位正答が二択より遅い",([,,,late])=>late],
+  ["binary","両問正答は二択のみ",([a,b])=>a.includes("1")&&b==="0"],
+  ["still","変化を検出せず",([,,n])=>n===0]
+];
+function filter(wish){
+  const s=$("bank").value,prev=$("pattern").value;
+  const entries=rows.filter(r=>s==="all"||s===r.style||s===r.focus||s==="matched"&&+r.matched||s==="zero"&&+r.zero);
+  const subsets=patterns.map(([key,title,ok])=>[key,title,entries.filter(r=>ok(summary(r)))]).filter(a=>a[2].length);
+  const [key,,values]=subsets.find(a=>a[0]===prev)||subsets[0];
+  setOptions($("pattern"),subsets.map(([k,t,a])=>[k,t+"　"+fmt(a.length)]));
+  $("pattern").value=key;
+  bag=values;
+  load(bag.some(r=>+r.trial===wish)?wish:+bag[0].trial);
+}
+function setup(){
+  if(!manifest){text("notice","このファイルはテンプレートです。explore.py で観測を組み込んでください。");return}
+  rows=manifest.labels.sort((a,b)=>Number(a.trial)-Number(b.trial));
+  setOptions($("bank"),[["all","全て"],["D","追跡群で D のみ成功"],["B","追跡群で B のみ成功"],["matched","前回の追跡群"],
+    ["zero","推定ゼロ"],...Object.entries(groups)].filter(([k])=>k==="all"||rows.some(r=>r.style===k||r.focus===k||r[k]==="1")));
+  setOptions($("path"),manifest.paths.map(p=>[p,routes[p][0]]));
+  $("path").value="BD";
+  for(const [n,p] of [[4346,"BD"],[1987,"arc"],[3589,"arc"]]){
+    if(!rows.some(r=>Number(r.trial)===n))continue;
+    const btn=add($("shortcuts"),"button","","例 "+n);btn.type="button";btn.value=String(n);
+    btn.onclick=()=>{$("bank").value="all";$("pattern").value="all";$("path").value=p;filter(n)};
+  }
+  for(const key of ["bank","pattern","path"])$(key).onchange=()=>filter(Number($("trial").value));
+  $("trial").onchange=()=>load($("trial").valueAsNumber);
+  const step=d=>{const r=bag[bag.indexOf(record)+d];if(r)load(Number(r.trial))};
+  $("prev").onclick=()=>step(-1);
+  $("next").onclick=()=>step(1);
+  $("event").onchange=()=>jump(0);$("before").onclick=()=>jump(0);$("after").onclick=()=>jump(1);
+  $("metric").onchange=()=>{
+    const margins=$("metric").value==="margin";
+    text("leg1",margins?"正側":"半差 g");text("leg2",margins?"負側":"偏り |b|");draw();
+  };
+  $("metric").onchange();
+  $("scrub").oninput=()=>go($("scrub").valueAsNumber);
+  $("nearest").onchange=()=>{
+    const k=$("nearest").valueAsNumber;
+    if(points.length&&Number.isFinite(k))go(points.reduce((best,r,i)=>Math.abs(r[0]-k)<Math.abs(points[best][0]-k)?i:best,0));
+    else if(points.length)display();
+  };
+  for(const id of ["nearest","trial"])$(id).onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
+  $("less").onclick=()=>go(cursor-1);$("more").onclick=()=>go(cursor+1);
+  $("graph").onclick=e=>{
+    if(!xPos)return;
+    const x=e.clientX-$("graph").getBoundingClientRect().left;
+    go(points.reduce((best,r,i)=>Math.abs(xPos(r[0])-x)<Math.abs(xPos(points[best][0])-x)?i:best,0));
+  };
+  new ResizeObserver(draw).observe($("graph"));
+  text("source",(manifest.measurement==="synthetic"?"動作試験用　":"")+fmt(rows.length)+" 対　×　10 経路");
+  text("version","LRC-08B　·　測定版 "+manifest.measurement.slice(0,12)+"　·　オフライン表示");
+  filter(4346);
+}
+setup();
+</script>
+</html>

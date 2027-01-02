@@ -149,6 +149,16 @@ We varied separation and midpoint independently for the queries from LRC-07d. On
 
 Among the 394 previously tracked pairs where both vocabulary leaders became correct after both changes, 352 also succeeded with widening alone. The remaining 42 needed both changes to succeed among these four settings. On the original lists, shortening both endpoints of the widened pair along their rays to radius R added two correct binary choices. Increasing the angle to the central axis from 35.27° to 45° at that radius added 52 more. This is a result for the specified inputs on one checkpoint.
 
+## LRC-08B and LRC-08C · Where do the choices change?
+
+[日本語の報告](experiments/lrc08c/README.md) · [Paths](experiments/lrc08b/protocol.md) · [Precision plan](experiments/lrc08c/protocol.md) · [Contrasts](experiments/lrc08c/data/effects.csv) · [Explorer](experiments/lrc08b/reader.md) · [Replay](experiments/lrc08c/replay.md)
+
+We traced 3,840 query pairs on ten paths. On the original short lists, the vocabulary leader differed from the reference in 6,733 of 199,680 comparisons at matched separation and 1,305 at matched angle. Changing the assignment and presentation order moved the boundaries. In all 50 frames where all four arrangements went from failure to joint success and kept it through the end of the constant-radius arc, the four entry intervals had no common point. All eight previously tracked pairs that lost success after the midpoint moved succeeded **only in the interior** of that arc.
+
+[LRC-08B stopped](experiments/lrc08b/stopped/README.md) when shared-prefix and full calculations exceeded the tolerance. We sealed the partial responses, [isolated the discrepancy in one frame](experiments/lrc08b/numerics/README.md) and ran LRC-08C from the start with double-precision attention softmax. We found 22,453 intervals with a change. The two surrounding leaders also matched in the earlier precision with full computation for 5,524/19,164 leader changes at the finest width and 17,885/19,154 at 128 times that width. Ten wider intervals had different endpoint choices in the primary calculation. Changes between equal sampled states may have gone undetected.
+
+A [post hoc comparison with the target held fixed](experiments/lrc08c/order/README.md) matched the same twelve demonstrations, including multiplicities, in two orders. Of 1,540 comparisons with a nonzero estimated direction, 941 differed in joint top success at one or more of the 65 common angles. In 478 comparisons, each order went from failure to joint success and stayed there through the last sampled point. All 478 pairs of entry windows were disjoint. At a coarser width of 1/64 of the path, 435 remained disjoint with both queries' leaders matching across calculations at both ends of each window.
+
 ## Check the evidence
 
 Run this from the repository root with Python 3.12. It uses only the standard library, checks the evidence hashes and recomputes headline comparisons directly from the archived rows. For LRC-00-B it also reruns the confirmation analysis on the committed tables with the recorded analysis code. The analysis output and the tables must match byte for byte.
@@ -190,6 +200,9 @@ python3 -I -S -m unittest discover -s experiments/lrc07/reuse
 python3 -I -S experiments/lrc07/verify.py
 python3 -I -S -m unittest discover -s experiments/lrc08
 python3 -I -S experiments/lrc08/verify.py
+python3 -I -S -m unittest discover -s experiments/lrc08b
+python3 -I -S -m unittest discover -s experiments/lrc08c
+python3 -I -S experiments/lrc08c/verify.py
 ```
 
 ## Run the model

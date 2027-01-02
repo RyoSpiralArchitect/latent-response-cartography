@@ -1,0 +1,12 @@
+#precision {border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+#precision section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+#precision h4{margin:12px 0 0;font-weight:600;overflow-wrap:anywhere}
+#precision section>div{display:block;min-width:0;padding:10px 12px;border-radius:8px;
+  background:var(--bg);font-size:13px;overflow-wrap:anywhere}
+#precision .tag{font-weight:550;display:inline-block;font-size:13px;margin-top:6px}
+#precision .one,#precision .two{font-weight:600}
+#precision .points{font-size:14px;font-weight:550;margin-bottom:4px}
+#precision .measure{color:var(--mid);margin-bottom:4px}
+#precision .sidelabel{color:var(--mid);display:inline-block;width:3.6em}
+@media (max-width:980px){#precision section{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#precision section{grid-template-columns:minmax(0,1fr);gap:6px}#precision section>div{padding:9px 12px}}
