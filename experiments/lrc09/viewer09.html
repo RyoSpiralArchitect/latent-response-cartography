@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LRC-09　語の地図</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172e3b;--muted:#526874;--line:#d7e1e3;--teal:#006e65;--pale:#dff1ed;--rust:#ae461a;--peach:#ffeddf;--paper:#f6f7f5}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,94%);margin:0 auto;padding:24px 0 42px}
+header,.spread,.tabs,.legend,.keys,.smallnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.03em}h2{font-size:17px}
+.tag{font-size:12px;color:var(--teal);font-weight:750;letter-spacing:.13em}
+small,.small{font-size:13px;color:var(--muted)}
+main>section,.box{border:1px solid var(--line);border-radius:16px;background:white;padding:22px}
+p.intro{max-width:570px;font-size:13px;color:var(--muted)}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #becdd0;border-radius:8px;min-height:40px;padding:6px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #6c64ba;outline-offset:3px}
+button:hover{background:#edf4f3}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled,option:disabled{opacity:.5;cursor:default}
+.tabs{justify-content:flex-start;gap:7px}.tabs button{font-size:14px}
+#group{font-size:14px;color:var(--ink);margin:12px 0}
+#caution{color:#833711;margin:0 0 16px;padding:8px 12px;border-left:3px solid #ae461a;background:#fff3e9;font-size:13px}
+.selector{display:flex;gap:9px;align-items:center}
+#pair{min-width:0;max-width:340px;flex:1}
+.wordcontrols{display:flex;gap:10px;align-items:center}
+.wordcontrols label{display:flex;gap:8px;align-items:center}
+.wordcontrols select{min-width:118px}
+.rule{border-top:1px solid var(--line);margin:18px 0}
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.wordpair{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.wordpair span{font-size:15px;color:var(--muted)}
+.wordpair b{font-size:clamp(23px,3vw,34px);line-height:1.3;letter-spacing:-.03em;overflow-wrap:anywhere}
+.wordpair .arrow{color:#8ba1ac}
+.cont{font-family:ui-monospace,Menlo,monospace;color:var(--teal);font-size:17px;overflow-wrap:anywhere}
+.metrics{display:flex;gap:8px 18px;font-size:13px;color:var(--muted);flex-wrap:wrap;margin-top:12px}
+.bar{margin:6px 0 11px}.track{height:11px;background:#edf2f2;border-radius:4px;position:relative}
+.track:after{content:"";position:absolute;left:50%;top:-3px;height:17px;border-left:1.5px solid var(--ink)}
+.fill{height:100%;border-radius:4px;background:var(--teal)}#find{background:#88a6bb}
+.rate{font-weight:700;font-size:21px}
+.bar .spread{align-items:baseline;margin-bottom:4px}
+.lower{display:grid;grid-template-columns:1fr 1.08fr;gap:14px;align-items:start;margin-top:14px}
+.lower .box{min-width:0}
+.legend{font-size:12px;color:var(--muted);justify-content:flex-start;gap:14px;margin:12px 0}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;vertical-align:-1px}
+.both{background:var(--teal)}.one{background:linear-gradient(135deg,var(--teal) 0 48%,white 48% 52%,var(--rust) 52%)}.none{background:var(--rust)}#matrix button.none,.legend i.none{border-radius:50%}.tie{background:#798197}
+#matrix{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:14px 0}
+#matrix button{min-width:0;width:100%;min-height:0;aspect-ratio:1.06;border:0;border-radius:4px;padding:0}
+#matrix button:hover{box-shadow:0 0 0 2px var(--ink)}
+#matrix button[aria-current=true]{outline:2px solid #172e3b;outline-offset:2px}
+.keys{font-size:14px;margin:8px 0}
+.smallnav{gap:6px}.smallnav button,.selector button{min-height:36px;padding:5px 12px}
+.detail{margin:13px 0 0;background:#f6f9fa;padding:14px 15px;border-radius:12px}
+.detail h3{margin:0;font-size:15px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;table-layout:fixed;margin:8px 0}
+td,th{padding:5px 2px;overflow-wrap:anywhere;border-bottom:1px solid var(--line);font-weight:400}
+th{font-size:12px;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:650}
+summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:13px;padding:10px 0 4px}
+summary:focus-visible{outline:2px solid #6c64ba;outline-offset:3px}
+#examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#examples table{table-layout:auto;font-size:12px}
+#examples :is(td,th){width:auto}
+#examples .changed{color:var(--teal);font-weight:600}
+@media(max-width:620px){#examples{grid-template-columns:1fr}}
+span.hit{color:var(--teal)}span.miss{color:var(--rust)}
+th,td{font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{width:24%}
+td:nth-child(2),th:nth-child(2),td:nth-child(3),th:nth-child(3){width:11%}
+td:nth-child(4),th:nth-child(4){width:18%}
+td:nth-child(5),th:nth-child(5){width:14%}
+.count{font-size:12px;font-weight:600;white-space:nowrap;border-radius:6px;padding:3px 8px}
+.yes{background:var(--pale);color:var(--teal)}.no{background:var(--peach);color:var(--rust)}.zero{background:#e8ebee;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);margin:20px 4px;max-width:980px}
+footer p+p{margin-top:7px}
+@media(max-width:890px){.lower,.pairgrid{grid-template-columns:1fr}.wordcontrols{justify-content:flex-start;flex-wrap:wrap}.lower{gap:12px}.selector{width:100%}#pair{max-width:none}#matrix{max-width:568px;gap:6px}.intro{width:100%}}
+@media(max-width:1100px) and (min-width:891px){.lower .box{padding:16px}.detail{padding:10px}td{font-size:12px}#matrix{gap:4px}}
+@media(max-width:530px){main{width:94%;padding-top:16px}main>section,.box{padding:15px}.tabs{gap:6px}.tabs button{font-size:12px;padding:5px 8px}.wordcontrols{display:grid;grid-template-columns:1fr 1fr;width:100%}.wordcontrols label{gap:4px}.wordcontrols select{min-width:0;width:100%;font-size:14px}.wordpair{gap:10px}.detail{padding:10px;margin-top:10px}#matrix{grid-template-columns:repeat(12,1fr);gap:5px}.legend{gap:8px}.lower .small{font-size:12px}td{font-size:12px}.metrics{gap:4px 10px}.smallnav{gap:5px}.smallnav button{padding:4px 9px}}
+@media(max-width:420px){.detail{padding:8px 4px}td,th{font-size:11px;padding:6px 1px}.detail h3{font-size:13px}.count{font-size:11px}.wordcontrols label{min-width:0}.tabs{gap:6px}.wordcontrols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="tag">LRC-09　/　PYTHIA-70M</div><h1>語の地図</h1></div>
+<p class="intro">二つの鍵の答えを交換すると、例に出ていない語はどちらの鍵に寄るか。単独で入れたときの「続き」と、例を替えたときに繰り返す「側」を比べます。</p>
+</header>
+<section>
+<div class="tabs" aria-label="比較の種類">
+<button id="near" type="button">地図で近い · 続きは違う</button>
+<button id="far" type="button">地図で遠い · 続きは同じ</button>
+<button id="own" type="button">自由に選ぶ</button></div>
+<p id="group" aria-live="polite"></p>
+<aside id="caution" hidden>遠い群では99%区間の上限が50%から2ポイント以内です。中央値で二分するだけでも生じうる差です。</aside>
+<div class="spread">
+<div class="selector"><button id="prev" aria-label="前の二語">←</button><select id="pair" aria-label="FINDで選んだ二語"></select><button id="next" aria-label="次の二語">→</button></div>
+<div class="wordcontrols"><label>①<select id="a" aria-label="一語目"></select></label><label>②<select id="b" aria-label="二語目"></select></label></div>
+</div>
+<div class="rule"></div>
+<div class="pairgrid" aria-live="polite">
+<div>
+<div class="wordpair"><div><b id="nameA"></b><div class="cont" id="contA"></div></div><span class="arrow">×</span><div><b id="nameB"></b><div class="cont" id="contB"></div></div></div>
+<div class="metrics" id="metrics"></div>
+</div>
+<div>
+<div class="bar"><div class="spread"><small>側の一致率　FIND</small><span class="rate" id="rateF"></span></div><div class="track"><div class="fill" id="find"></div></div></div>
+<div class="bar"><div class="spread"><strong>側の一致率　CONFIRM</strong><span class="rate" id="rateC"></span></div><div class="track"><div class="fill" id="confirm"></div></div></div>
+<small>縦線は50%。各段階で鍵192組 × 2方向を比較。</small></div>
+</div>
+</section>
+<div class="lower">
+<section class="box">
+<div class="tag">CONFIRM</div>
+<h2>新しい鍵192組での一致</h2>
+<div class="legend"><span><i class="both"></i>両方向 <b id="allN"></b></span><span><i class="one"></i>片方向 <b id="someN"></b></span><span><i class="none"></i>両方不一致 <b id="zeroN"></b></span><span id="tieNote"></span></div>
+<div id="matrix" aria-label="CONFIRM の鍵の組を選択"></div>
+<p class="small">1マスが鍵1組。左上から測定順です。文脈Aの①と文脈Bの②、文脈Bの①と文脈Aの②を比べています。マスを選ぶとその組の結果が表示されます。</p>
+</section>
+<section class="box" id="focus">
+<div class="spread"><div><div class="tag">KEY PAIR</div><h2 id="index"></h2></div>
+<div class="smallnav"><button id="back" aria-label="前の鍵の組">←</button><button id="forward" aria-label="次の鍵の組">→</button></div></div>
+<div class="keys" id="keys"></div>
+<div id="cross"></div>
+<p class="small" style="margin-top:12px">予測は別の文脈の367語による投票、側は実測から求めた相対位置です。1・2 は鍵の番号、− は同票です。</p>
+<div id="observations"></div>
+<details><summary>一覧の12行と入れ替えた答えを表示</summary>
+<p class="small">見出し語・元の答え・交換後の答えの順です。鍵の4か所だけが変わります。各行は空白付きの見出し語、コロン、空白付きの答え、改行で構成されます。</p>
+<div id="examples"></div></details>
+<p class="small" style="margin-top:12px">二択と首位は、鍵1に X を割り当てた一覧 → Y を割り当てた一覧の順。半差は X と Y の対数オッズの差を2で割った値（nat）。丸める前の値から計算しています。</p>
+</section>
+</div>
+<footer><p>「側」は、鍵との近さや語の癖を補正した後、同じ文脈の全採用語の中で中央値よりどちらにいるかです。実際に選んだ語とは区別します。␠ は先頭の空白です。綴りがないものは # とトークン ID で表示します。</p>
+<p id="scope"></p><p id="score"></p></footer>
+</main>
+<script type="application/json" id="data">__LRC09_DATA__</script>
+<script>
+"use strict";
+const el=s=>document.getElementById(s);
+const D=JSON.parse(el("data").textContent);
+const n=D.words.length, count=D.keys.length/2;
+function decode(encoded){return Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer}
+const m=new DataView(decode(D.metrics)), obs=new DataView(decode(D.outputs));
+const sides={find:new Int8Array(decode(D.bits.find)),confirm:new Int8Array(decode(D.bits.confirm))};
+const predicted=new Int8Array(decode(D.votes));
+const pct=x=>x.toFixed(2)+"%";
+const token=id=>D.names[id]?D.names[id].replace(/^Ġ/,""):"#"+id;
+const outputName=id=>id===187?"改行":D.names[id]?fmt(D.names[id]):"#"+id;
+const fmt=s=>s.replace(/^Ġ/,"␠");
+const code=x=>x>0?"1":x<0?"2":"−";
+function item(kind,text,cl=""){let node=document.createElement(kind);node.textContent=text;node.className=cl;return node}
+function option(label,key){return new Option(label,String(key))}
+function setText(id,val){el(id).textContent=val}
+let mode="own", pair=0, currentKey=0;
+const sorted=D.words.map((s,i)=>i).sort((a,b)=>D.words[a].localeCompare(D.words[b],"en"));
+for(const id of ["a","b"]) for(const k of sorted)el(id).add(option(D.words[k],k));
+function words(){return [+el("a").value,+el("b").value]}
+function agree(x,y){return (1+x*y)/2}
+function scores(stage,k,a,b){
+ const s=sides[stage],i=k*2*n;
+ return [agree(s[i+a],s[i+n+b]),agree(s[i+n+a],s[i+b])]
+}
+function heading(){
+ el("caution").hidden=!(mode==="far" && D.read.far==="found" && D.found.far[2]>=48);
+ for(const id of ["near","far","own"])el(id).setAttribute("aria-pressed",String(id===mode));
+ for(const id of ["prev","next","pair"])el(id).disabled=mode==="own";
+ if(mode==="own"){
+   el("pair").replaceChildren(option("任意の二語",0));
+   setText("group","自由に選んだ対は探索用です。事前の群の判定には追加しません。");
+ } else {
+   const [v,lo,hi]=D.found[mode];
+   const status={found:"基準を通過","not found":"基準に届かず","not read":"地図が未確定のため判定しない"}[D.read[mode]];
+   setText("group","CONFIRM での"+D.pairs[mode].length+"対の平均 "+pct(v)+"　99%区間 "+pct(lo)+"〜"+pct(hi)+"　"+status);
+ }
+}
+function selectPair(index){
+ const rows=D.pairs[mode];pair=(index+rows.length)%rows.length;
+ el("pair").value=String(pair);
+ const [a,b]=rows[pair];el("a").value=a;el("b").value=b;
+ paint();
+}
+function choose(next){
+ mode=next;
+ heading();
+ if(mode==="own")return;
+ el("pair").replaceChildren(...D.pairs[mode].map(([a,b],k)=>option((k+1)+"　"+D.words[a]+" × "+D.words[b],k)));
+ selectPair(0);
+}
+function details(k){
+ currentKey=(k+count)%count;
+ const [a,b]=words();
+ for(const [i,tile] of Array.from(el("matrix").children).entries()){
+   tile.setAttribute("aria-current",String(i===currentKey));tile.tabIndex=i===currentKey?0:-1
+ }
+ const [key1,key2]=D.keys[2*currentKey];
+ setText("index",(currentKey+1)+" / "+count+"　·　組番号 "+(currentKey+count));
+ el("keys").replaceChildren(item("b","鍵1　"+token(key1)),item("b","鍵2　"+token(key2)));
+ const tags=item("div","","spread");
+ for(const [i,v] of scores("confirm",currentKey,a,b).entries()){
+   tags.append(item("span",(i===0?"①A と ②B":"①B と ②A")+"　"+(v===1?"一致":v===0?"不一致":"半分"),"count "+(v===1?"yes":v===0?"no":"zero")))
+ }
+ el("cross").replaceChildren(tags);
+ const boxes=[], demos=[];
+ for(let c=0;c<2;c++){
+   const k=currentKey*2+c,[,,X,Y]=D.keys[k];
+   const box=item("div","","detail");
+   box.append(item("h3","文脈 "+(c?"B":"A")+"　X = "+token(X)+"　 Y = "+token(Y)));
+   const table=item("table",""),head=item("tr","");
+   for(const s of ["語","予測","側","半差","二択","語彙首位"])head.append(item("th",s));
+   table.append(head);
+   for(const [i,w] of [a,b].entries()){
+     const row=item("tr",""),j=k*n+w,o=20*j;
+     const l=obs.getFloat64(o,true),r=obs.getFloat64(o+10,true);
+     const pick=v=>v>0?"X":v<0?"Y":"=";
+     const lead=t=>t===X?"X":t===Y?"Y":outputName(t);
+     const cells=[(i?"②":"①")+D.words[w],code(predicted[j]),code(sides.confirm[j]),((l-r)*.5).toFixed(3),pick(l)+"→"+pick(r),lead(obs.getUint16(o+8,true))+"→"+lead(obs.getUint16(o+18,true))];
+     for(const [col,value] of cells.entries()){
+       const cell=item("td",value);
+       if(col===1){
+         const match=predicted[j]*sides.confirm[j];
+         cell.replaceChildren(item("span",value+(match===1?" ✓":match<0?" ×":""),match>0?"hit":"miss"));
+       }
+       if(col===3)cell.title="X − Y　"+l+" → "+r;
+       if(col===5)cell.title="ID "+obs.getUint16(o+8,true)+" → "+obs.getUint16(o+18,true);
+       row.append(cell);
+     }
+     table.append(row);
+   }
+   box.append(table);boxes.push(box);
+   const mini=item("table",""),head2=item("tr","");
+   for(const s of ["文脈 "+(c?"B":"A"),"元","交換後"])head2.append(item("th",s));
+   mini.append(head2);
+   for(const [word,t1,t2] of D.demonstrations[k]){
+      const row=item("tr","",t1!==t2?"changed":"");
+      for(const tokenID of [word,t1,t2])row.append(item("td",token(tokenID)));
+      mini.append(row)
+   }
+   demos.push(mini)
+ }
+ el("observations").replaceChildren(...boxes);
+ el("examples").replaceChildren(...demos);
+}
+function paint(){
+ const [a,b]=words();
+ for(const [name,other] of [["a",b],["b",a]]) for(const o of el(name).options)o.disabled=+o.value===other;
+ setText("nameA",D.words[a]);setText("nameB",D.words[b]);
+ setText("contA","→ "+fmt(D.tokens[a]));setText("contB","→ "+fmt(D.tokens[b]));
+ const i=Math.min(a,b),j=Math.max(a,b),q=(i*(2*n-i-1)/2+j-i-1)*24;
+ const nums=[0,8,16].map(k=>m.getFloat64(q+k,true));
+ el("metrics").replaceChildren(...["地図の重み "+nums[0].toFixed(3),"JS "+nums[1].toFixed(3)+" nat","余弦 "+nums[2].toFixed(3)].map(s=>item("span",s)));
+ const grid=el("matrix");grid.replaceChildren();
+ const buckets={both:0,one:0,none:0,tie:0};
+ for(const stage of ["find","confirm"]){
+   let total=0;
+   for(let k=0;k<count;k++){
+     const parts=scores(stage,k,a,b),s=parts[0]+parts[1];total+=s;
+     if(stage==="find")continue;
+     const cl=parts.includes(.5)?"tie":s===2?"both":s===1?"one":"none";
+     buckets[cl]++;
+     const tile=item("button","",cl);
+     tile.type="button";tile.title="組 "+(k+count)+" · "+pct(50*s);
+     tile.setAttribute("aria-label",tile.title);
+     tile.onclick=()=>details(k);grid.append(tile)
+   }
+   const rate=50*total/count;
+   setText(stage==="find"?"rateF":"rateC",pct(rate));
+   el(stage).style.width=rate+"%"
+ }
+ setText("allN",buckets.both);setText("someN",buckets.one);setText("zeroN",buckets.none);
+ setText("tieNote",buckets.tie?"中立を含む "+buckets.tie:"");
+ details(currentKey);
+}
+el("matrix").onkeydown=e=>{
+ const columns=getComputedStyle(el("matrix")).gridTemplateColumns.split(" ").length;
+ const moves={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns,Home:-currentKey,End:count-currentKey-1};
+ if(!(e.key in moves))return;
+ e.preventDefault();details(currentKey+moves[e.key]);el("matrix").children[currentKey].focus()
+};
+for(const id of ["near","far","own"])el(id).onclick=()=>choose(id);
+for(const id of ["a","b"])el(id).onchange=()=>{choose("own");paint()};
+el("prev").onclick=()=>selectPair(pair-1);el("next").onclick=()=>selectPair(pair+1);
+el("pair").onchange=()=>selectPair(+el("pair").value);
+el("back").onclick=()=>details(currentKey-1);el("forward").onclick=()=>details(currentKey+1);
+const mapName=["FIND で数えた一致率","埋め込みから予想した一致率","続きの分布の近さ"][D.choice];
+setText("scope","地図には「"+mapName+"」を使用。重みは両語それぞれの平均的な近さを補正した値です。判定は選んだ対の集団に限ります。単独の対の検定や、自然な文章での意味の一致を測る実験はしていません。");
+setText("score","地図で一語の側を当てた率は全体で "+pct(D.found.map[0])+"（99%区間 "+pct(D.found.map[1])+"〜"+pct(D.found.map[2])+"）。画面上部の二語どうしの一致率とは集計が異なります。");
+choose(D.read.far==="found"?"far":"near");
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "parent": "6102b989ed5af3d5b51bf2772d9e7a904fed98d8",
+  "plan": "a4c555dd85cb008ccdcdde49d9a652ec0a0cc1a3",
+  "prepared": "5f95ffcdd6246d49ca1345824d33a83cb90675e3",
+  "solo": "a2993bcd696e4e0e107328f4d75513bd1c3783fd",
+  "find_raw": "4ddcb0dfcaf63f97f40c3be009157d010fc50483",
+  "find": "5789b2f2fa5a7d98817df1fbac2679660b1890b4",
+  "confirm_raw": "160f935aa979fa32d4c6541b994ec54eb6b54a6f",
+  "decision": "c14298e8338e48d6979d6164cadb2c0669dbf30f",
+  "stages": [
+    "solo",
+    "find",
+    "confirm"
+  ]
+}
