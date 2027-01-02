@@ -1,0 +1,31 @@
+{
+  "attention_softmax": "float32",
+  "commit": "5f95ffcdd6246d49ca1345824d33a83cb90675e3",
+  "device": "cpu",
+  "dtype": "float64",
+  "experiment": "LRC-09",
+  "inputs_sha256": "7f385dc282da8ce4a93393e96c87348a2fc64e016bb7fc8c1d163c527a4494a5",
+  "lock_sha256": "528899045ec0000c28607718a60e2a18572b352b1917afb9d1438b7c9ecca153",
+  "packages": {
+    "numpy": "2.2.3",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.12.1+cpu",
+    "transformers": "5.13.0"
+  },
+  "panel_sha256": "70ec0290787923252f23748897c5411a582123254a0d5df8047a6bedf919e918",
+  "plan_commit": "a4c555dd85cb008ccdcdde49d9a652ec0a0cc1a3",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.12.14",
+  "radius": 0.709870274515078,
+  "rotary_frequency": "float32",
+  "seed": 209000009,
+  "source_sha256": "f65fa451a89e572f066ed585214b237e1d79244eda7d7dac4f2092f72a74d3ab",
+  "stage": "solo",
+  "started_utc": "2027-01-02T16:35:27+00:00",
+  "step": 143000,
+  "threads": 8,
+  "tokenizer_sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+  "tree": "bfc7e9b19cf4bac1fc2ec31bd640b224abc2a387",
+  "weights_sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272"
+}
